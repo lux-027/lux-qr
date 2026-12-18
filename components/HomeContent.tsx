@@ -48,16 +48,16 @@ function QrListPanel({ title, items }: { title: string; items: QrCategory[] }) {
           <Link
             key={c.href}
             href={c.href}
-            className="group flex items-center gap-2.5 rounded-xl p-2 min-w-0 hover:bg-white/5 transition-colors"
+            className="group flex flex-col items-center gap-2 rounded-xl p-2 min-w-0 text-center hover:bg-white/5 transition-colors md:flex-row md:items-center md:gap-2.5 md:text-left"
           >
             <span className={`w-11 h-11 md:w-12 md:h-12 shrink-0 rounded-lg bg-gradient-to-br ${c.color} flex items-center justify-center shadow-md`}>
               <c.icon className="w-5 h-5 md:w-6 md:h-6 text-white" />
             </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-sm font-semibold text-white truncate">{c.title}</span>
-              <span className="block text-xs text-gray-400 truncate">{c.description}</span>
+            <span className="min-w-0 flex-1 w-full md:w-auto">
+              <span className="block text-[12px] md:text-sm font-semibold text-white leading-tight">{c.title}</span>
+              <span className="block text-[10px] md:text-xs text-gray-400 truncate">{c.description}</span>
             </span>
-            <span className="text-[11px] text-gray-400 shrink-0 pr-1">Ücretsiz</span>
+            <span className="text-[10px] md:text-[11px] text-gray-400 shrink-0 md:pr-1">Ücretsiz</span>
           </Link>
         ))}
       </div>
@@ -145,7 +145,7 @@ export default function HomeContent() {
             { icon: Shield,   title: 'Güvenli Depolama',  desc: 'AES-256 şifreleme ile verileriniz korunur',  from: '#8b5cf6', to: '#ec4899', glow: 'rgba(139,92,246,0.28)', accent: '#8b5cf6', iconColor: '#6d28d9' },
             { icon: Sparkles, title: 'Modern Tasarım',    desc: 'Şık ve kullanıcı dostu arayüz',              from: '#f97316', to: '#f59e0b', glow: 'rgba(249,115,22,0.28)',  accent: '#f97316', iconColor: '#c2410c', colSpan: true },
           ].map(({ icon: Icon, title, desc, from, to, accent, colSpan }) => (
-            <div key={title} className={`relative overflow-hidden rounded-lg p-4 flex items-center gap-3 md:gap-4${colSpan ? ' col-span-2 md:col-span-1' : ''}`}
+            <div key={title} className={`relative overflow-hidden rounded-lg p-3.5 md:p-4 flex flex-col items-start gap-2.5 md:flex-row md:items-center md:gap-4${colSpan ? ' col-span-2 md:col-span-1' : ''}`}
               style={{
                 background: 'rgba(44,44,44,0.72)',
                 border: '1px solid rgba(255,255,255,0.08)',
@@ -157,8 +157,8 @@ export default function HomeContent() {
                 <Icon className="w-5 h-5 text-white" />
               </div>
               <div className="min-w-0">
-                <h3 className="text-sm font-semibold text-white mb-0.5">{title}</h3>
-                <p className="text-gray-400 text-xs leading-relaxed">{desc}</p>
+                <h3 className="text-[13px] md:text-sm font-semibold text-white mb-0.5">{title}</h3>
+                <p className="text-gray-400 text-[11px] md:text-xs leading-relaxed mb-0">{desc}</p>
               </div>
             </div>
           ))}
