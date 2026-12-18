@@ -9,41 +9,31 @@ export default function AppleIcon() {
     (
       <div
         style={{
-          background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)',
           width: '100%',
           height: '100%',
           display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          borderRadius: '40px',
-          boxShadow: '0 0 30px rgba(59, 130, 246, 0.4)',
         }}
       >
         <svg
           width="180"
           height="180"
-          viewBox="0 0 32 32"
-          fill="none"
+          viewBox="0 0 48 48"
           xmlns="http://www.w3.org/2000/svg"
-          style={{
-            filter: 'drop-shadow(0 0 10px rgba(59, 130, 246, 0.6))',
-          }}
         >
           <defs>
-            <linearGradient id="faviconGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#3B82F6" />
-              <stop offset="50%" stopColor="#8B5CF6" />
-              <stop offset="100%" stopColor="#06B6D4" />
+            <linearGradient id="g11b" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#8b5cf6" />
+              <stop offset="1" stopColor="#5b21b6" />
             </linearGradient>
           </defs>
-          <rect width="32" height="32" rx="6" fill="url(#faviconGradient)" />
-          <rect x="6" y="6" width="8" height="8" rx="1" fill="white" />
-          <rect x="8" y="8" width="4" height="4" rx="0.5" fill="url(#faviconGradient)" />
-          <rect x="18" y="6" width="8" height="8" rx="1" fill="white" />
-          <rect x="20" y="8" width="4" height="4" rx="0.5" fill="url(#faviconGradient)" />
-          <rect x="6" y="18" width="8" height="8" rx="1" fill="white" />
-          <rect x="8" y="20" width="4" height="4" rx="0.5" fill="url(#faviconGradient)" />
-          <rect x="14" y="14" width="4" height="4" rx="0.5" fill="white" />
+          <rect width="48" height="48" rx="12" fill="url(#g11b)" />
+          <path d="M11 19 v-5 a3 3 0 0 1 3-3 h5" fill="none" stroke="#fff" strokeWidth="3.4" strokeLinecap="round" />
+          <path d="M37 29 v5 a3 3 0 0 1-3 3 h-5" fill="none" stroke="#fff" strokeWidth="3.4" strokeLinecap="round" opacity="0.7" />
+          <rect x="11" y="25" width="6" height="6" rx="1.5" fill="#fff" />
+          <rect x="11" y="33" width="6" height="6" rx="1.5" fill="#fff" opacity="0.65" />
+          <rect x="19" y="33" width="6" height="6" rx="1.5" fill="#fff" opacity="0.85" />
+          <path d="M27 27 L38 16" stroke="#fff" strokeWidth="4" strokeLinecap="round" />
+          <path d="M30 15 h9 v9" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </div>
     ),
