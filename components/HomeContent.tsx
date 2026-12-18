@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { Type, CreditCard, Wifi, Share2, Mic, ArrowRight, Sparkles, Zap, Shield, HelpCircle, ChevronDown, ChevronRight, Landmark, Image as ImageIcon, ShoppingBag, ExternalLink, QrCode } from 'lucide-react';
 import dynamic from 'next/dynamic';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 const BlogSlider = dynamic(() => import('@/components/BlogSlider'), {
   ssr: false,
@@ -68,6 +68,15 @@ function QrListPanel({ title, items }: { title: string; items: QrCategory[] }) {
 export default function HomeContent() {
   const [openFaq, setOpenFaq] = useState<string | null>(null);
 
+  // Hash navigation lands after dynamic carousel mounts — re-scroll once layout settles
+  useEffect(() => {
+    if (window.location.hash !== '#kategoriler') return;
+    const t = setTimeout(() => {
+      document.getElementById('kategoriler')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 400);
+    return () => clearTimeout(t);
+  }, []);
+
   const faqCategories = [
     {
       label: 'Genel',
@@ -119,7 +128,7 @@ export default function HomeContent() {
         <QrHeroCarousel />
 
         {/* QR Category Lists (Microsoft Store style) */}
-        <div id="kategoriler" className="grid lg:grid-cols-2 gap-4 md:gap-5 mb-16">
+        <div id="kategoriler" className="grid lg:grid-cols-2 gap-4 md:gap-5 mb-16 scroll-mt-4">
           <QrListPanel title="Temel QR" items={basicQrCategories} />
           <QrListPanel title="Gelişmiş QR" items={advancedQrCategories} />
         </div>

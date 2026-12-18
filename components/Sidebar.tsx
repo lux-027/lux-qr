@@ -152,7 +152,6 @@ export default function Sidebar({ isOpen, setIsOpen, isCollapsed = false, setIsC
                 item={{ href: '/#kategoriler', label: 'QR Türleri', icon: QrCode, color: 'text-[#c084fc]' }}
                 pathname={pathname}
                 onNavigate={() => setIsOpen(false)}
-                trailing={<ChevronRight className="w-3.5 h-3.5 text-gray-500" />}
               />
               {mainItems.slice(1).map((item) => (
                 <NavLink
