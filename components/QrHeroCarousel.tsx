@@ -17,9 +17,6 @@ import {
   Type,
   Mic,
   QrCode,
-  Zap,
-  ShieldCheck,
-  Infinity as InfinityIcon,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
@@ -230,11 +227,6 @@ function BrandDecor() {
     { label: 'Metin', icon: Type, gradient: 'linear-gradient(135deg,#5eead4,#0d9488)' },
     { label: 'Ses', icon: Mic, gradient: 'linear-gradient(135deg,#fdba74,#c2410c)' },
   ];
-  const badges = [
-    { label: 'Ücretsiz', icon: Zap },
-    { label: 'Sınırsız', icon: InfinityIcon },
-    { label: 'Güvenli', icon: ShieldCheck },
-  ];
   return (
     <div className="absolute inset-y-0 right-0 w-[55%] hidden sm:flex items-center justify-end pr-4 md:pr-8 pointer-events-none select-none overflow-hidden">
       <div className="relative grid grid-cols-3 gap-2 md:gap-3 -rotate-6 translate-x-4">
@@ -251,22 +243,6 @@ function BrandDecor() {
             </div>
           );
         })}
-        {/* foreground feature badges */}
-        <div className="absolute -bottom-6 md:-bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-2 rotate-6">
-          {badges.map((b, i) => {
-            const Icon = b.icon;
-            return (
-              <div
-                key={i}
-                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg backdrop-blur-md shadow-2xl"
-                style={{ background: 'rgba(255,255,255,0.14)', border: '1px solid rgba(255,255,255,0.25)' }}
-              >
-                <Icon className="w-3 h-3 md:w-3.5 md:h-3.5 text-white" />
-                <span className="text-white text-[9px] md:text-[10px] font-bold">{b.label}</span>
-              </div>
-            );
-          })}
-        </div>
       </div>
     </div>
   );
