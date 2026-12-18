@@ -29,8 +29,8 @@ function NavLink({ item, pathname, onNavigate, compact = false }: {
     <Link
       href={item.href}
       onClick={onNavigate}
-      className={`relative flex flex-col items-center justify-center gap-1.5 rounded-lg transition-colors duration-150 ${
-        compact ? 'px-2 py-2' : 'px-2 py-3'
+      className={`relative flex flex-col items-center justify-center gap-1 md:gap-1.5 rounded-lg transition-colors duration-150 ${
+        compact ? 'px-2 py-1.5 md:py-2' : 'px-2 py-2 md:py-3'
       } ${
         isActive
           ? 'bg-white/[0.09] text-white'
@@ -40,8 +40,8 @@ function NavLink({ item, pathname, onNavigate, compact = false }: {
       {isActive && (
         <span className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-6 rounded-full bg-[#c084fc]" />
       )}
-      <item.icon className={`${compact ? 'w-4 h-4' : 'w-5 h-5'} shrink-0 ${isActive ? 'text-[#c084fc]' : item.color}`} />
-      <span className={`${compact ? 'text-[9px]' : 'text-[11.5px]'} font-medium text-center leading-tight`}>{item.label}</span>
+      <item.icon className={`${compact ? 'w-3.5 h-3.5 md:w-4 md:h-4' : 'w-4 h-4 md:w-5 md:h-5'} shrink-0 ${isActive ? 'text-[#c084fc]' : item.color}`} />
+      <span className={`${compact ? 'text-[8px] md:text-[9px]' : 'text-[10px] md:text-[11.5px]'} font-medium text-center leading-tight`}>{item.label}</span>
     </Link>
   );
 }
@@ -57,10 +57,10 @@ function NavButton({ icon: Icon, label, color, onClick, trailing }: {
   return (
     <button
       onClick={onClick}
-      className="relative w-full flex flex-col items-center justify-center gap-1.5 rounded-lg px-2 py-3 text-gray-400 hover:bg-white/[0.05] hover:text-white transition-colors duration-150"
+      className="relative w-full flex flex-col items-center justify-center gap-1 md:gap-1.5 rounded-lg px-2 py-2 md:py-3 text-gray-400 hover:bg-white/[0.05] hover:text-white transition-colors duration-150"
     >
-      <Icon className={`w-5 h-5 shrink-0 ${color}`} />
-      <span className="text-[11.5px] font-medium text-center leading-tight flex items-center gap-1">
+      <Icon className={`w-4 h-4 md:w-5 md:h-5 shrink-0 ${color}`} />
+      <span className="text-[10px] md:text-[11.5px] font-medium text-center leading-tight flex items-center gap-1">
         {label}
         {trailing}
       </span>
@@ -144,13 +144,13 @@ export default function Sidebar({ isOpen, setIsOpen, isCollapsed = false, setIsC
         </button>
 
         {/* Logo */}
-        <div className="px-2 pt-4 pb-3 border-b border-white/[0.08]">
-          <div className="flex flex-col items-center gap-2">
-            <Link href="/" className="flex flex-col items-center gap-1.5">
-              <NextImage src="/favicon.svg" alt="NedQr" width={38} height={38} className="rounded-md" />
-              <span className="text-sm font-brand text-white">NedQr</span>
+        <div className="px-2 pt-3 pb-2 md:pt-4 md:pb-3 border-b border-white/[0.08]">
+          <div className="flex flex-col items-center gap-1.5 md:gap-2">
+            <Link href="/" className="flex flex-col items-center gap-1 md:gap-1.5">
+              <NextImage src="/favicon.svg" alt="NedQr" width={38} height={38} className="rounded-md w-8 h-8 md:w-[38px] md:h-[38px]" />
+              <span className="text-xs md:text-sm font-brand text-white">NedQr</span>
             </Link>
-            <ShareButton variant="solid" className="w-7 h-7 rounded-lg" />
+            <ShareButton variant="solid" className="w-7 h-7 rounded-lg hidden md:flex" />
           </div>
         </div>
 
