@@ -700,16 +700,12 @@ export default function FiyatListesiContent() {
         transition={{ delay: 0.15 }}
         className="mb-6 md:mb-8"
       >
-        <div className="relative overflow-hidden rounded-3xl p-6 md:p-8 bg-gradient-to-br from-white/95 via-white/85 to-slate-50/90 border border-white/60 shadow-2xl">
-          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500" />
-          <div className="absolute -top-20 -right-20 w-64 h-64 bg-purple-400/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-20 -left-20 w-64 h-64 bg-blue-400/10 rounded-full blur-3xl pointer-events-none" />
-
-          <div className="relative z-10 flex items-center gap-3 mb-6">
-            <div className="p-2.5 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-500 shadow-lg shadow-orange-500/30">
-              <Sparkles className="w-5 h-5 text-white" />
+        <div className="card-premium relative overflow-hidden rounded-xl p-4 md:p-8">
+          <div className="flex items-center gap-3 mb-5 md:mb-6">
+            <div className="w-9 h-9 rounded-lg bg-white/[0.06] border border-white/[0.08] flex items-center justify-center flex-shrink-0">
+              <Sparkles className="w-4 h-4 text-orange-400" />
             </div>
-            <h2 className="text-lg md:text-2xl font-black text-white">Nasıl Kullanılır?</h2>
+            <h2 className="text-lg md:text-2xl font-bold text-white">Nasıl Kullanılır?</h2>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -750,32 +746,20 @@ export default function FiyatListesiContent() {
                 to: '#ec4899',
                 shadow: 'rgba(168,85,247,0.35)',
               },
-            ].map(({ step, title, desc, icon: Icon, from, to, shadow }) => (
-              <div key={step} style={{ perspective: '1000px' }} className="group">
-                <motion.div
-                  className="relative h-full rounded-2xl p-5 md:p-6 bg-gradient-to-br from-white/90 to-slate-50/80 border border-white/60 shadow-xl transition-shadow duration-300 group-hover:shadow-2xl overflow-hidden"
-                  style={{ transformStyle: 'preserve-3d' }}
-                  whileHover={{ rotateX: -6, rotateY: 6, y: -8, transition: { duration: 0.35 } }}
-                >
-                  <div className="absolute inset-x-0 top-0 h-1" style={{ background: `linear-gradient(90deg, ${from}, ${to})` }} />
+            ].map(({ step, title, desc, icon: Icon, from, to }) => (
+              <div key={step} className="relative rounded-lg p-4 bg-[#2c2c2c] border border-white/[0.08] overflow-hidden">
+                <div className="absolute inset-x-0 top-0 h-0.5" style={{ background: `linear-gradient(90deg, ${from}, ${to})` }} />
+                <div className="flex items-center justify-between mb-3">
                   <div
-                    className="absolute inset-0 rounded-2xl pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                    style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.4) 0%, transparent 40%)' }}
-                  />
-                  <div className="relative z-10 flex flex-col h-full">
-                    <div className="flex items-center justify-between mb-5">
-                      <div
-                        className="w-12 h-12 rounded-2xl flex items-center justify-center shadow-lg"
-                        style={{ background: `linear-gradient(135deg, ${from}, ${to})`, boxShadow: `0 8px 24px ${shadow}` }}
-                      >
-                        <Icon className="w-6 h-6 text-white drop-shadow" />
-                      </div>
-                      <span className="text-2xl font-black text-white/60">{step}</span>
-                    </div>
-                    <h3 className="text-base md:text-lg font-bold text-white mb-2">{title}</h3>
-                    <p className="text-gray-400 text-xs md:text-sm leading-relaxed mt-auto">{desc}</p>
+                    className="w-10 h-10 rounded-lg flex items-center justify-center"
+                    style={{ background: `linear-gradient(135deg, ${from}, ${to})` }}
+                  >
+                    <Icon className="w-5 h-5 text-white" />
                   </div>
-                </motion.div>
+                  <span className="text-xl font-bold text-white/25">{step}</span>
+                </div>
+                <h3 className="text-sm md:text-base font-semibold text-white mb-1">{title}</h3>
+                <p className="text-gray-400 text-[11px] md:text-xs leading-relaxed">{desc}</p>
               </div>
             ))}
           </div>
