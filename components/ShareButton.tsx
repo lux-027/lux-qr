@@ -81,7 +81,7 @@ export default function ShareButton({ variant = 'outline', className = '' }: Sha
         onClick={() => setOpen(true)}
         className={`w-10 h-10 flex items-center justify-center rounded-xl transition-all duration-200 flex-shrink-0 ${
           variant === 'solid'
-            ? 'bg-[#262626] hover:bg-white/5 border border-[#c084fc]/50 text-gray-300'
+            ? 'text-[#c084fc] hover:text-[#d8b4fe]'
             : 'bg-white/5 hover:bg-white/10 text-gray-400 border border-white/10'
         } ${className}`}
         title="Siteyi Paylaş"
