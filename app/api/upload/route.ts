@@ -25,13 +25,20 @@ export async function POST(request: Request) {
       return `/uploads/${safeFileName}`;
     };
 
+    // Vercel'de disk yazılamaz — dosyayı KV'ye base64 olarak kaydet
+    const saveKv = async (buffer: Buffer, safeFileName: string, contentType: string) => {
+      const { kv } = await import('@vercel/kv');
+      await kv.set(`upload:${safeFileName}`, {
+        data: buffer.toString('base64'),
+        type: contentType || 'application/octet-stream',
+      });
+      return `/api/uploads/${safeFileName}`;
+    };
+
+    const saveFallback = async (buffer: Buffer, safeFileName: string, contentType: string) =>
+      process.env.VERCEL ? saveKv(buffer, safeFileName, contentType) : saveLocal(buffer, safeFileName);
+
     if (!supabase) {
-      if (process.env.VERCEL) {
-        return NextResponse.json({
-          error: 'Supabase environment variables tanımlı değil.',
-          details: 'Missing environment variables'
-        }, { status: 500 });
-      }
       const formDataEarly = await request.formData();
       const fileEarly = formDataEarly.get('file') as File | null;
       if (!fileEarly) {
@@ -39,8 +46,8 @@ export async function POST(request: Request) {
       }
       const buf = Buffer.from(await fileEarly.arrayBuffer());
       const extEarly = (fileEarly.name.split('.').pop() || 'bin').replace(/[^a-zA-Z0-9]/g, '');
-      const url = await saveLocal(buf, `${Date.now()}-${crypto.randomUUID()}.${extEarly}`);
-      return NextResponse.json({ success: true, url, storage: 'local' });
+      const url = await saveFallback(buf, `${Date.now()}-${crypto.randomUUID()}.${extEarly}`, fileEarly.type);
+      return NextResponse.json({ success: true, url, storage: process.env.VERCEL ? 'kv' : 'local' });
     }
 
     const formData = await request.formData();
@@ -161,13 +168,11 @@ export async function POST(request: Request) {
         statusCode: storageError.statusCode,
         fullError: storageError
       });
-      if (!process.env.VERCEL) {
-        try {
-          const url = await saveLocal(buffer, safeFileName);
-          return NextResponse.json({ success: true, url, storage: 'local' });
-        } catch (localErr) {
-          console.error('Local fallback upload failed:', localErr);
-        }
+      try {
+        const url = await saveFallback(buffer, safeFileName, file.type);
+        return NextResponse.json({ success: true, url, storage: process.env.VERCEL ? 'kv' : 'local' });
+      } catch (localErr) {
+        console.error('Fallback upload failed:', localErr);
       }
       return NextResponse.json({ 
         error: storageError.message || 'Dosya yükleme hatası',
