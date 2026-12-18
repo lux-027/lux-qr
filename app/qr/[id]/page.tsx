@@ -231,35 +231,114 @@ export default function QRResultPage({ params }: { params: { id: string } }) {
     return null;
   };
 
+  // Branded share card: dark minimal card, logo + NEDQR on top,
+  // QR inside a white rounded panel, page link at the bottom.
+  const createBrandedShareImage = async (): Promise<Blob> => {
+    const W = 1080, H = 1350;
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d')!;
+
+    const loadImage = (src: string) => new Promise<HTMLImageElement>((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = reject;
+      img.src = src;
+    });
+
+    const roundRect = (x: number, y: number, w: number, h: number, r: number) => {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    };
+
+    // Background — deep dark with a soft purple glow on top
+    ctx.fillStyle = '#141414';
+    ctx.fillRect(0, 0, W, H);
+    const glow = ctx.createRadialGradient(W / 2, -80, 60, W / 2, -80, 620);
+    glow.addColorStop(0, 'rgba(139,92,246,0.55)');
+    glow.addColorStop(1, 'rgba(139,92,246,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, 500);
+
+    // Brand row: logo tile + NEDQR wordmark
+    try {
+      const logo = await loadImage('/favicon.svg');
+      const logoSize = 84;
+      const logoX = W / 2 - 150;
+      ctx.drawImage(logo, logoX, 120, logoSize, logoSize);
+      try { await document.fonts.load('800 64px Orbitron'); } catch {}
+      ctx.font = '800 64px Orbitron, "Arial Black", sans-serif';
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('NEDQR', logoX + logoSize + 26, 120 + logoSize / 2 + 4);
+    } catch {
+      ctx.font = '800 64px Orbitron, "Arial Black", sans-serif';
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('NEDQR', W / 2, 162);
+    }
+
+    // White QR panel
+    const panel = 760;
+    const px = (W - panel) / 2;
+    const py = 290;
+    ctx.fillStyle = '#ffffff';
+    roundRect(px, py, panel, panel, 40);
+    ctx.fill();
+
+    const qrImg = await loadImage(qrDataUrl);
+    const qrSize = panel - 96;
+    ctx.drawImage(qrImg, px + 48, py + 48, qrSize, qrSize);
+
+    // Footer — scan hint + page link
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#9ca3af';
+    ctx.font = '400 34px Orbitron, "Segoe UI", sans-serif';
+    ctx.fillText('QR kodu taratıp açın', W / 2, py + panel + 90);
+    ctx.fillStyle = '#c084fc';
+    ctx.font = '700 38px Orbitron, "Segoe UI", sans-serif';
+    const linkText = (qrData?.viewUrl || qrCodeUrl || 'luxqrpro.site').replace(/^https?:\/\//, '');
+    ctx.fillText(linkText, W / 2, py + panel + 150);
+
+    return new Promise((resolve) => canvas.toBlob((b) => resolve(b!), 'image/png'));
+  };
+
   const handleShareQR = async () => {
     try {
-      // Convert data URL to blob
-      const response = await fetch(qrDataUrl);
-      const blob = await response.blob();
+      const blob = await createBrandedShareImage();
       // @ts-ignore - File constructor type issue
-      const file = new File([blob], 'qr-code.png', { type: blob.type });
+      const file = new File([blob], 'nedqr-qr.png', { type: 'image/png' });
       
+      const shareUrl = qrData?.viewUrl || qrCodeUrl;
       const shareData = {
         title: 'NedQr - QR Kod',
-        text: 'QR kodunuz burada, hemen okut! 🎯\n\nDaha fazlası için: https://luxqrpro.site',
+        text: `QR kodu taratıp açın: ${shareUrl}`,
         files: [file],
       };
-      
+
       // Try to share both text and file together
       if (navigator.share && navigator.canShare(shareData)) {
         await navigator.share(shareData);
       } else if (navigator.share && navigator.canShare({ files: [file] })) {
         // Fallback: share only file with title
         await navigator.share({
-          title: 'QR kodunuz burada, hemen okut! 🎯\n\nDaha fazlası için: https://luxqrpro.site',
+          title: `QR kodu taratıp açın: ${shareUrl}`,
           files: [file],
         });
-      } else if (navigator.share && navigator.canShare({ text: shareData.text, url: qrCodeUrl })) {
+      } else if (navigator.share && navigator.canShare({ text: shareData.text, url: shareUrl })) {
         // Fallback: share text with URL
         await navigator.share({
           title: 'NedQr - QR Kod',
           text: shareData.text,
-          url: qrCodeUrl,
+          url: shareUrl,
         });
       } else {
         // Fallback: copy QR image to clipboard
