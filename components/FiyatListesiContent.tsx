@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import QrTypeHero from '@/components/QrTypeHero';
 
+import { DurationPicker } from '@/components/QrForm';
 interface MenuItem {
   id: string;
   name: string;
@@ -44,15 +45,6 @@ interface PriceListData {
 }
 
 const generateId = () => Math.random().toString(36).substring(2, 9);
-
-const expirationOptions = [
-  { value: '1day', label: '1 Gün' },
-  { value: '1week', label: '1 Hafta' },
-  { value: '1month', label: '1 Ay' },
-  { value: '3months', label: '3 Ay' },
-  { value: '6months', label: '6 Ay' },
-  { value: '12months', label: '12 Ay' },
-];
 
 const currencyOptions = [
   { value: 'TL', label: '₺ Türk Lirası' },
@@ -857,22 +849,7 @@ export default function FiyatListesiContent() {
               <Clock className="w-4 h-4 text-orange-400" />
               Geçerlilik Süresi
             </label>
-            <div className="grid grid-cols-3 md:grid-cols-6 gap-2">
-              {expirationOptions.map((opt) => (
-                <button
-                  key={opt.value}
-                  onClick={() => setExpiration(opt.value)}
-                  disabled={isGenerating}
-                  className={`py-2.5 rounded-xl border text-xs md:text-sm font-medium transition-all disabled:opacity-50 disabled:cursor-not-allowed ${
-                    expiration === opt.value
-                      ? 'bg-blue-500/30 border-blue-500/50 text-white shadow-[0_0_15px_rgba(59,130,246,0.3)]'
-                      : 'bg-white/5 border-white/10 text-gray-400 hover:bg-white/10'
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
+            <DurationPicker value={expiration} onChange={setExpiration} disabled={isGenerating} />
           </div>
 
           <div>

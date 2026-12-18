@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
+import { Space_Grotesk } from "next/font/google";
 import LayoutWrapper from "@/components/LayoutWrapper";
 import PageWrapper from "@/components/PageWrapper";
 import Script from "next/script";
@@ -8,6 +9,13 @@ import { NotificationProvider } from "@/components/Notification";
 import "./globals.css";
 
 const Footer = dynamic(() => import("@/components/Footer"), { ssr: false });
+
+// Brand wordmark font — modern, geometric
+const brandFont = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "700"],
+  variable: "--font-brand",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://luxqrpro.site'),
@@ -63,7 +71,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="tr" className="overflow-x-hidden" suppressHydrationWarning>
+    <html lang="tr" className={`overflow-x-hidden ${brandFont.variable}`} suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />

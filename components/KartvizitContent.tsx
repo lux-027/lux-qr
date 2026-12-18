@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { CreditCard, Clock, Shield, Zap, Search, ChevronDown, User, Phone, Mail, Building2, Globe, MapPin, FileText, Wand2, ImagePlus, X as XIcon, Loader2, QrCode, Timer, AlarmClock, CalendarDays, CalendarRange, Users, Briefcase } from 'lucide-react';
+import { CreditCard, Clock, Shield, Zap, Search, ChevronDown, User, Phone, Mail, Building2, Globe, MapPin, FileText, Wand2, ImagePlus, X as XIcon, Loader2, QrCode, Users, Briefcase } from 'lucide-react';
 import { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import QrTypeHero from '@/components/QrTypeHero';
@@ -9,6 +9,7 @@ import { QrUseCases, QrHowItWorks } from '@/components/QrExtras';
 import { showNotification } from '@/components/Notification';
 import QRGenerateButton from '@/components/QRGenerateButton';
 
+import { DurationPicker } from '@/components/QrForm';
 export default function KartvizitContent() {
   const router = useRouter();
   const [formData, setFormData] = useState({
@@ -447,28 +448,7 @@ END:VCARD`;
               <Clock className="w-4 h-4 md:w-5 md:h-5 text-orange-400" />
               Geçerlilik Süresi
             </label>
-            <div className="grid grid-cols-3 md:grid-cols-6 gap-2 md:gap-3">
-              {[
-                { value: '1day', label: '1 Gün', icon: Timer, color: 'text-cyan-400', activeColor: 'border-cyan-500/50 bg-cyan-500/10' },
-                { value: '1week', label: '1 Hafta', icon: AlarmClock, color: 'text-blue-400', activeColor: 'border-blue-500/50 bg-blue-500/10' },
-                { value: '1month', label: '1 Ay', icon: CalendarDays, color: 'text-purple-400', activeColor: 'border-purple-500/50 bg-purple-500/10' },
-                { value: '3months', label: '3 Ay', icon: CalendarRange, color: 'text-orange-400', activeColor: 'border-orange-500/50 bg-orange-500/10' },
-                { value: '6months', label: '6 Ay', icon: CalendarRange, color: 'text-rose-400', activeColor: 'border-rose-500/50 bg-rose-500/10' },
-                { value: '12months', label: '12 Ay', icon: CalendarRange, color: 'text-amber-400', activeColor: 'border-amber-500/50 bg-amber-500/10' },
-              ].map((option) => (
-                <button
-                  key={option.value}
-                  onClick={() => setExpiration(option.value as any)}
-                  disabled={loading}
-                  className={`flex flex-col items-center gap-1 md:gap-2 p-2 md:p-4 rounded-xl border transition-all disabled:opacity-50 disabled:cursor-not-allowed ${
-                    expiration === option.value ? option.activeColor : 'border-white/10 text-gray-400 hover:border-white/15'
-                  }`}
-                >
-                  <option.icon className={`w-4 h-4 md:w-5 md:h-5 ${expiration === option.value ? option.color : 'text-gray-400'}`} />
-                  <span className={`text-xs md:text-sm font-medium ${expiration === option.value ? option.color : ''}`}>{option.label}</span>
-                </button>
-              ))}
-            </div>
+            <DurationPicker value={expiration} onChange={setExpiration} disabled={loading} />
           </div>
 
           {/* Action Button */}

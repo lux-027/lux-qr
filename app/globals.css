@@ -871,3 +871,10 @@ input:disabled, textarea:disabled, select:disabled {
   color: #ffffff;
 
 }
+
+/* ─── Brand wordmark font ─────────────────────────────────── */
+.font-brand {
+  font-family: var(--font-brand), 'Segoe UI', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}

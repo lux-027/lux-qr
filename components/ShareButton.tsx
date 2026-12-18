@@ -82,7 +82,7 @@ export default function ShareButton({ variant = 'outline', className = '' }: Sha
         onClick={() => setOpen(true)}
         className={`w-10 h-10 flex items-center justify-center rounded-xl transition-all duration-200 flex-shrink-0 ${
           variant === 'solid'
-            ? 'bg-[#262626] hover:bg-white/5 border border-white/10 shadow-sm'
+            ? 'bg-[#c084fc]/15 hover:bg-[#c084fc]/25 border border-[#c084fc]/40'
             : 'bg-white/5 hover:bg-white/10 text-gray-400 border border-white/10'
         } ${className}`}
         title="Siteyi Paylaş"
@@ -90,8 +90,8 @@ export default function ShareButton({ variant = 'outline', className = '' }: Sha
         <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id={gradientId} x1="0" y1="0" x2="24" y2="0" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#3b82f6" />
-              <stop offset="1" stopColor="#06b6d4" />
+              <stop stopColor="#e9d5ff" />
+              <stop offset="1" stopColor="#c084fc" />
             </linearGradient>
           </defs>
           <circle cx="18" cy="5" r="3" stroke={`url(#${gradientId})`} strokeWidth="1.5" />

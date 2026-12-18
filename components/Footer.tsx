@@ -70,7 +70,7 @@ export default function Footer() {
           <div className="col-span-2 md:col-span-1">
             <Link href="/" className="flex items-center gap-2.5 mb-3">
               <Image src="/favicon.svg" alt="NedQr" width={30} height={30} className="rounded-md" />
-              <span className="text-white font-semibold text-base tracking-tight">NedQr</span>
+              <span className="text-white font-brand text-base">NedQr</span>
             </Link>
             <p className="text-xs text-gray-500 leading-relaxed mb-4">
               Modern, ücretsiz ve güvenli QR kod çözümleri.

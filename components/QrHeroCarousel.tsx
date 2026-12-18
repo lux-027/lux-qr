@@ -16,6 +16,10 @@ import {
   Landmark,
   Type,
   Mic,
+  QrCode,
+  Zap,
+  ShieldCheck,
+  Infinity as InfinityIcon,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
@@ -29,9 +33,22 @@ type Slide = {
   gradient: string;
   accent: string;
   icon: LucideIcon;
+  variant?: 'brand';
 };
 
 const SLIDES: Slide[] = [
+  {
+    id: 'nedqr',
+    tag: 'NedQr',
+    title: 'Tüm İçeriklerinizi QR Koda Dönüştürün',
+    desc: 'WiFi, kartvizit, bio link, dosya paylaşımı ve daha fazlası — saniyeler içinde, ücretsiz, kayıt gerektirmeden.',
+    href: '/#kategoriler',
+    cta: 'QR Türlerini Keşfet',
+    gradient: 'linear-gradient(115deg, #1e1040 0%, #4c1d95 48%, #831843 100%)',
+    accent: '#c084fc',
+    icon: QrCode,
+    variant: 'brand',
+  },
   {
     id: 'wifi',
     tag: 'WiFi QR',
@@ -199,6 +216,62 @@ function SlideDecor({ slide }: { slide: Slide }) {
   );
 }
 
+// Game Pass style tilted cover collage for the brand slide — small feature
+// cards grouped in a rotated grid, like a wall of app/game tiles.
+function BrandDecor() {
+  const covers = [
+    { label: 'WiFi', icon: Wifi, gradient: 'linear-gradient(135deg,#0ea5e9,#0369a1)' },
+    { label: 'Kartvizit', icon: CreditCard, gradient: 'linear-gradient(135deg,#38bdf8,#1d4ed8)' },
+    { label: 'Bio Link', icon: ExternalLink, gradient: 'linear-gradient(135deg,#2dd4bf,#0f766e)' },
+    { label: 'Fiyat Listesi', icon: ShoppingBag, gradient: 'linear-gradient(135deg,#fbbf24,#ea580c)' },
+    { label: 'Dosya', icon: ImageIcon, gradient: 'linear-gradient(135deg,#c084fc,#7c3aed)' },
+    { label: 'Sosyal', icon: Share2, gradient: 'linear-gradient(135deg,#fb7185,#db2777)' },
+    { label: 'IBAN', icon: Landmark, gradient: 'linear-gradient(135deg,#fde047,#ca8a04)' },
+    { label: 'Metin', icon: Type, gradient: 'linear-gradient(135deg,#5eead4,#0d9488)' },
+    { label: 'Ses', icon: Mic, gradient: 'linear-gradient(135deg,#fdba74,#c2410c)' },
+  ];
+  const badges = [
+    { label: 'Ücretsiz', icon: Zap },
+    { label: 'Sınırsız', icon: InfinityIcon },
+    { label: 'Güvenli', icon: ShieldCheck },
+  ];
+  return (
+    <div className="absolute inset-y-0 right-0 w-[55%] hidden sm:flex items-center justify-end pr-4 md:pr-8 pointer-events-none select-none overflow-hidden">
+      <div className="relative grid grid-cols-3 gap-2 md:gap-3 -rotate-6 translate-x-4">
+        {covers.map((c, i) => {
+          const Icon = c.icon;
+          return (
+            <div
+              key={i}
+              className="w-14 h-16 md:w-20 md:h-24 rounded-lg md:rounded-xl flex flex-col items-center justify-center gap-1.5 shadow-xl border border-white/15"
+              style={{ background: c.gradient }}
+            >
+              <Icon className="w-5 h-5 md:w-7 md:h-7 text-white drop-shadow" strokeWidth={1.8} />
+              <span className="text-white text-[8px] md:text-[10px] font-bold leading-none px-1 text-center">{c.label}</span>
+            </div>
+          );
+        })}
+        {/* foreground feature badges */}
+        <div className="absolute -bottom-6 md:-bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-2 rotate-6">
+          {badges.map((b, i) => {
+            const Icon = b.icon;
+            return (
+              <div
+                key={i}
+                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg backdrop-blur-md shadow-2xl"
+                style={{ background: 'rgba(255,255,255,0.14)', border: '1px solid rgba(255,255,255,0.25)' }}
+              >
+                <Icon className="w-3 h-3 md:w-3.5 md:h-3.5 text-white" />
+                <span className="text-white text-[9px] md:text-[10px] font-bold">{b.label}</span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // Static promo tile (right column, Microsoft Store style)
 function PromoTile({ promo, tall, className = '' }: { promo: Promo; tall?: boolean; className?: string }) {
   const Icon = promo.icon;
@@ -341,7 +414,7 @@ export default function QrHeroCarousel() {
                 </div>
               </div>
 
-              <SlideDecor slide={slide} />
+              {slide.variant === 'brand' ? <BrandDecor /> : <SlideDecor slide={slide} />}
             </motion.div>
           </AnimatePresence>
 

@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Type, ImageIcon, Video, FileText, Upload, QrCode, Clock, Shield, Zap, Image as ImageIcon2, X, Timer, AlarmClock, CalendarDays, CalendarRange, FolderOpen, Presentation, Users, Building2 } from 'lucide-react';
+import { Type, ImageIcon, Video, FileText, Upload, QrCode, Clock, Shield, Zap, Image as ImageIcon2, X, FolderOpen, Presentation, Users, Building2 } from 'lucide-react';
 import { useState, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import QrTypeHero from '@/components/QrTypeHero';
@@ -10,6 +10,7 @@ import { showNotification } from '@/components/Notification';
 import QRGenerateButton from '@/components/QRGenerateButton';
 import { supabase } from '@/lib/supabase';
 
+import { DurationPicker } from '@/components/QrForm';
 export default function MetinBelgeContent() {
   const router = useRouter();
   const [selectedType, setSelectedType] = useState<'image' | 'video' | 'file'>('image');
@@ -344,10 +345,9 @@ export default function MetinBelgeContent() {
               desc: 'JPG, PNG, GIF ve görsel dosyaları',
               icon: ImageIcon,
               gradient: 'linear-gradient(135deg, #3b82f6, #8b5cf6)',
-              glow: 'rgba(59,130,246,0.45)',
-              activeBg: 'linear-gradient(135deg, rgba(59,130,246,0.12) 0%, rgba(139,92,246,0.12) 100%)',
-              activeBorder: 'rgba(99,102,241,0.5)',
-              activeGlow: 'rgba(99,102,241,0.25)',
+              accent: '#6366f1',
+              activeBg: 'rgba(99,102,241,0.14)',
+              activeBorder: 'rgba(99,102,241,0.55)',
               badge: 'PNG · JPG',
               badgeColor: 'bg-blue-500/15 text-blue-300',
             },
@@ -357,10 +357,9 @@ export default function MetinBelgeContent() {
               desc: 'MP4, MOV ve video dosyaları',
               icon: Video,
               gradient: 'linear-gradient(135deg, #ec4899, #f97316)',
-              glow: 'rgba(236,72,153,0.45)',
-              activeBg: 'linear-gradient(135deg, rgba(236,72,153,0.12) 0%, rgba(249,115,22,0.12) 100%)',
-              activeBorder: 'rgba(236,72,153,0.5)',
-              activeGlow: 'rgba(236,72,153,0.25)',
+              accent: '#ec4899',
+              activeBg: 'rgba(236,72,153,0.14)',
+              activeBorder: 'rgba(236,72,153,0.55)',
               badge: 'MP4 · MOV',
               badgeColor: 'bg-pink-500/15 text-pink-300',
             },
@@ -370,61 +369,47 @@ export default function MetinBelgeContent() {
               desc: 'PDF, DOCX ve belgeler',
               icon: FileText,
               gradient: 'linear-gradient(135deg, #10b981, #06b6d4)',
-              glow: 'rgba(16,185,129,0.45)',
-              activeBg: 'linear-gradient(135deg, rgba(16,185,129,0.12) 0%, rgba(6,182,212,0.12) 100%)',
-              activeBorder: 'rgba(16,185,129,0.5)',
-              activeGlow: 'rgba(16,185,129,0.25)',
+              accent: '#10b981',
+              activeBg: 'rgba(16,185,129,0.14)',
+              activeBorder: 'rgba(16,185,129,0.55)',
               badge: 'PDF · DOCX',
               badgeColor: 'bg-emerald-500/15 text-emerald-300',
             },
-          ].map(({ type, label, desc, icon: Icon, gradient, glow, activeBg, activeBorder, activeGlow, badge, badgeColor }) => {
+          ].map(({ type, label, desc, icon: Icon, gradient, accent, activeBg, activeBorder, badge, badgeColor }) => {
             const isActive = selectedType === type;
             return (
               <motion.div
                 key={type}
                 onClick={() => !loading && handleTypeChange(type as any)}
-                whileHover={loading ? {} : { y: -4, scale: 1.03 }}
-                whileTap={loading ? {} : { scale: 0.97 }}
+                whileHover={loading ? {} : { y: -2 }}
+                whileTap={loading ? {} : { scale: 0.98 }}
                 transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-                className={`relative rounded-2xl overflow-hidden p-4 md:p-6 ${loading ? 'pointer-events-none opacity-50' : 'cursor-pointer'}`}
+                className={`relative rounded-lg overflow-hidden p-4 md:p-6 transition-colors ${loading ? 'pointer-events-none opacity-50' : 'cursor-pointer'}`}
                 style={{
-                  background: isActive ? activeBg : 'rgba(45,45,45,0.85)',
-                  border: `1.5px solid ${isActive ? activeBorder : 'rgba(209,213,219,0.8)'}`,
-                  boxShadow: isActive
-                    ? `0 8px 32px ${activeGlow}, 0 2px 8px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.08)`
-                    : '0 2px 8px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.08)',
-                  backdropFilter: 'blur(12px)',
+                  background: isActive ? activeBg : '#2c2c2c',
+                  border: `1px solid ${isActive ? activeBorder : 'rgba(255,255,255,0.08)'}`,
                 }}
               >
-                {/* Top shine */}
-                <div className="absolute top-0 left-0 right-0 h-1/2 rounded-t-2xl pointer-events-none"
-                  style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0.45) 0%, transparent 100%)' }} />
-
-                {/* Active indicator bar */}
+                {/* Active top bar */}
                 {isActive && (
-                  <div className="absolute top-0 left-0 right-0 h-0.5 rounded-t-2xl"
-                    style={{ background: gradient }} />
+                  <div className="absolute top-0 left-0 right-0 h-0.5" style={{ background: accent }} />
                 )}
 
                 <div className="relative z-10 flex flex-col items-center text-center gap-3 md:gap-4">
                   {/* Icon box */}
                   <div
-                    className="w-12 h-12 md:w-16 md:h-16 rounded-2xl flex items-center justify-center shadow-lg transition-all duration-300"
-                    style={{
-                      background: gradient,
-                      boxShadow: isActive ? `0 6px 20px ${glow}` : `0 4px 12px ${glow.replace('0.45', '0.25')}`,
-                      transform: isActive ? 'rotate(3deg) scale(1.08)' : 'rotate(0deg) scale(1)',
-                    }}
+                    className="w-12 h-12 md:w-14 md:h-14 rounded-lg flex items-center justify-center"
+                    style={{ background: gradient }}
                   >
-                    <Icon className="w-6 h-6 md:w-8 md:h-8 text-white drop-shadow" />
+                    <Icon className="w-6 h-6 md:w-7 md:h-7 text-white" />
                   </div>
 
                   <div>
-                    <h3 className={`text-sm md:text-base font-bold mb-0.5 ${isActive ? 'text-white' : 'text-gray-300'}`}>{label}</h3>
-                    <p className="text-gray-400 text-[10px] md:text-xs leading-snug hidden md:block">{desc}</p>
+                    <h3 className={`text-sm md:text-base font-semibold mb-0.5 ${isActive ? 'text-white' : 'text-gray-300'}`}>{label}</h3>
+                    <p className="text-gray-500 text-[10px] md:text-xs leading-snug hidden md:block">{desc}</p>
                   </div>
 
-                  <span className={`text-[9px] md:text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeColor}`}>{badge}</span>
+                  <span className={`text-[9px] md:text-[10px] font-semibold px-2 py-0.5 rounded-md ${badgeColor}`}>{badge}</span>
                 </div>
               </motion.div>
             );
@@ -595,28 +580,7 @@ export default function MetinBelgeContent() {
               <Clock className="w-4 h-4 md:w-5 md:h-5 text-blue-400" />
               Geçerlilik Süresi
             </label>
-            <div className="grid grid-cols-3 md:grid-cols-6 gap-2 md:gap-3">
-              {[
-                { value: '1day', label: '1 Gün', icon: Timer, color: 'text-cyan-400', activeColor: 'border-cyan-500/50 bg-cyan-500/10' },
-                { value: '1week', label: '1 Hafta', icon: AlarmClock, color: 'text-blue-400', activeColor: 'border-blue-500/50 bg-blue-500/10' },
-                { value: '1month', label: '1 Ay', icon: CalendarDays, color: 'text-purple-400', activeColor: 'border-purple-500/50 bg-purple-500/10' },
-                { value: '3months', label: '3 Ay', icon: CalendarRange, color: 'text-orange-400', activeColor: 'border-orange-500/50 bg-orange-500/10' },
-                { value: '6months', label: '6 Ay', icon: CalendarRange, color: 'text-rose-400', activeColor: 'border-rose-500/50 bg-rose-500/10' },
-                { value: '12months', label: '12 Ay', icon: CalendarRange, color: 'text-amber-400', activeColor: 'border-amber-500/50 bg-amber-500/10' },
-              ].map((option) => (
-                <button
-                  key={option.value}
-                  onClick={() => setExpiration(option.value as any)}
-                  disabled={loading}
-                  className={`flex flex-col items-center gap-1 md:gap-2 p-2 md:p-4 rounded-2xl border transition-all disabled:opacity-50 disabled:cursor-not-allowed ${
-                    expiration === option.value ? option.activeColor : 'border-white/10 text-gray-400 hover:border-white/15'
-                  }`}
-                >
-                  <option.icon className={`w-4 h-4 md:w-5 md:h-5 ${expiration === option.value ? option.color : 'text-gray-400 opacity-60'}`} />
-                  <span className={`text-xs md:text-sm font-medium ${expiration === option.value ? option.color : ''}`}>{option.label}</span>
-                </button>
-              ))}
-            </div>
+            <DurationPicker value={expiration} onChange={setExpiration} disabled={loading} />
           </div>
 
           {/* Action Buttons */}

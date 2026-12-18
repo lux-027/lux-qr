@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Globe2, QrCode, FileText, MessageSquare, Phone, Scale, Lock, Info, Type, CreditCard, Wifi, Share2, Mic, Landmark, Image as ImageIcon, ShoppingBag, ExternalLink, ChevronLeft, ChevronRight} from 'lucide-react';
+import { Globe2, QrCode, FileText, MessageSquare, Phone, Lock, Info, Type, CreditCard, Wifi, Share2, Mic, Landmark, Image as ImageIcon, ShoppingBag, ExternalLink, ChevronLeft, ChevronRight, ArrowLeft} from 'lucide-react';
 import NextImage from 'next/image';
 import ShareButton from './ShareButton';
 import { useState, useEffect } from 'react';
@@ -16,58 +16,67 @@ interface SidebarProps {
 
 type NavItem = { href: string; label: string; icon: React.ElementType; color: string };
 
-// Fluent-style nav link: subtle hover fill, thin left accent bar when active
-function NavLink({ item, pathname, onNavigate, accent = 'blue', compact = false }: {
+// Fluent nav item — icon on top, label below (Clipchamp-style rail item)
+function NavLink({ item, pathname, onNavigate, compact = false }: {
   item: NavItem;
   pathname: string;
   onNavigate: () => void;
-  accent?: 'blue' | 'purple';
   compact?: boolean;
 }) {
   const isActive = pathname === item.href;
-  const accentText = accent === 'purple' ? 'text-purple-300' : 'text-blue-300';
-  const accentIcon = accent === 'purple' ? 'text-purple-400' : 'text-blue-400';
-  const accentBar = accent === 'purple' ? 'bg-purple-400' : 'bg-[#4cc2ff]';
 
   return (
     <Link
       href={item.href}
       onClick={onNavigate}
-      className={`relative flex items-center gap-2.5 rounded-md transition-colors duration-150 ${
-        compact ? 'px-2.5 py-1.5' : 'px-3 py-2'
+      className={`relative flex flex-col items-center justify-center gap-1.5 rounded-lg transition-colors duration-150 ${
+        compact ? 'px-2 py-2' : 'px-2 py-3'
       } ${
         isActive
-          ? `bg-white/[0.09] ${accentText} font-semibold`
-          : 'text-gray-300 hover:bg-white/[0.06] hover:text-white'
+          ? 'bg-white/[0.09] text-white'
+          : 'text-gray-400 hover:bg-white/[0.05] hover:text-white'
       }`}
     >
       {isActive && (
-        <span className={`absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-4 rounded-full ${accentBar}`} />
+        <span className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-6 rounded-full bg-[#c084fc]" />
       )}
-      <item.icon className={`w-4 h-4 shrink-0 ${isActive ? accentIcon : item.color}`} />
-      <span className="text-[13px] font-medium">{item.label}</span>
+      <item.icon className={`${compact ? 'w-4 h-4' : 'w-5 h-5'} shrink-0 ${isActive ? 'text-[#c084fc]' : item.color}`} />
+      <span className={`${compact ? 'text-[9px]' : 'text-[11.5px]'} font-medium text-center leading-tight`}>{item.label}</span>
     </Link>
+  );
+}
+
+// Same stacked style for non-link buttons (e.g. "QR Türleri" view switcher)
+function NavButton({ icon: Icon, label, color, onClick, trailing }: {
+  icon: React.ElementType;
+  label: string;
+  color: string;
+  onClick: () => void;
+  trailing?: React.ReactNode;
+}) {
+  return (
+    <button
+      onClick={onClick}
+      className="relative w-full flex flex-col items-center justify-center gap-1.5 rounded-lg px-2 py-3 text-gray-400 hover:bg-white/[0.05] hover:text-white transition-colors duration-150"
+    >
+      <Icon className={`w-5 h-5 shrink-0 ${color}`} />
+      <span className="text-[11.5px] font-medium text-center leading-tight flex items-center gap-1">
+        {label}
+        {trailing}
+      </span>
+    </button>
   );
 }
 
 export default function Sidebar({ isOpen, setIsOpen, isCollapsed = false, setIsCollapsed }: SidebarProps) {
   const pathname = usePathname();
 
-  const basicHrefs = ['/qr/metin', '/qr/resim-video-belge', '/qr/ses-dosyasi', '/qr/wifi', '/qr/iban'];
-  const advancedHrefs = ['/qr/kartvizit', '/qr/sosyal-medya', '/qr/fiyat-listesi', '/qr/bio-link'];
-
-  const [qrOpen, setQrOpen] = useState(false);
-  const [qrOpen2, setQrOpen2] = useState(false);
+  const [view, setView] = useState<'main' | 'qr'>('main');
   const [expandReady, setExpandReady] = useState(false);
 
-  const mainItems: NavItem[] = [
-    { href: '/', label: 'Ana Sayfa', icon: Globe2, color: 'text-gray-400' },
-  ];
-
-  // Auto-open the category that contains the current route
+  // Land on the QR list when the current page is a QR-type page
   useEffect(() => {
-    if (basicHrefs.includes(pathname)) setQrOpen(true);
-    else if (advancedHrefs.includes(pathname)) setQrOpen2(true);
+    setView(pathname.startsWith('/qr/') ? 'qr' : 'main');
   }, [pathname]);
 
   // Show expand button only after sidebar closing transition finishes
@@ -95,52 +104,18 @@ export default function Sidebar({ isOpen, setIsOpen, isCollapsed = false, setIsC
     { href: '/qr/bio-link', label: 'Bio Link', icon: ExternalLink, color: 'text-emerald-400' },
   ];
 
-  const otherItems: NavItem[] = [
+  const mainItems: NavItem[] = [
+    { href: '/', label: 'Ana Sayfa', icon: Globe2, color: 'text-gray-400' },
     { href: '/blog', label: 'NedQr Blog', icon: FileText, color: 'text-gray-400' },
     { href: '/faq', label: 'SSS', icon: MessageSquare, color: 'text-gray-400' },
     { href: '/contact', label: 'İletişim', icon: Phone, color: 'text-gray-400' },
   ];
 
   const legalItems: NavItem[] = [
-    { href: '/terms', label: 'Kullanım Şartları', icon: FileText, color: 'text-gray-500' },
-    { href: '/privacy', label: 'Gizlilik Politikası', icon: Lock, color: 'text-gray-500' },
+    { href: '/terms', label: 'Şartlar', icon: FileText, color: 'text-gray-500' },
+    { href: '/privacy', label: 'Gizlilik', icon: Lock, color: 'text-gray-500' },
     { href: '/about', label: 'Hakkımızda', icon: Info, color: 'text-gray-500' },
   ];
-
-  const SectionLabel = ({ children }: { children: React.ReactNode }) => (
-    <p className="px-3 pt-4 pb-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-gray-500 select-none">
-      {children}
-    </p>
-  );
-
-  const CategoryGroup = ({ label, items, open, onToggle, accent, tint }: {
-    label: string;
-    items: NavItem[];
-    open: boolean;
-    onToggle: () => void;
-    accent: 'blue' | 'purple';
-    tint: string;
-  }) => (
-    <div>
-      <button
-        onClick={onToggle}
-        className={`cursor-pointer w-full flex items-center gap-2 px-2.5 py-2 rounded-md text-[13px] font-medium transition-colors duration-150 ${
-          open ? 'text-white bg-white/[0.06]' : 'text-gray-300 hover:bg-white/[0.06] hover:text-white'
-        }`}
-      >
-        <ChevronRight className={`w-3.5 h-3.5 text-gray-500 transition-transform duration-200 ${open ? 'rotate-90' : ''}`} />
-        <QrCode className={`w-4 h-4 ${tint}`} />
-        <span>{label}</span>
-      </button>
-      <div className={`overflow-hidden transition-all duration-200 ${open ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}>
-        <div className="mt-0.5 ml-[19px] pl-3 border-l border-white/10 space-y-0.5">
-          {items.map((item) => (
-            <NavLink key={item.href} item={item} pathname={pathname} onNavigate={() => setIsOpen(false)} accent={accent} compact />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
 
   return (
     <>
@@ -154,7 +129,7 @@ export default function Sidebar({ isOpen, setIsOpen, isCollapsed = false, setIsC
 
       {/* Sidebar - Fixed on desktop, overlay on mobile */}
       <div
-        className={`fixed top-0 left-0 h-full w-60 bg-[#1f1f1f]/95 backdrop-blur-md z-50 border-r border-white/[0.08] shadow-xl transition-transform duration-300 ease-in-out flex flex-col ${
+        className={`fixed top-0 left-0 h-full w-28 bg-[#1f1f1f]/95 backdrop-blur-md z-50 border-r border-white/[0.08] shadow-xl transition-transform duration-300 ease-in-out flex flex-col ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         } ${isCollapsed ? 'md:-translate-x-full' : 'md:translate-x-0'}`}
       >
@@ -169,63 +144,87 @@ export default function Sidebar({ isOpen, setIsOpen, isCollapsed = false, setIsC
         </button>
 
         {/* Logo */}
-        <div className="px-4 pt-5 pb-4 border-b border-white/[0.08]">
-          <div className="flex items-center justify-between">
-            <Link href="/" className="flex items-center gap-2.5">
-              <NextImage src="/favicon.svg" alt="NedQr" width={32} height={32} className="rounded-md" />
-              <span className="text-lg font-semibold text-white tracking-tight">NedQr</span>
+        <div className="px-2 pt-4 pb-3 border-b border-white/[0.08]">
+          <div className="flex flex-col items-center gap-2">
+            <Link href="/" className="flex flex-col items-center gap-1.5">
+              <NextImage src="/favicon.svg" alt="NedQr" width={30} height={30} className="rounded-md" />
+              <span className="text-sm font-brand text-white">NedQr</span>
             </Link>
-            <div className="hidden md:block">
-              <ShareButton variant="solid" className="w-8 h-8" />
-            </div>
+            <ShareButton variant="solid" className="w-7 h-7 rounded-lg" />
           </div>
         </div>
 
         {/* Menu Items */}
         <div className="flex-1 overflow-y-auto py-2 px-2 bg-transparent">
-          <nav>
-            {mainItems.map((item) => (
+          {view === 'main' ? (
+            <nav className="space-y-1">
+              {mainItems.slice(0, 1).map((item) => (
+                <NavLink
+                  key={item.href}
+                  item={item}
+                  pathname={pathname}
+                  onNavigate={() => setIsOpen(false)}
+                />
+              ))}
+              <NavButton
+                icon={QrCode}
+                label="QR Türleri"
+                color="text-[#c084fc]"
+                onClick={() => setView('qr')}
+                trailing={<ChevronRight className="w-3.5 h-3.5 text-gray-500" />}
+              />
+              {mainItems.slice(1).map((item) => (
+                <NavLink
+                  key={item.href}
+                  item={item}
+                  pathname={pathname}
+                  onNavigate={() => setIsOpen(false)}
+                />
+              ))}
+            </nav>
+          ) : (
+            <nav className="space-y-1">
               <NavLink
-                key={item.href}
-                item={item}
+                item={mainItems[0]}
                 pathname={pathname}
                 onNavigate={() => setIsOpen(false)}
-                accent="blue"
               />
-            ))}
-
-            <SectionLabel>QR Türleri</SectionLabel>
-            <CategoryGroup
-              label="Temel QR Türleri"
-              items={qrItemsBasic}
-              open={qrOpen}
-              onToggle={() => { setQrOpen(o => !o); setQrOpen2(false); }}
-              accent="blue"
-              tint="text-blue-400"
-            />
-            <CategoryGroup
-              label="Gelişmiş QR Türleri"
-              items={qrItemsAdvanced}
-              open={qrOpen2}
-              onToggle={() => { setQrOpen2(o => !o); setQrOpen(false); }}
-              accent="purple"
-              tint="text-purple-400"
-            />
-
-            <SectionLabel>Sayfalar</SectionLabel>
-            {otherItems.map((item) => (
-              <NavLink key={item.href} item={item} pathname={pathname} onNavigate={() => setIsOpen(false)} />
-            ))}
-          </nav>
+              <button
+                onClick={() => setView('main')}
+                className="w-full flex items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 mb-2 text-[10.5px] font-medium text-gray-400 hover:bg-white/[0.05] hover:text-white transition-colors duration-150 border border-dashed border-white/[0.12]"
+              >
+                <ArrowLeft className="w-3.5 h-3.5 text-[#4cc2ff]" />
+                Geri
+              </button>
+              <p className="px-2 pb-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-gray-600 text-center select-none">Temel</p>
+              {qrItemsBasic.map((item) => (
+                <NavLink
+                  key={item.href}
+                  item={item}
+                  pathname={pathname}
+                  onNavigate={() => setIsOpen(false)}
+                />
+              ))}
+              <div className="flex items-center gap-2 px-2 pt-3 pb-1 select-none">
+                <span className="flex-1 h-px bg-white/[0.08]" />
+                <span className="text-[9px] font-semibold uppercase tracking-[0.14em] text-gray-600">Gelişmiş</span>
+                <span className="flex-1 h-px bg-white/[0.08]" />
+              </div>
+              {qrItemsAdvanced.map((item) => (
+                <NavLink
+                  key={item.href}
+                  item={item}
+                  pathname={pathname}
+                  onNavigate={() => setIsOpen(false)}
+                />
+              ))}
+            </nav>
+          )}
         </div>
 
         {/* Legal Section - Fixed at bottom */}
         <div className="border-t border-white/[0.08]">
           <div className="px-2 pt-2 pb-1">
-            <div className="flex items-center gap-1.5 mb-1 px-2.5">
-              <Scale className="w-3.5 h-3.5 text-gray-500" />
-              <p className="text-[10px] text-gray-500 font-semibold uppercase tracking-[0.14em]">Yasal</p>
-            </div>
             <nav className="space-y-0.5">
               {legalItems.map((item) => (
                 <NavLink key={item.href} item={item} pathname={pathname} onNavigate={() => setIsOpen(false)} compact />
@@ -234,9 +233,9 @@ export default function Sidebar({ isOpen, setIsOpen, isCollapsed = false, setIsC
           </div>
 
           {/* Copyright */}
-          <div className="px-4 py-3 border-t border-white/[0.06]">
-            <p className="text-[11px] text-gray-500 text-center">
-              © 2026 NedQr. Tüm hakları saklıdır.
+          <div className="px-2 py-2.5 border-t border-white/[0.06]">
+            <p className="text-[10px] text-gray-500 text-center">
+              © 2026 NedQr
             </p>
           </div>
         </div>

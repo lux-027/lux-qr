@@ -2,36 +2,13 @@
 
 import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-  User,
-  Link as LinkIcon,
-  Plus,
-  Trash2,
-  ArrowRight,
-  Loader2,
-  Image as ImageIcon,
-  QrCode,
-  ExternalLink,
-  Palette,
-  RefreshCcw,
-  Sparkles,
-  Briefcase,
-  Calendar,
-  CalendarDays,
-  CalendarRange,
-  Timer,
-  AlarmClock,
-  Store,
-  Heart,
-  Share2,
-  Clock,
-  Eye,
-} from 'lucide-react';
+import { User, Link as LinkIcon, Plus, Trash2, ArrowRight, Loader2, Image as ImageIcon, QrCode, ExternalLink, Palette, RefreshCcw, Sparkles, Briefcase, Calendar, Store, Heart, Share2, Clock, Eye } from 'lucide-react';
 import QrTypeHero from '@/components/QrTypeHero';
 import { useRouter } from 'next/navigation';
 import { showNotification } from '@/components/Notification';
 import { getBioTheme, getLinkIcon } from '@/lib/bioTheme';
 
+import { DurationPicker } from '@/components/QrForm';
 interface BioLink {
   id: string;
   title: string;
@@ -228,7 +205,7 @@ export default function BioLinkContent() {
         }
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_360px] gap-5 w-full mx-auto">
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_440px] gap-5 w-full mx-auto">
         {/* Editor */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -291,36 +268,6 @@ export default function BioLinkContent() {
               </div>
             </div>
           </div>
-
-          {/* Background */}
-          <div className="card-premium p-4 md:p-5">
-              <h2 className="text-sm md:text-lg font-bold text-white mb-2 flex items-center gap-2">
-                <Palette className="w-3.5 h-3.5 md:w-5 md:h-5 text-pink-400" />
-                Arka Plan
-              </h2>
-
-            {/* Presets */}
-            <div className="grid grid-cols-10 sm:grid-cols-6 md:grid-cols-7 gap-1 md:gap-2 mb-2 md:mb-4">
-              {backgrounds.map((bg) => (
-                <button
-                  key={bg.id}
-                  onClick={() => setData((p) => ({ ...p, background: bg.value }))}
-                  className={`relative aspect-square rounded-lg overflow-hidden border-2 transition-all ${
-                    data.background === bg.value
-                      ? 'border-white/70 ring-2 ring-white/50 scale-[1.05] shadow-lg shadow-white/10'
-                      : 'border-transparent hover:border-white/30 hover:scale-[1.02]'
-                  }`}
-                  style={{ background: bg.value, backgroundSize: 'cover', backgroundPosition: 'center' }}
-                  title={bg.name}
-                />
-              ))}
-            </div>
-            <p className="text-gray-400 text-[10px] md:text-xs leading-relaxed flex items-start gap-2">
-              <Palette className="w-3.5 h-3.5 md:w-4 md:h-4 text-pink-400 flex-shrink-0 mt-0.5" />
-              Seçtiğiniz renk, Bio Link sayfanızın arka planı ve QR sonuç ekranında otomatik olarak kullanılır. 30 farklı hazır gradyan temasından istediğinizi deneyebilirsiniz.
-            </p>
-          </div>
-
 
           {/* Links */}
           <div className="card-premium p-4 md:p-5">
@@ -406,28 +353,7 @@ export default function BioLinkContent() {
               <Clock className="w-4 h-4 md:w-5 md:h-5 text-orange-400" />
               QR Geçerlilik Süresi
             </label>
-            <div className="grid grid-cols-3 md:grid-cols-6 gap-2 md:gap-3">
-              {[
-                { value: '1day', label: '1 Gün', icon: Timer, color: 'text-cyan-400', activeColor: 'border-cyan-500/50 bg-cyan-500/10' },
-                { value: '1week', label: '1 Hafta', icon: AlarmClock, color: 'text-blue-400', activeColor: 'border-blue-500/50 bg-blue-500/10' },
-                { value: '1month', label: '1 Ay', icon: CalendarDays, color: 'text-purple-400', activeColor: 'border-purple-500/50 bg-purple-500/10' },
-                { value: '3months', label: '3 Ay', icon: CalendarRange, color: 'text-orange-400', activeColor: 'border-orange-500/50 bg-orange-500/10' },
-                { value: '6months', label: '6 Ay', icon: CalendarRange, color: 'text-rose-400', activeColor: 'border-rose-500/50 bg-rose-500/10' },
-                { value: '12months', label: '12 Ay', icon: CalendarRange, color: 'text-amber-400', activeColor: 'border-amber-500/50 bg-amber-500/10' },
-              ].map((option) => (
-                <button
-                  key={option.value}
-                  onClick={() => setExpiration(option.value as typeof expiration)}
-                  disabled={isGenerating}
-                  className={`flex flex-col items-center gap-1 md:gap-2 p-2 md:p-3 rounded-lg border transition-all disabled:opacity-50 disabled:cursor-not-allowed ${
-                    expiration === option.value ? option.activeColor : 'border-white/10 text-gray-400 hover:border-white/15'
-                  }`}
-                >
-                  <option.icon className={`w-4 h-4 md:w-5 md:h-5 ${expiration === option.value ? option.color : 'text-gray-400'}`} />
-                  <span className={`text-[11px] md:text-xs font-medium ${expiration === option.value ? option.color : ''}`}>{option.label}</span>
-                </button>
-              ))}
-            </div>
+            <DurationPicker value={expiration} onChange={setExpiration} disabled={isGenerating} />
           </div>
 
           {/* Generate */}
@@ -488,7 +414,7 @@ export default function BioLinkContent() {
           </div>
           <div className="flex-1 flex items-center justify-center min-h-0">
             <div className={`transition-all ${
-              previewMode === 'phone' ? 'w-[220px]' : 'w-[320px]'
+              previewMode === 'phone' ? 'w-[270px]' : 'w-full max-w-[400px]'
             }`}>
               {previewMode === 'phone' ? (
                 <div className="relative rounded-[2rem] p-1.5 border-[3px] border-white/15">
@@ -505,35 +431,39 @@ export default function BioLinkContent() {
                       }}
                     />
                     <div className={`absolute inset-0 ${bioTheme.overlay}`} />
-                    <div className="relative z-10 flex flex-col items-center justify-center h-full px-3 py-4 text-center">
-                      {data.logoUrl ? (
-                        <img src={data.logoUrl} alt={data.title} className={`w-11 h-11 rounded-full object-cover ring-2 ${bioTheme.avatarRing} mb-1.5`} />
-                      ) : (
-                        <div className={`w-11 h-11 rounded-full border ${bioTheme.avatarFallback} backdrop-blur-md flex items-center justify-center mb-1.5`}>
-                          <User className="w-5 h-5" />
-                        </div>
-                      )}
-                      <h2 className={`text-xs font-bold ${bioTheme.title} mb-0.5 leading-tight px-1`}>{data.title || 'İsminiz'}</h2>
-                      {data.username && <p className={`${bioTheme.subtitle} text-[10px] mb-2`}>@{data.username}</p>}
-                      <div className="w-full max-w-[180px] space-y-1">
-                        {data.links.map((link) => {
-                          const LinkIconCmp = getLinkIcon(link.url);
-                          return (
-                            <a
-                              key={link.id}
-                              href={link.url || '#'}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className={`flex items-center justify-center gap-1 w-full py-1 px-2 rounded-lg border backdrop-blur-md font-medium transition-all text-[9px] ${bioTheme.linkButton}`}
-                            >
-                              <LinkIconCmp className="w-2.5 h-2.5 flex-shrink-0 opacity-80" />
-                              <span className="truncate">{link.title || 'Link Başlığı'}</span>
-                            </a>
-                          );
-                        })}
-                        {data.links.length === 0 && <div className={`py-2 ${bioTheme.muted} text-[10px]`}>Linkler burada görünecek</div>}
+                    <div className="relative z-10 flex flex-col items-center h-full px-3 py-3 text-center overflow-hidden">
+                      <div className="flex flex-col items-center shrink-0">
+                        {data.logoUrl ? (
+                          <img src={data.logoUrl} alt={data.title} className={`w-11 h-11 rounded-full object-cover ring-2 ${bioTheme.avatarRing} mb-1.5`} />
+                        ) : (
+                          <div className={`w-11 h-11 rounded-full border ${bioTheme.avatarFallback} backdrop-blur-md flex items-center justify-center mb-1.5`}>
+                            <User className="w-5 h-5" />
+                          </div>
+                        )}
+                        <h2 className={`text-xs font-bold ${bioTheme.title} mb-0.5 leading-tight px-1`}>{data.title || 'İsminiz'}</h2>
+                        {data.username && <p className={`${bioTheme.subtitle} text-[10px]`}>@{data.username}</p>}
                       </div>
-                      <div className="mt-auto pt-2 px-0.5">
+                      <div className="flex-1 min-h-0 w-full overflow-y-auto flex flex-col items-center justify-center py-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                        <div className="w-full max-w-[180px] space-y-1">
+                          {data.links.map((link) => {
+                            const LinkIconCmp = getLinkIcon(link.url);
+                            return (
+                              <a
+                                key={link.id}
+                                href={link.url || '#'}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={`flex items-center justify-center gap-1 w-full py-1 px-2 rounded-lg border backdrop-blur-md font-medium transition-all text-[9px] ${bioTheme.linkButton}`}
+                              >
+                                <LinkIconCmp className="w-2.5 h-2.5 flex-shrink-0 opacity-80" />
+                                <span className="truncate">{link.title || 'Link Başlığı'}</span>
+                              </a>
+                            );
+                          })}
+                          {data.links.length === 0 && <div className={`py-2 ${bioTheme.muted} text-[10px]`}>Linkler burada görünecek</div>}
+                        </div>
+                      </div>
+                      <div className="shrink-0 pt-1 px-0.5">
                         <p className={`${bioTheme.muted} text-[8px] font-semibold tracking-wide flex items-center gap-1`}>
                           <QrCode className="w-2.5 h-2.5" />
                           NedQr ile oluşturuldu
@@ -560,7 +490,7 @@ export default function BioLinkContent() {
                       }}
                     />
                     <div className={`absolute inset-0 ${bioTheme.overlay}`} />
-                    <div className="relative z-10 flex flex-col md:flex-row items-center justify-center gap-2 h-full px-3 py-2 text-center md:text-left">
+                    <div className="relative z-10 flex flex-col md:flex-row items-center justify-center gap-2 h-full px-3 py-2 text-center md:text-left overflow-hidden">
                       <div className="flex flex-col items-center md:items-start flex-shrink-0">
                         {data.logoUrl ? (
                           <img src={data.logoUrl} alt={data.title} className={`w-9 h-9 rounded-full object-cover ring-2 ${bioTheme.avatarRing} mb-1`} />
@@ -572,7 +502,7 @@ export default function BioLinkContent() {
                         <h2 className={`text-[10px] font-bold ${bioTheme.title} leading-tight`}>{data.title || 'İsminiz'}</h2>
                         {data.username && <p className={`${bioTheme.subtitle} text-[9px]`}>@{data.username}</p>}
                       </div>
-                      <div className="w-full max-w-[160px] space-y-0.5">
+                      <div className="w-full max-w-[160px] space-y-0.5 max-h-full overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                         {data.links.map((link) => {
                           const LinkIconCmp = getLinkIcon(link.url);
                           return (
@@ -600,6 +530,32 @@ export default function BioLinkContent() {
                   </div>
                 </div>
               )}
+            </div>
+          </div>
+
+          {/* Background picker — horizontal scroll strip under the preview */}
+          <div className="mt-4 pt-4 border-t border-white/[0.08]">
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="text-sm font-semibold text-gray-400 uppercase tracking-wider flex items-center gap-2">
+                <Palette className="w-4 h-4 text-pink-400" />
+                Arka Plan
+              </h3>
+              <span className="text-[10px] text-gray-500">Kaydırarak seç</span>
+            </div>
+            <div className="flex gap-2 overflow-x-auto pb-2 -mx-1 px-1 [scrollbar-width:thin]">
+              {backgrounds.map((bg) => (
+                <button
+                  key={bg.id}
+                  onClick={() => setData((p) => ({ ...p, background: bg.value }))}
+                  className={`relative w-12 h-12 shrink-0 rounded-lg overflow-hidden border-2 transition-all ${
+                    data.background === bg.value
+                      ? 'border-white/70 ring-2 ring-white/40'
+                      : 'border-transparent hover:border-white/30'
+                  }`}
+                  style={{ background: bg.value, backgroundSize: 'cover', backgroundPosition: 'center' }}
+                  title={bg.name}
+                />
+              ))}
             </div>
           </div>
         </motion.div>
