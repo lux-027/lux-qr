@@ -1,6 +1,6 @@
 'use client';
 
-import { Clock, Timer, AlarmClock, CalendarDays, CalendarRange } from 'lucide-react';
+import { Clock, Timer, AlarmClock, CalendarDays, CalendarRange, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 export type Expiration = '1day' | '1week' | '1month' | '3months' | '6months' | '12months';
@@ -46,33 +46,41 @@ const DURATION_OPTIONS: { value: Expiration; label: string; icon: LucideIcon }[]
   { value: '12months', label: '12 Ay', icon: CalendarRange },
 ];
 
-// Unified flat duration picker — single accent instead of rainbow chips
+// Unified flat duration picker — ‹ › stepper (Fluent, single accent)
 export function DurationPicker({ value, onChange, disabled }: {
   value: string;
   onChange: (v: Expiration) => void;
   disabled?: boolean;
 }) {
+  const idx = Math.max(0, DURATION_OPTIONS.findIndex((o) => o.value === value));
+  const current = DURATION_OPTIONS[idx];
+  const CurrentIcon = current.icon;
+  const arrowCls = 'w-9 h-10 shrink-0 flex items-center justify-center rounded-md text-gray-400 hover:text-white hover:bg-white/[0.08] transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-gray-400';
   return (
-    <div className="grid grid-cols-3 md:grid-cols-6 gap-2">
-      {DURATION_OPTIONS.map((option) => {
-        const active = value === option.value;
-        return (
-          <button
-            key={option.value}
-            type="button"
-            onClick={() => onChange(option.value)}
-            disabled={disabled}
-            className={`flex flex-col items-center gap-1.5 py-3 rounded-lg border transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed ${
-              active
-                ? 'border-[#4cc2ff]/60 bg-[#4cc2ff]/10 text-[#7cd4ff]'
-                : 'border-white/[0.09] bg-white/[0.03] text-gray-400 hover:bg-white/[0.06] hover:text-gray-200'
-            }`}
-          >
-            <option.icon className={`w-4 h-4 ${active ? 'text-[#4cc2ff]' : ''}`} />
-            <span className="text-xs font-medium">{option.label}</span>
-          </button>
-        );
-      })}
+    <div className="flex items-center gap-2 rounded-lg border border-white/[0.09] bg-white/[0.03] px-2 py-1.5">
+      <button
+        type="button"
+        onClick={() => onChange(DURATION_OPTIONS[(idx - 1 + DURATION_OPTIONS.length) % DURATION_OPTIONS.length].value)}
+        disabled={disabled}
+        className={arrowCls}
+        aria-label="Süreyi azalt"
+      >
+        <ChevronLeft className="w-4 h-4" />
+      </button>
+      <div className="flex-1 flex items-center justify-center gap-2 min-w-0">
+        <CurrentIcon className="w-4 h-4 text-[#4cc2ff] shrink-0" />
+        <span className="text-sm font-medium text-white truncate">{current.label}</span>
+        <span className="text-[10px] text-gray-500 shrink-0">{idx + 1}/{DURATION_OPTIONS.length}</span>
+      </div>
+      <button
+        type="button"
+        onClick={() => onChange(DURATION_OPTIONS[(idx + 1) % DURATION_OPTIONS.length].value)}
+        disabled={disabled}
+        className={arrowCls}
+        aria-label="Süreyi artır"
+      >
+        <ChevronRight className="w-4 h-4" />
+      </button>
     </div>
   );
 }
