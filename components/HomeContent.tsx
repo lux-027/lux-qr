@@ -227,6 +227,9 @@ function CtaButton() {
 
 type FaqCategory = { label: string; icon: React.ElementType; from: string; to: string; glow: string; accent: string; items: { question: string; answer: string }[] };
 function ExtraContent({ openFaq, setOpenFaq, faqCategories }: { openFaq: string | null; setOpenFaq: (v: string | null) => void; faqCategories: FaqCategory[] }) {
+  const [seoOpen, setSeoOpen] = useState(false);
+  const [dynOpen, setDynOpen] = useState(false);
+  const [secOpen, setSecOpen] = useState(false);
   return (
     <>
         <motion.div
@@ -239,15 +242,25 @@ function ExtraContent({ openFaq, setOpenFaq, faqCategories }: { openFaq: string 
             NedQR ile Profesyonel ve Dinamik QR Kod Yönetimi
           </h2>
           <div className="space-y-4 md:space-y-6 text-gray-400 leading-relaxed text-sm md:text-lg">
-            <p className="border-l-4 border-blue-500/50 pl-3 md:pl-4">
+            <p className="border-l-4 border-blue-500/50 pl-3 md:pl-4 mb-0">
               QR kodları, modern iş dünyasında dijital ve fiziksel dünyaları birbirine bağlayan en güçlü araçlardan biri haline gelmiştir. Restoranlarda menülere hızlı erişim sağlamak, sosyal medya hesaplarını büyütmek, dijital pazarlama kampanyalarını optimize etmek ve işletmelerin müşteri deneyimini geliştirmek için QR kod teknolojisi vazgeçilmezdir. NedQR platformu, bu ihtiyacı karşılamak için gelişmiş QR kod çözümleri sunar.
             </p>
-            <p className="border-l-4 border-purple-500/50 pl-3 md:pl-4">
-              İş dünyasında vCard QR kodları, profesyonel kartvizitlerin dijital dönüşümünü sağlar. Toplantılarda, networking etkinliklerinde ve iş toplantılarında tek bir tarama ile tüm iletişim bilgilerinizi paylaşabilirsiniz. WiFi QR kodları, restoranlar, kafeler, oteller ve ofislerde müşterilere şifre paylaşımı sorununu ortadan kaldırır. Sosyal medya QR kodları, Instagram, TikTok ve diğer platformlarda takipçi kitlenizi artırmanızı sağlarken, Link-in-bio QR kodları ile tüm dijital varlıklarınızı tek bir noktada toplayabilirsiniz.
-            </p>
-            <p className="border-l-4 border-cyan-500/50 pl-3 md:pl-4">
-              Dijital pazarlamada QR kodlar, kampanyaların takibini kolaylaştırır, kullanıcı etkileşimini ölçer ve dönüşüm oranlarını artırır. NedQR ile oluşturulan QR kodlar, yüksek çözünürlüklü baskı kalitesi ve tarama hızı ile markanızın profesyonel imajını güçlendirir. Mobil uyumlu yapısı sayesinde her cihazda kusursuz çalışır ve kullanıcı dostu arayüzü ile QR kod oluşturma sürecini saniyeler içinde tamamlamanızı sağlar.
-            </p>
+            <div className={`${seoOpen ? 'block' : 'hidden'} md:contents`}>
+              <p className="border-l-4 border-purple-500/50 pl-3 md:pl-4 mb-4 md:mb-6">
+                İş dünyasında vCard QR kodları, profesyonel kartvizitlerin dijital dönüşümünü sağlar. Toplantılarda, networking etkinliklerinde ve iş toplantılarında tek bir tarama ile tüm iletişim bilgilerinizi paylaşabilirsiniz. WiFi QR kodları, restoranlar, kafeler, oteller ve ofislerde müşterilere şifre paylaşımı sorununu ortadan kaldırır. Sosyal medya QR kodları, Instagram, TikTok ve diğer platformlarda takipçi kitlenizi artırmanızı sağlarken, Link-in-bio QR kodları ile tüm dijital varlıklarınızı tek bir noktada toplayabilirsiniz.
+              </p>
+              <p className="border-l-4 border-cyan-500/50 pl-3 md:pl-4 mb-0">
+                Dijital pazarlamada QR kodlar, kampanyaların takibini kolaylaştırır, kullanıcı etkileşimini ölçer ve dönüşüm oranlarını artırır. NedQR ile oluşturulan QR kodlar, yüksek çözünürlüklü baskı kalitesi ve tarama hızı ile markanızın profesyonel imajını güçlendirir. Mobil uyumlu yapısı sayesinde her cihazda kusursuz çalışır ve kullanıcı dostu arayüzü ile QR kod oluşturma sürecini saniyeler içinde tamamlamanızı sağlar.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setSeoOpen(!seoOpen)}
+              className="md:hidden flex items-center gap-1 text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors mt-1"
+            >
+              {seoOpen ? 'Daha az göster' : 'Devamını oku'}
+              <ChevronDown className={`w-3.5 h-3.5 transition-transform ${seoOpen ? 'rotate-180' : ''}`} />
+            </button>
           </div>
         </motion.div>
 
@@ -273,30 +286,40 @@ function ExtraContent({ openFaq, setOpenFaq, faqCategories }: { openFaq: string 
                 </p>
               </div>
             </div>
-            
-            <div className="flex items-start gap-3 md:gap-4">
-              <div className="flex-shrink-0 w-8 h-8 md:w-10 md:h-10 rounded-2xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center shadow-md md:shadow-lg">
-                <span className="text-white font-bold text-sm md:text-base">2</span>
+
+            <div className={`${dynOpen ? 'contents' : 'hidden'} md:contents`}>
+              <div className="flex items-start gap-3 md:gap-4 mb-4 md:mb-8">
+                <div className="flex-shrink-0 w-8 h-8 md:w-10 md:h-10 rounded-2xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center shadow-md md:shadow-lg">
+                  <span className="text-white font-bold text-sm md:text-base">2</span>
+                </div>
+                <div>
+                  <h3 className="text-base md:text-xl font-semibold text-white mb-1 md:mb-2">Gelişmiş Veri Analitiği</h3>
+                  <p className="text-gray-300 leading-relaxed text-xs md:text-sm">
+                    NedQR dinamik QR kodları ile tarama istatistiklerini takip edebilir, coğrafi konum verilerini analiz edebilir ve kullanıcı etkileşimini ölçebilirsiniz. Hangi saatlerde daha fazla tarama yapıldığını, hangi bölgelerden ilgi gördüğünüzü ve kampanyalarınızın performansını detaylı raporlarla inceleyebilirsiniz.
+                  </p>
+                </div>
               </div>
-              <div>
-                <h3 className="text-base md:text-xl font-semibold text-white mb-1 md:mb-2">Gelişmiş Veri Analitiği</h3>
-                <p className="text-gray-300 leading-relaxed text-xs md:text-sm">
-                  NedQR dinamik QR kodları ile tarama istatistiklerini takip edebilir, coğrafi konum verilerini analiz edebilir ve kullanıcı etkileşimini ölçebilirsiniz. Hangi saatlerde daha fazla tarama yapıldığını, hangi bölgelerden ilgi gördüğünüzü ve kampanyalarınızın performansını detaylı raporlarla inceleyebilirsiniz.
-                </p>
+
+              <div className="flex items-start gap-3 md:gap-4">
+                <div className="flex-shrink-0 w-8 h-8 md:w-10 md:h-10 rounded-2xl bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center shadow-md md:shadow-lg">
+                  <span className="text-white font-bold text-sm md:text-base">3</span>
+                </div>
+                <div>
+                  <h3 className="text-base md:text-xl font-semibold text-white mb-1 md:mb-2">Tıklama Takibi ve Optimizasyon</h3>
+                  <p className="text-gray-300 leading-relaxed text-xs md:text-sm">
+                    Her QR kod taraması kaydedilir ve analiz edilir. Bu veriler sayesinde pazarlama stratejilerinizi optimize edebilir, hedef kitlenizin davranışlarını daha iyi anlayabilir ve dönüşüm oranlarınızı artırabilirsiniz. A/B testleri yaparak farklı QR kod versiyonlarının performansını karşılaştırabilirsiniz.
+                  </p>
+                </div>
               </div>
             </div>
-            
-            <div className="flex items-start gap-3 md:gap-4">
-              <div className="flex-shrink-0 w-8 h-8 md:w-10 md:h-10 rounded-2xl bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center shadow-md md:shadow-lg">
-                <span className="text-white font-bold text-sm md:text-base">3</span>
-              </div>
-              <div>
-                <h3 className="text-base md:text-xl font-semibold text-white mb-1 md:mb-2">Tıklama Takibi ve Optimizasyon</h3>
-                <p className="text-gray-300 leading-relaxed text-xs md:text-sm">
-                  Her QR kod taraması kaydedilir ve analiz edilir. Bu veriler sayesinde pazarlama stratejilerinizi optimize edebilir, hedef kitlenizin davranışlarını daha iyi anlayabilir ve dönüşüm oranlarınızı artırabilirsiniz. A/B testleri yaparak farklı QR kod versiyonlarının performansını karşılaştırabilirsiniz.
-                </p>
-              </div>
-            </div>
+            <button
+              type="button"
+              onClick={() => setDynOpen(!dynOpen)}
+              className="md:hidden flex items-center gap-1 text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors"
+            >
+              {dynOpen ? 'Daha az göster' : 'Devamını oku'}
+              <ChevronDown className={`w-3.5 h-3.5 transition-transform ${dynOpen ? 'rotate-180' : ''}`} />
+            </button>
           </div>
         </motion.div>
 
@@ -432,19 +455,27 @@ function ExtraContent({ openFaq, setOpenFaq, faqCategories }: { openFaq: string 
                   Belirlediğiniz geçerlilik süresi dolduğunda verileriniz otomatik olarak sistemden güvenli bir şekilde silinir. Bu sayede verilerinizin kontrolü sizde kalır ve gizliliğiniz korunur.
                 </p>
               </div>
-              <div className="bg-white/5 border border-white/10 rounded-2xl p-3 md:p-6 hover:border-cyan-500/30 transition-colors">
+              <div className={`bg-white/5 border border-white/10 rounded-2xl p-3 md:p-6 hover:border-cyan-500/30 transition-colors ${secOpen ? '' : 'hidden'} md:block`}>
                 <h3 className="text-sm md:text-lg font-semibold text-white mb-2 md:mb-3">GDPR Uyumluluğu</h3>
                 <p className="text-gray-300 leading-relaxed text-xs md:text-sm">
                   Platformumuz Avrupa Birliği Genel Veri Koruma Tüzüğü (GDPR) ile tam uyumludur. Veri işleme politikalarımız şeffaftır ve kullanıcı haklarına saygı duyarız.
                 </p>
               </div>
-              <div className="bg-white/5 border border-white/10 rounded-2xl p-3 md:p-6 hover:border-pink-500/30 transition-colors">
+              <div className={`bg-white/5 border border-white/10 rounded-2xl p-3 md:p-6 hover:border-pink-500/30 transition-colors ${secOpen ? '' : 'hidden'} md:block`}>
                 <h3 className="text-sm md:text-lg font-semibold text-white mb-2 md:mb-3">Güvenli Altyapı</h3>
                 <p className="text-gray-300 leading-relaxed text-xs md:text-sm">
                   Vercel'in güçlü altyapısı ve modern güvenlik protokolleri ile platformumuz sürekli olarak güvenlik testlerinden geçer. DDoS koruması, SSL sertifikası ve düzenli güvenlik güncellemeleri ile verileriniz güvende.
                 </p>
               </div>
             </div>
+            <button
+              type="button"
+              onClick={() => setSecOpen(!secOpen)}
+              className="md:hidden flex items-center gap-1 text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors mt-3"
+            >
+              {secOpen ? 'Daha az göster' : 'Devamını oku'}
+              <ChevronDown className={`w-3.5 h-3.5 transition-transform ${secOpen ? 'rotate-180' : ''}`} />
+            </button>
           </div>
         </motion.div>
 
