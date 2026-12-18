@@ -14,7 +14,7 @@ export default function MobileHeader({ isOpen, onMenuClick }: MobileHeaderProps)
     <header className="md:hidden fixed top-0 left-0 right-0 z-50 bg-[#1f1f1f]/95 backdrop-blur-md border-b border-white/[0.08]">
       <div className="flex items-center justify-between px-4 py-2.5">
         <Link href="/" className="flex items-center gap-2">
-          <Image src="/favicon.svg" alt="NedQr" width={28} height={28} className="rounded-md" />
+          <Image src="/favicon.svg" alt="NedQr" width={34} height={34} className="rounded-md" />
           <span className="text-base font-brand text-white">NedQr</span>
         </Link>
 

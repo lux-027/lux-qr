@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
-import { Space_Grotesk } from "next/font/google";
+import { Orbitron } from "next/font/google";
 import LayoutWrapper from "@/components/LayoutWrapper";
 import PageWrapper from "@/components/PageWrapper";
 import Script from "next/script";
@@ -11,9 +11,9 @@ import "./globals.css";
 const Footer = dynamic(() => import("@/components/Footer"), { ssr: false });
 
 // Brand wordmark font — modern, geometric
-const brandFont = Space_Grotesk({
+const brandFont = Orbitron({
   subsets: ["latin"],
-  weight: ["500", "700"],
+  weight: ["700", "800"],
   variable: "--font-brand",
 });
 
