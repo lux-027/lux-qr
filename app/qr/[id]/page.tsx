@@ -22,7 +22,7 @@ export default function QRResultPage({ params }: { params: { id: string } }) {
   const [qrColor, setQrColor] = useState<'black' | 'neon' | 'sunset' | 'arctic' | 'berry'>('black');
 
   const getNedCenterLogo = (textColor: string) =>
-    `data:image/svg+xml;base64,${typeof window !== 'undefined' ? btoa(`<svg xmlns="http://www.w3.org/2000/svg" width="220" height="100"><rect width="220" height="100" rx="28" fill="#ffffff"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="48" font-weight="800" fill="${textColor}" letter-spacing="12">N E D</text></svg>`) : ''}`;
+    `data:image/svg+xml;base64,${typeof window !== 'undefined' ? btoa(`<svg xmlns="http://www.w3.org/2000/svg" width="220" height="100"><rect width="220" height="100" rx="28" fill="#ffffff"/><g fill="none" stroke="${textColor}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M60 68 V32 L84 68 V32"/><path d="M98 32 H120 M98 50 H115 M98 68 H120 M98 32 V68"/><path d="M134 32 V68 M134 32 H142 A18 18 0 0 1 142 68 H134"/></g></svg>`) : ''}`;
 
   const colorThemes: Record<typeof qrColor, { stops: { offset: number; color: string }[]; label: string }> = {
     black: { label: 'Siyah', stops: [{ offset: 0, color: '#000000' }, { offset: 0.5, color: '#374151' }, { offset: 1, color: '#000000' }] },
@@ -1045,7 +1045,7 @@ export default function QRResultPage({ params }: { params: { id: string } }) {
                   </div>
 
                   <div className="mt-3 text-center">
-                    <p className={`text-xl font-black tracking-[0.25em] bg-gradient-to-r bg-clip-text text-transparent ${
+                    <p className={`font-brand text-xl tracking-[0.18em] bg-gradient-to-r bg-clip-text text-transparent ${
                       qrColor === 'black' ? 'from-gray-200 via-gray-400 to-gray-200' :
                       qrColor === 'neon' ? 'from-lime-300 via-green-500 to-emerald-600' :
                       qrColor === 'sunset' ? 'from-amber-300 via-orange-500 to-red-600' :
