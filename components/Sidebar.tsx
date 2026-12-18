@@ -17,11 +17,12 @@ interface SidebarProps {
 type NavItem = { href: string; label: string; icon: React.ElementType; color: string };
 
 // Fluent nav item — icon on top, label below (Clipchamp-style rail item)
-function NavLink({ item, pathname, onNavigate, compact = false }: {
+function NavLink({ item, pathname, onNavigate, compact = false, trailing }: {
   item: NavItem;
   pathname: string;
   onNavigate: () => void;
   compact?: boolean;
+  trailing?: React.ReactNode;
 }) {
   const isActive = pathname === item.href;
 
@@ -41,30 +42,11 @@ function NavLink({ item, pathname, onNavigate, compact = false }: {
         <span className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-6 rounded-full bg-[#c084fc]" />
       )}
       <item.icon className={`${compact ? 'w-3.5 h-3.5 md:w-4 md:h-4' : 'w-4 h-4 md:w-5 md:h-5'} shrink-0 ${isActive ? 'text-[#c084fc]' : item.color}`} />
-      <span className={`${compact ? 'text-[8px] md:text-[9px]' : 'text-[10px] md:text-[11.5px]'} font-medium text-center leading-tight`}>{item.label}</span>
-    </Link>
-  );
-}
-
-// Same stacked style for non-link buttons (e.g. "QR Türleri" view switcher)
-function NavButton({ icon: Icon, label, color, onClick, trailing }: {
-  icon: React.ElementType;
-  label: string;
-  color: string;
-  onClick: () => void;
-  trailing?: React.ReactNode;
-}) {
-  return (
-    <button
-      onClick={onClick}
-      className="relative w-full flex flex-col items-center justify-center gap-1 md:gap-1.5 rounded-lg px-2 py-2 md:py-3 text-gray-400 hover:bg-white/[0.05] hover:text-white transition-colors duration-150"
-    >
-      <Icon className={`w-4 h-4 md:w-5 md:h-5 shrink-0 ${color}`} />
-      <span className="text-[10px] md:text-[11.5px] font-medium text-center leading-tight flex items-center gap-1">
-        {label}
+      <span className={`${compact ? 'text-[8px] md:text-[9px]' : 'text-[10px] md:text-[11.5px]'} font-medium text-center leading-tight flex items-center gap-1`}>
+        {item.label}
         {trailing}
       </span>
-    </button>
+    </Link>
   );
 }
 
@@ -166,11 +148,10 @@ export default function Sidebar({ isOpen, setIsOpen, isCollapsed = false, setIsC
                   onNavigate={() => setIsOpen(false)}
                 />
               ))}
-              <NavButton
-                icon={QrCode}
-                label="QR Türleri"
-                color="text-[#c084fc]"
-                onClick={() => setView('qr')}
+              <NavLink
+                item={{ href: '/#kategoriler', label: 'QR Türleri', icon: QrCode, color: 'text-[#c084fc]' }}
+                pathname={pathname}
+                onNavigate={() => setIsOpen(false)}
                 trailing={<ChevronRight className="w-3.5 h-3.5 text-gray-500" />}
               />
               {mainItems.slice(1).map((item) => (
