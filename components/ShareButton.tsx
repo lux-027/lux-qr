@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useId } from 'react';
+import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { X, Copy, Check, Link2 } from 'lucide-react';
 import { showNotification } from '@/components/Notification';
@@ -15,7 +15,6 @@ interface ShareButtonProps {
 }
 
 export default function ShareButton({ variant = 'outline', className = '' }: ShareButtonProps) {
-  const gradientId = useId().replace(/:/g, '');
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -82,23 +81,17 @@ export default function ShareButton({ variant = 'outline', className = '' }: Sha
         onClick={() => setOpen(true)}
         className={`w-10 h-10 flex items-center justify-center rounded-xl transition-all duration-200 flex-shrink-0 ${
           variant === 'solid'
-            ? 'bg-[#c084fc]/15 hover:bg-[#c084fc]/25 border border-[#c084fc]/40'
+            ? 'bg-[#262626] hover:bg-white/5 border border-[#c084fc]/50 text-gray-300'
             : 'bg-white/5 hover:bg-white/10 text-gray-400 border border-white/10'
         } ${className}`}
         title="Siteyi Paylaş"
       >
-        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id={gradientId} x1="0" y1="0" x2="24" y2="0" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#e9d5ff" />
-              <stop offset="1" stopColor="#c084fc" />
-            </linearGradient>
-          </defs>
-          <circle cx="18" cy="5" r="3" stroke={`url(#${gradientId})`} strokeWidth="1.5" />
-          <circle cx="6" cy="12" r="3" stroke={`url(#${gradientId})`} strokeWidth="1.5" />
-          <circle cx="18" cy="19" r="3" stroke={`url(#${gradientId})`} strokeWidth="1.5" />
-          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" stroke={`url(#${gradientId})`} strokeWidth="1.5" strokeLinecap="round" />
-          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" stroke={`url(#${gradientId})`} strokeWidth="1.5" strokeLinecap="round" />
+        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" strokeWidth="1.5">
+          <circle cx="18" cy="5" r="3" />
+          <circle cx="6" cy="12" r="3" />
+          <circle cx="18" cy="19" r="3" />
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" strokeLinecap="round" />
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" strokeLinecap="round" />
         </svg>
       </button>
 

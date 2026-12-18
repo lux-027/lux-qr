@@ -147,7 +147,7 @@ export default function Sidebar({ isOpen, setIsOpen, isCollapsed = false, setIsC
         <div className="px-2 pt-4 pb-3 border-b border-white/[0.08]">
           <div className="flex flex-col items-center gap-2">
             <Link href="/" className="flex flex-col items-center gap-1.5">
-              <NextImage src="/favicon.svg" alt="NedQr" width={30} height={30} className="rounded-md" />
+              <NextImage src="/favicon.svg" alt="NedQr" width={38} height={38} className="rounded-md" />
               <span className="text-sm font-brand text-white">NedQr</span>
             </Link>
             <ShareButton variant="solid" className="w-7 h-7 rounded-lg" />
