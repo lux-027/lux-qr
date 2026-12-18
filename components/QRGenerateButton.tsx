@@ -54,7 +54,7 @@ export default function QRGenerateButton({
         {loading ? `${loadingLabel} %${progress}` : label}
       </button>
       {loading && (
-        <div className="w-full h-2 md:h-2.5 bg-gray-100 rounded-full overflow-hidden mt-3">
+        <div className="w-full h-2 md:h-2.5 bg-white/10 rounded-full overflow-hidden mt-3">
           <div
             className="h-full bg-gradient-to-r from-blue-500 to-purple-600 transition-all duration-200 rounded-full"
             style={{ width: `${progress}%` }}

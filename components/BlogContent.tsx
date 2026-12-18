@@ -54,23 +54,23 @@ function formatBody(text: string) {
   let html = text.trim();
 
   // Convert ### headings to h3
-  html = html.replace(/^### (.+)$/gm, '<h3 class="text-base md:text-lg font-semibold text-gray-900 mt-4 mb-2 md:mt-6 md:mb-3 leading-tight">$1</h3>');
+  html = html.replace(/^### (.+)$/gm, '<h3 class="text-base md:text-lg font-semibold text-white mt-4 mb-2 md:mt-6 md:mb-3 leading-tight">$1</h3>');
 
   // Convert **bold** to strong
-  html = html.replace(/\*\*(.+?)\*\*/g, '<strong class="text-gray-900 font-semibold">$1</strong>');
+  html = html.replace(/\*\*(.+?)\*\*/g, '<strong class="text-white font-semibold">$1</strong>');
 
   // Convert **Word:** style to highlighted labels
-  html = html.replace(/\*\*([A-ZÇĞİÖŞÜa-zçğıöşüA-ZÇĞİÖŞÜ\s]+):\*\*/g, '<strong class="text-blue-600 font-semibold">$1:</strong>');
+  html = html.replace(/\*\*([A-ZÇĞİÖŞÜa-zçğıöşüA-ZÇĞİÖŞÜ\s]+):\*\*/g, '<strong class="text-blue-400 font-semibold">$1:</strong>');
 
   // Numbered lists
-  html = html.replace(/^\d+\.\s+(.+)$/gm, '<li class="text-sm md:text-base text-gray-600 leading-relaxed">$1</li>');
+  html = html.replace(/^\d+\.\s+(.+)$/gm, '<li class="text-sm md:text-base text-gray-400 leading-relaxed">$1</li>');
   html = html.replace(/(<li[\s\S]*?<\/li>\n?)+/g, (match) => {
     if (match.includes('<ol>')) return match;
     return `<ol class="list-decimal pl-4 md:pl-5 space-y-1.5 md:space-y-2 my-3 md:my-4">${match}</ol>`;
   });
 
   // Bullet lists
-  html = html.replace(/^[\-\*]\s+(.+)$/gm, '<li class="text-sm md:text-base text-gray-600 leading-relaxed">$1</li>');
+  html = html.replace(/^[\-\*]\s+(.+)$/gm, '<li class="text-sm md:text-base text-gray-400 leading-relaxed">$1</li>');
   html = html.replace(/(<li[\s\S]*?<\/li>\n?)+/g, (match) => {
     if (match.includes('<ol>') || match.includes('<ul')) return match;
     return `<ul class="list-disc pl-4 md:pl-5 space-y-1.5 md:space-y-2 my-3 md:my-4">${match}</ul>`;
@@ -82,7 +82,7 @@ function formatBody(text: string) {
     const trimmed = para.trim();
     if (!trimmed) return '';
     if (trimmed.startsWith('<h3') || trimmed.startsWith('<ul') || trimmed.startsWith('<ol')) return trimmed;
-    return `<p class="text-sm md:text-base text-gray-600 leading-relaxed mb-2 md:mb-3">${trimmed}</p>`;
+    return `<p class="text-sm md:text-base text-gray-400 leading-relaxed mb-2 md:mb-3">${trimmed}</p>`;
   }).join('\n');
 
   return html;
@@ -113,10 +113,10 @@ export default function BlogContent({ content, category = 'Rehber' }: BlogConten
               </div>
             </div>
             <div className="flex-1 min-w-0">
-              <p className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[8px] md:text-[10px] font-bold uppercase tracking-wider text-blue-600 bg-blue-500/10 rounded-full border border-blue-500/20 mb-1 md:mb-1.5">
+              <p className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[8px] md:text-[10px] font-bold uppercase tracking-wider text-blue-400 bg-blue-500/10 rounded-full border border-blue-500/20 mb-1 md:mb-1.5">
                 {category}
               </p>
-              <div className="max-w-none text-gray-600"
+              <div className="max-w-none text-gray-400"
                 dangerouslySetInnerHTML={{ __html: formatBody(intro) }} />
             </div>
           </div>
@@ -159,7 +159,7 @@ export default function BlogContent({ content, category = 'Rehber' }: BlogConten
 
               {/* Text Content */}
               <div className={`flex-1 min-w-0 ${isEven ? 'md:order-2' : 'md:order-1'}`}>
-                <h2 className="text-sm md:text-base font-bold text-gray-900 mb-1 md:mb-1.5 leading-tight">
+                <h2 className="text-sm md:text-base font-bold text-white mb-1 md:mb-1.5 leading-tight">
                   {title}
                 </h2>
                 <div className="max-w-none"

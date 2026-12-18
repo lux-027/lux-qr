@@ -53,7 +53,7 @@ Bu örnekler gösteriyor ki QR kodlar, müşteri deneyimini zenginleştiren ve i
 
 ### <span class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-400"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> Dinamik QR Kodların Gücü</span>
 
-Statik QR kodlar sabit bir linke yönlendirirken, dinamik QR kodlar esneklik ve takip imkanı sunar. LuxQr kullanarak oluşturduğunuz dinamik QR kodlar, işletmeniz için stratejik bir pazarlama aracı haline gelir.
+Statik QR kodlar sabit bir linke yönlendirirken, dinamik QR kodlar esneklik ve takip imkanı sunar. NedQr kullanarak oluşturduğunuz dinamik QR kodlar, işletmeniz için stratejik bir pazarlama aracı haline gelir.
 
 **Dinamik QR Kod Avantajları:**
 
@@ -78,9 +78,9 @@ Statik QR kodlar sabit bir linke yönlendirirken, dinamik QR kodlar esneklik ve 
 **Veri Odaklı Kararlar:**
 Hangi pazarlama kanalının daha etkili olduğunu, müşterilerinizin davranışlarını ve dönüşüm oranlarını analiz edebilirsiniz. Bu veriler, gelecekteki pazarlama stratejilerinizi bilgilendirir.
 
-### <span class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-400"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> LuxQr ile Başlama Rehberi</span>
+### <span class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-400"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> NedQr ile Başlama Rehberi</span>
 
-LuxQr kullanarak işletmeniz için profesyonel QR kodlar oluşturmak çok kolay. İşte adım adım rehber:
+NedQr kullanarak işletmeniz için profesyonel QR kodlar oluşturmak çok kolay. İşte adım adım rehber:
 
 **1. Hedef Belirleme**
 QR kodunuzun amacını netleştirin: Web sitesine yönlendirme, menü erişimi, Wi-Fi bağlantısı veya özel bir kampanya.
@@ -89,7 +89,7 @@ QR kodunuzun amacını netleştirin: Web sitesine yönlendirme, menü erişimi, 
 Yönlendireceğiniz sayfayı optimize edin. Hızlı yüklenen, mobil uyumlu ve net bir harekete geçirici mesaj içermeli.
 
 **3. QR Kod Oluşturma**
-LuxQr ile profesyonel QR kodunuzu oluşturun. Marka renklerinizi ve logonuzu ekleyerek özelleştirin.
+NedQr ile profesyonel QR kodunuzu oluşturun. Marka renklerinizi ve logonuzu ekleyerek özelleştirin.
 
 **4. Yerleştirme Stratejisi**
 QR kodunuzu stratejik noktalara yerleştirin: Mağaza girişi, ürün etiketleri, broşürler, sosyal medya.
@@ -145,22 +145,22 @@ QR kod teknolojisi sürekli gelişiyor. Gelecekte beklenen trendler:
 - Kişiselleştirilmiş deneyimler
 - Blockchain tabanlı güvenlik
 
-İşletmenizi bu geleceğe hazırlamak için şimdi başlayın. LuxQr ile modern QR kod çözümlerini keşfedin.
+İşletmenizi bu geleceğe hazırlamak için şimdi başlayın. NedQr ile modern QR kod çözümlerini keşfedin.
 
 ---
 
 ## <span class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-400"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg> Hemen Başlayın</span>
 
-Dijital dönüşüm yarını beklemiyor. Küçük işletmeniz için QR kod stratejinizi bugün oluşturun. LuxQr ile ilk ücretsiz QR kodunuzu oluşturun ve müşteri etkileşiminizi artırın.
+Dijital dönüşüm yarını beklemiyor. Küçük işletmeniz için QR kod stratejinizi bugün oluşturun. NedQr ile ilk ücretsiz QR kodunuzu oluşturun ve müşteri etkileşiminizi artırın.
 
-**LuxQr avantajları:**
+**NedQr avantajları:**
 - Ücretsiz QR kod oluşturma
 - Dinamik ve takip edilebilir kodlar
 - Profesyonel tasarım seçenekleri
 - Anında kullanıma hazır
 - 7/24 destek
 
-İlk adımı atmak için [LuxQr](/) ile hemen başlayın!`,
+İlk adımı atmak için [NedQr](/) ile hemen başlayın!`,
         createdAt: new Date().toISOString(),
         published: true,
       },
@@ -168,7 +168,7 @@ Dijital dönüşüm yarını beklemiyor. Küçük işletmeniz için QR kod strat
         id: 'post-7',
         title: 'QR Kod Güvenliği: Müşterilerinize Güvenli Bir Deneyim Sunmanın Yolları',
         slug: 'qr-kod-guvenligi-musterilerinize-guvenli-bir-deneyim-sunmanin-yollari',
-        description: 'Dijital dünyada güvenlik birinci öncelik. QR kod güvenliği riskleri, korunma yöntemleri ve LuxQr\'un sunduğu şeffaf çözümler hakkında her şeyi öğrenin.',
+        description: 'Dijital dünyada güvenlik birinci öncelik. QR kod güvenliği riskleri, korunma yöntemleri ve NedQr\'un sunduğu şeffaf çözümler hakkında her şeyi öğrenin.',
         category: 'Güvenlik',
         mainImage: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?w=500&q=70&fm=webp',
         content: `Dijital dünyada güvenlik, hiç olmadığı kadar önemli hale geldi. QR kodlar hayatımızın her alanında olsa da, güvenlik riskleri de beraberinde getirebilir. Müşterilerinize güvenli bir deneyim sunmak, markanızın itibarı için kritik önem taşıyor.
@@ -218,11 +218,11 @@ QR kodları kendiliğinden zararlı değildir, ancak yönlendirdikleri URL'ler g
 
 Bu riskler, kullanıcıların QR kodlara olan güvenini zedeleyebilir ve markanızın itibarını olumsuz etkileyebilir.
 
-### <span class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-400"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> LuxQr Şeffaflığı</span>
+### <span class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-400"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> NedQr Şeffaflığı</span>
 
-LuxQr, kullanıcı güvenliğini ön planda tutar ve şeffaf bir yaklaşım benimser. Oluşturulan QR kodların arkasında reklam, yönlendirme veya zararlı içerik yerleştirmez.
+NedQr, kullanıcı güvenliğini ön planda tutar ve şeffaf bir yaklaşım benimser. Oluşturulan QR kodların arkasında reklam, yönlendirme veya zararlı içerik yerleştirmez.
 
-**LuxQr Güvenlik Özellikleri:**
+**NedQr Güvenlik Özellikleri:**
 
 **Şeffaf Kod Oluşturma:**
 - Reklamsız QR kodlar
@@ -248,7 +248,7 @@ LuxQr, kullanıcı güvenliğini ön planda tutar ve şeffaf bir yaklaşım beni
 - Veri minimizasyonu
 - Gizlilik odaklı tasarım
 
-LuxQr, kullanıcı verilerini korur ve üçüncü taraflarla paylaşmaz. Bu yaklaşım, müşterilerinize güvenli bir deneyim sunmanızı sağlar.
+NedQr, kullanıcı verilerini korur ve üçüncü taraflarla paylaşmaz. Bu yaklaşım, müşterilerinize güvenli bir deneyim sunmanızı sağlar.
 
 ### <span class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-400"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg> Kullanıcı Güveni Nasıl Sağlanır?</span>
 
@@ -293,7 +293,7 @@ Bu tasarım ipuçları, kullanıcıların QR kodunuzu güvenle taramasını sağ
 QR kodlarınızı oluştururken bu kontrol listesini kullanın:
 
 **Oluşturma Aşaması:**
-- [ ] Güvenilir platform kullanın (LuxQr)
+- [ ] Güvenilir platform kullanın (NedQr)
 - [ ] HTTPS sertifikalı URL'ler
 - [ ] Kısa ve anlaşılır linkler
 - [ ] Marka logosu ekleme
@@ -366,11 +366,11 @@ Daha fazla güvenlik için ileri düzey önlemler alabilirsiniz.
 
 Bu önlemler, güvenlik seviyenizi maksimuma çıkarır.
 
-### <span class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-400"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg> LuxQr ile Marka İmajı Koruma</span>
+### <span class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-400"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg> NedQr ile Marka İmajı Koruma</span>
 
-LuxQr kullanarak marka imajınızı koruyun ve müşterilerinize güvenli bir deneyim sunun.
+NedQr kullanarak marka imajınızı koruyun ve müşterilerinize güvenli bir deneyim sunun.
 
-**LuxQr Avantajları:**
+**NedQr Avantajları:**
 - Şeffaf ve güvenli platform
 - Reklamsız kod oluşturma
 - Ömür boyu kalıcı linkler
@@ -378,13 +378,13 @@ LuxQr kullanarak marka imajınızı koruyun ve müşterilerinize güvenli bir de
 - 7/24 teknik destek
 - KVKK/GDPR uyumluluğu
 
-LuxQr, markanızın itibarını korurken müşterilerinize güvenli bir deneyim sunmanızı sağlar.
+NedQr, markanızın itibarını korurken müşterilerinize güvenli bir deneyim sunmanızı sağlar.
 
 ---
 
 ## <span class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-400"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg> Güvenli QR Kodlar Oluşturun</span>
 
-Markanızın itibarını koruyun ve müşterilerinize güvenli bir deneyim sunun. LuxQr ile şeffaf ve güvenli QR kodlar oluşturun.
+Markanızın itibarını koruyun ve müşterilerinize güvenli bir deneyim sunun. NedQr ile şeffaf ve güvenli QR kodlar oluşturun.
 
 **Hemen Başlayın:**
 - Ücretsiz QR kod oluşturma
@@ -393,7 +393,7 @@ Markanızın itibarını koruyun ve müşterilerinize güvenli bir deneyim sunun
 - Ömür boyu kalıcı linkler
 - 7/24 destek
 
-Güvenli QR kod çözümleri için [LuxQr](/) ile tanışın!`,
+Güvenli QR kod çözümleri için [NedQr](/) ile tanışın!`,
         createdAt: new Date().toISOString(),
         published: true,
       },

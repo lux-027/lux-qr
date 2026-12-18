@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'LuxQr - Ücretsiz QR Kod Oluşturucu';
+export const alt = 'NedQr - Ücretsiz QR Kod Oluşturucu';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -89,7 +89,7 @@ export default function ogCoverImage() {
               <rect x="14" y="14" width="4" height="4" rx="0.5" fill="white" />
             </svg>
           </div>
-          <span style={{ fontSize: 64, fontWeight: 900, letterSpacing: -1.5 }}>LuxQr</span>
+          <span style={{ fontSize: 64, fontWeight: 900, letterSpacing: -1.5 }}>NedQr</span>
         </div>
 
         {/* Headline */}

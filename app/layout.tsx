@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import dynamic from "next/dynamic";
 import LayoutWrapper from "@/components/LayoutWrapper";
 import PageWrapper from "@/components/PageWrapper";
@@ -10,14 +9,12 @@ import "./globals.css";
 
 const Footer = dynamic(() => import("@/components/Footer"), { ssr: false });
 
-const inter = Inter({ subsets: ["latin"], display: 'optional' });
-
 export const metadata: Metadata = {
   metadataBase: new URL('https://luxqrpro.site'),
-  title: "LuxQr Ücretsiz QR Kod Oluştur | WiFi, Kartvizit, Sosyal Medya",
+  title: "NedQr Ücretsiz QR Kod Oluştur | WiFi, Kartvizit, Sosyal Medya",
   description: "Türkiye'nin en hızlı ve ücretsiz QR kod oluşturucusu. Metin, WiFi, kartvizit, sosyal medya, ses ve dosyalarınız için saniyeler içinde QR kod hazırlayın. Şimdi ücretsiz deneyin!",
   keywords: ["qr kod oluşturucu", "ücretsiz qr kod", "bedava qr kod", "wifi qr kod", "kartvizit qr", "instagram qr", "tiktok qr", "metin qr", "dosya qr", "türkiye qr kod", "online qr kod", "hızlı qr kod", "qr kod yap"],
-  authors: [{ name: "LuxQr Team" }],
+  authors: [{ name: "NedQr Team" }],
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml", sizes: "any" }
@@ -27,17 +24,17 @@ export const metadata: Metadata = {
     ]
   },
   openGraph: {
-    title: "LuxQr Ücretsiz QR Kod Oluştur | WiFi, Kartvizit, Sosyal Medya",
+    title: "NedQr Ücretsiz QR Kod Oluştur | WiFi, Kartvizit, Sosyal Medya",
     description: "Türkiye'nin en hızlı ve ücretsiz QR kod oluşturucusu. Metin, WiFi, kartvizit, sosyal medya, ses ve dosyalarınız için saniyeler içinde QR kod hazırlayın.",
     url: "https://luxqrpro.site",
-    siteName: "LuxQR",
+    siteName: "NedQR",
     locale: "tr_TR",
     type: "website",
     images: '/favicon.svg',
   },
   twitter: {
     card: "summary_large_image",
-    title: "LuxQr Ücretsiz QR Kod Oluşturucu",
+    title: "NedQr Ücretsiz QR Kod Oluşturucu",
     description: "Türkiye'nin en hızlı ve ücretsiz QR kod oluşturucusu. Metin, WiFi, kartvizit, sosyal medya ve ses dosyaları için saniyeler içinde QR kod oluşturun.",
     images: '/favicon.svg',
   },
@@ -79,7 +76,7 @@ export default function RootLayout({
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-        <meta name="apple-mobile-web-app-title" content="LuxQr" />
+        <meta name="apple-mobile-web-app-title" content="NedQr" />
         <Script
           id="structured-data-webapp"
           type="application/ld+json"
@@ -88,7 +85,7 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebApplication",
-              "name": "LuxQr - Ücretsiz QR Kod Oluşturucu",
+              "name": "NedQr - Ücretsiz QR Kod Oluşturucu",
               "description": "Türkiye'nin en gelişmiş QR kod oluşturucu. Metin, resim, video, belge, WiFi, kartvizit, sosyal medya ve ses dosyaları için ücretsiz QR kod oluşturun.",
               "url": "https://luxqrpro.site",
               "applicationCategory": "UtilityApplication",
@@ -115,7 +112,7 @@ export default function RootLayout({
               },
               "author": {
                 "@type": "Organization",
-                "name": "LuxQr Team",
+                "name": "NedQr Team",
                 "url": "https://luxqrpro.site"
               }
             })
@@ -129,14 +126,14 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Organization",
-              "name": "LuxQr",
+              "name": "NedQr",
               "url": "https://luxqrpro.site",
               "logo": "https://luxqrpro.site/favicon.svg",
               "description": "Türkiye'nin en gelişmiş QR kod oluşturucu",
               "sameAs": [
-                "https://www.facebook.com/luxqr",
-                "https://www.twitter.com/luxqr",
-                "https://www.instagram.com/luxqr"
+                "https://www.facebook.com/nedqr",
+                "https://www.twitter.com/nedqr",
+                "https://www.instagram.com/nedqr"
               ],
               "contactPoint": {
                 "@type": "ContactPoint",
@@ -153,7 +150,7 @@ export default function RootLayout({
           strategy="afterInteractive"
         />
       </head>
-      <body className={`${inter.className} overflow-x-hidden`}>
+      <body className="overflow-x-hidden">
         <CounterProvider>
           <NotificationProvider>
             <LayoutWrapper footer={<Footer />}>

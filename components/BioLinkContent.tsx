@@ -10,9 +10,6 @@ import {
   ArrowRight,
   Loader2,
   Image as ImageIcon,
-  Check,
-  BadgeCheck,
-  Copy,
   QrCode,
   ExternalLink,
   Palette,
@@ -28,11 +25,12 @@ import {
   Heart,
   Share2,
   Clock,
-  PenLine,
   Eye,
 } from 'lucide-react';
+import QrTypeHero from '@/components/QrTypeHero';
 import { useRouter } from 'next/navigation';
 import { showNotification } from '@/components/Notification';
+import { getBioTheme, getLinkIcon } from '@/lib/bioTheme';
 
 interface BioLink {
   id: string;
@@ -88,7 +86,6 @@ function generateId() {
 export default function BioLinkContent() {
   const router = useRouter();
   const [isGenerating, setIsGenerating] = useState(false);
-  const [generatedUrl, setGeneratedUrl] = useState('');
   const [logoUploading, setLogoUploading] = useState(false);
   const logoInputRef = useRef<HTMLInputElement>(null);
 
@@ -100,6 +97,7 @@ export default function BioLinkContent() {
     links: [],
   });
   const [previewMode, setPreviewMode] = useState<'phone' | 'tablet'>('phone');
+  const bioTheme = getBioTheme(data.background);
   const [expiration, setExpiration] = useState<'1day' | '1week' | '1month' | '3months' | '6months' | '12months'>('3months');
 
   const handleLogoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -175,16 +173,9 @@ export default function BioLinkContent() {
     }
   };
 
-  const handleCopy = () => {
-    if (generatedUrl) {
-      navigator.clipboard.writeText(generatedUrl);
-      showNotification('Link kopyalandı', 'success');
-    }
-  };
-
   const generateDemo = () => {
     const seed = Date.now();
-    const names = ['Emre', 'Ayşe', 'Mehmet', 'Zeynep', 'Can', 'Elif', 'Burak', 'Selin', 'LuxQr Studio', 'Pixel Agency', 'Nova Design', 'Digital Art'];
+    const names = ['Emre', 'Ayşe', 'Mehmet', 'Zeynep', 'Can', 'Elif', 'Burak', 'Selin', 'NedQr Studio', 'Pixel Agency', 'Nova Design', 'Digital Art'];
     const surnames = ['Design', 'Links', 'Studio', 'Media', 'Creative', 'Official', 'Works', 'Hub', 'Collective'];
     const linkTitles = ['Instagram', 'Twitter / X', 'YouTube', 'TikTok', 'LinkedIn', 'Portfolio', 'Blog', 'Spotify', 'GitHub', 'Behance', 'Dribbble', 'WhatsApp'];
     const domains = ['instagram.com', 'x.com', 'youtube.com', 'tiktok.com', 'linkedin.com', 'behance.net', 'medium.com', 'spotify.com', 'github.com', 'dribbble.com'];
@@ -218,49 +209,37 @@ export default function BioLinkContent() {
   return (
     <div className="min-h-screen p-3 md:p-8">
       <div className="max-w-6xl mx-auto">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="text-center mb-8 md:mb-12"
-      >
-        <div className="flex flex-col items-center justify-center gap-3 md:gap-5 mb-4">
-          <div className="relative">
-            <div className="w-14 h-14 md:w-20 md:h-20 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-2xl flex items-center justify-center shadow-2xl shadow-emerald-500/40 rotate-3 hover:-rotate-3 transition-transform duration-300">
-              <ExternalLink className="w-7 h-7 md:w-10 md:h-10 text-white drop-shadow-lg" />
-            </div>
-            <div className="absolute -top-2 -right-2 w-6 h-6 md:w-7 md:h-7 bg-gradient-to-br from-teal-400 to-emerald-500 rounded-xl flex items-center justify-center shadow-lg -rotate-12">
-              <QrCode className="w-3 h-3 md:w-4 md:h-4 text-gray-900" />
-            </div>
-          </div>
-          <div className="text-center">
-            <h1 className="text-2xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">Bio Link</h1>
-            <p className="text-sm md:text-2xl font-semibold bg-gradient-to-r from-emerald-400 via-teal-400 to-emerald-400 bg-clip-text text-transparent">Link Ağacı</p>
-          </div>
-        </div>
-        <p className="text-gray-600 text-sm md:text-base max-w-xl mx-auto mb-5">
-          Tüm sosyal medya ve web linklerinizi tek bir sayfada toplayın. Tek link, tek QR kod.
-        </p>
-        <button
-          onClick={generateDemo}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-white text-sm font-bold transition-all hover:-translate-y-0.5 duration-200 shadow-lg"
-          style={{ background: 'linear-gradient(135deg,#7c3aed,#a855f7,#ec4899)', boxShadow: '0 4px 16px rgba(139,92,246,0.40), inset 0 1px 0 rgba(255,255,255,0.2)' }}
-        >
-          <RefreshCcw className="w-4 h-4" />
-          Demo ile Doldur
-        </button>
-      </motion.div>
+      <QrTypeHero
+        tag="Bio Link"
+        title="Bio Link — Link Ağacı"
+        desc="Tüm sosyal medya ve web linklerinizi tek bir sayfada toplayın. Tek link, tek QR kod."
+        icon={ExternalLink}
+        gradient="linear-gradient(120deg, #042f2e 0%, #0f766e 45%, #14b8a6 100%)"
+        accent="#5eead4"
+        secondary={
+          <button
+            onClick={generateDemo}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-white text-xs md:text-sm font-bold transition-all hover:-translate-y-0.5 duration-200"
+            style={{ background: 'rgba(255,255,255,0.14)', border: '1px solid rgba(255,255,255,0.25)' }}
+          >
+            <RefreshCcw className="w-3.5 h-3.5" />
+            Demo ile Doldur
+          </button>
+        }
+      />
 
-      <div className="grid grid-cols-1 gap-6 md:gap-8 w-full max-w-5xl mx-auto">
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_360px] gap-5 w-full mx-auto">
         {/* Editor */}
         <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.2 }}
-          className="space-y-5"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.15 }}
+          className="space-y-4 min-w-0 order-2 lg:order-1"
+          id="qr-form"
         >
           {/* Profile Card */}
           <div className="card-premium p-4 md:p-5">
-            <h2 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+            <h2 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
               <User className="w-5 h-5 text-blue-400" />
               Profil Bilgileri
             </h2>
@@ -275,7 +254,7 @@ export default function BioLinkContent() {
               />
               <button
                 onClick={() => logoInputRef.current?.click()}
-                className="w-20 h-20 rounded-2xl border-2 border-dashed border-slate-500 hover:border-orange-400/60 flex flex-col items-center justify-center gap-1.5 text-gray-500 hover:text-orange-400 transition-all flex-shrink-0 overflow-hidden"
+                className="w-20 h-20 rounded-lg border-2 border-dashed border-white/15 hover:border-blue-400/60 flex flex-col items-center justify-center gap-1.5 text-gray-400 hover:text-blue-300 transition-all flex-shrink-0 overflow-hidden"
               >
                 {data.logoUrl ? (
                   <img src={data.logoUrl} alt="Logo" className="w-full h-full object-cover" />
@@ -288,35 +267,34 @@ export default function BioLinkContent() {
               </button>
               <div className="flex-1 space-y-3">
                 <div>
-                  <label className="block text-xs font-medium text-gray-600 mb-1.5">Sayfa Başlığı / İsim</label>
+                  <label className="block text-xs font-medium text-gray-400 mb-1.5">Sayfa Başlığı / İsim</label>
                   <input
                     type="text"
                     value={data.title}
                     onChange={(e) => setData((p) => ({ ...p, title: e.target.value }))}
                     disabled={isGenerating}
-                    placeholder="ör: LuxQr&apos;nin Linkleri"
-                    className="w-full bg-gray-100 border border-gray-200 rounded-xl px-4 py-2.5 text-gray-900 placeholder-slate-500 focus:outline-none focus:border-blue-500/50 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                    placeholder="ör: NedQr&apos;nin Linkleri"
+                    className="w-full bg-white/[0.04] border border-white/[0.08] rounded-lg px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500/50 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-gray-600 mb-1.5">Kullanıcı Adı</label>
+                  <label className="block text-xs font-medium text-gray-400 mb-1.5">Kullanıcı Adı</label>
                   <input
                     type="text"
                     value={data.username}
                     onChange={(e) => setData((p) => ({ ...p, username: e.target.value.replace(/\s+/g, '') }))}
                     disabled={isGenerating}
-                    placeholder="luxqr"
-                    className="w-full bg-gray-100 border border-gray-200 rounded-xl px-4 py-2.5 text-gray-900 placeholder-slate-500 focus:outline-none focus:border-blue-500/50 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                    placeholder="nedqr"
+                    className="w-full bg-white/[0.04] border border-white/[0.08] rounded-lg px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500/50 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                   />
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Background + Preview */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6">
-            <div className="card-premium p-2.5 md:p-5 order-2 lg:order-1">
-              <h2 className="text-sm md:text-lg font-bold text-gray-900 mb-2 flex items-center gap-2">
+          {/* Background */}
+          <div className="card-premium p-4 md:p-5">
+              <h2 className="text-sm md:text-lg font-bold text-white mb-2 flex items-center gap-2">
                 <Palette className="w-3.5 h-3.5 md:w-5 md:h-5 text-pink-400" />
                 Arka Plan
               </h2>
@@ -327,7 +305,7 @@ export default function BioLinkContent() {
                 <button
                   key={bg.id}
                   onClick={() => setData((p) => ({ ...p, background: bg.value }))}
-                  className={`relative aspect-square rounded-xl overflow-hidden border-2 transition-all ${
+                  className={`relative aspect-square rounded-lg overflow-hidden border-2 transition-all ${
                     data.background === bg.value
                       ? 'border-white/70 ring-2 ring-white/50 scale-[1.05] shadow-lg shadow-white/10'
                       : 'border-transparent hover:border-white/30 hover:scale-[1.02]'
@@ -337,168 +315,17 @@ export default function BioLinkContent() {
                 />
               ))}
             </div>
-            <p className="text-gray-600 text-[10px] md:text-xs leading-relaxed flex items-start gap-2">
+            <p className="text-gray-400 text-[10px] md:text-xs leading-relaxed flex items-start gap-2">
               <Palette className="w-3.5 h-3.5 md:w-4 md:h-4 text-pink-400 flex-shrink-0 mt-0.5" />
               Seçtiğiniz renk, Bio Link sayfanızın arka planı ve QR sonuç ekranında otomatik olarak kullanılır. 30 farklı hazır gradyan temasından istediğinizi deneyebilirsiniz.
             </p>
           </div>
 
-            {/* Preview */}
-            <motion.div
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="card-premium p-4 md:p-5 flex flex-col order-1 lg:order-2"
-            >
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-semibold text-gray-600 uppercase tracking-wider flex items-center gap-2">
-                  <Eye className="w-4 h-4 text-purple-400" />
-                  Önizleme
-                </h3>
-                <div className="flex items-center gap-1 p-1 rounded-full bg-gray-100 border border-gray-200 backdrop-blur-sm">
-                  <button
-                    onClick={() => setPreviewMode('phone')}
-                    className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                      previewMode === 'phone'
-                        ? 'bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-gray-900 shadow-lg shadow-purple-500/30'
-                        : 'text-gray-600 hover:text-gray-900'
-                    }`}
-                  >
-                    Telefon
-                  </button>
-                  <button
-                    onClick={() => setPreviewMode('tablet')}
-                    className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                      previewMode === 'tablet'
-                        ? 'bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-gray-900 shadow-lg shadow-purple-500/30'
-                        : 'text-gray-600 hover:text-gray-900'
-                    }`}
-                  >
-                    Tablet
-                  </button>
-                </div>
-              </div>
-              <div className="flex-1 flex items-center justify-center min-h-0">
-                <div className={`transition-all ${
-                  previewMode === 'phone' ? 'w-[220px]' : 'w-[320px]'
-                }`}>
-                  {previewMode === 'phone' ? (
-                    <div className="relative rounded-[2rem] p-1.5 bg-gradient-to-b  border-[3px] border-gray-300 shadow-xl">
-                      <div className="absolute top-2 left-1/2 -translate-x-1/2 w-14 h-3 bg-black rounded-full z-30 border border-gray-200/50" />
-                      <div className="relative rounded-[1.5rem] overflow-hidden bg-gray-50 border border-gray-200" style={{ aspectRatio: '9 / 16.2' }}>
-                        <div className="absolute inset-0 pointer-events-none bg-gradient-to-br from-white/[0.07] via-transparent to-transparent z-30 rounded-[1.5rem]" />
-                        <div
-                          className="absolute inset-0"
-                          style={{
-                            background: data.background,
-                            backgroundSize: data.background.startsWith('linear-gradient') ? 'cover' : 'contain',
-                            backgroundPosition: 'center',
-                            backgroundRepeat: 'no-repeat',
-                            backgroundColor: '#0f172a',
-                          }}
-                        />
-                        <div className="relative z-10 flex flex-col items-center justify-center h-full px-3 py-4 text-center">
-                          {data.logoUrl ? (
-                            <img src={data.logoUrl} alt={data.title} className="w-11 h-11 rounded-xl object-cover border-2 border-gray-300 shadow-xl mb-1.5" />
-                          ) : (
-                            <div className="w-11 h-11 rounded-xl bg-gray-100 border-2 border-gray-300 flex items-center justify-center mb-1.5">
-                              <User className="w-5 h-5 text-gray-900/60" />
-                            </div>
-                          )}
-                          <h2 className="text-xs font-bold text-gray-900 mb-0.5 leading-tight px-1">{data.title || 'İsminiz'}</h2>
-                          {data.username && <p className="text-gray-900/60 text-[10px] mb-2">@{data.username}</p>}
-                          <div className="w-full max-w-[180px] space-y-1">
-                            {data.links.map((link) => (
-                              <a
-                                key={link.id}
-                                href={link.url || '#'}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="block w-full py-1 px-2 rounded-lg bg-gray-100 hover:bg-gray-200 border border-gray-200 backdrop-blur-md text-gray-900 font-medium transition-all text-[9px] truncate"
-                              >
-                                {link.title || 'Link Başlığı'}
-                              </a>
-                            ))}
-                            {data.links.length === 0 && <div className="py-2 text-gray-900/40 text-[10px]">Linkler burada görünecek</div>}
-                          </div>
-                          {data.username && (
-                            <div className="mt-auto pt-2 px-0.5">
-                              <p className="text-gray-900/40 text-[8px] break-all">
-                                {typeof window !== 'undefined'
-                                  ? generatedUrl || `${window.location.origin}/view/${data.username}`
-                                  : ''}
-                              </p>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                      <div className="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-16 h-0.5 bg-slate-500/60 rounded-full z-30" />
-                    </div>
-                  ) : (
-                    <div className="relative rounded-[1.2rem] p-1.5 bg-gradient-to-b  border-[3px] border-gray-300 shadow-xl">
-                      <div className="absolute top-1.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-white rounded-full z-30 border border-gray-300">
-                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-0.5 h-0.5 bg-blue-900/70 rounded-full" />
-                      </div>
-                      <div className="relative rounded-[0.8rem] overflow-hidden bg-gray-50 border border-gray-200" style={{ aspectRatio: '16 / 9' }}>
-                        <div className="absolute inset-0 pointer-events-none bg-gradient-to-br from-white/[0.07] via-transparent to-transparent z-30 rounded-[0.8rem]" />
-                        <div
-                          className="absolute inset-0"
-                          style={{
-                            background: data.background,
-                            backgroundSize: data.background.startsWith('linear-gradient') ? 'cover' : 'contain',
-                            backgroundPosition: 'center',
-                            backgroundRepeat: 'no-repeat',
-                            backgroundColor: '#0f172a',
-                          }}
-                        />
-                        <div className="relative z-10 flex flex-col md:flex-row items-center justify-center gap-2 h-full px-3 py-2 text-center md:text-left">
-                          <div className="flex flex-col items-center md:items-start flex-shrink-0">
-                            {data.logoUrl ? (
-                              <img src={data.logoUrl} alt={data.title} className="w-9 h-9 rounded-lg object-cover border-2 border-gray-300 shadow-xl mb-1" />
-                            ) : (
-                              <div className="w-9 h-9 rounded-lg bg-gray-100 border-2 border-gray-300 flex items-center justify-center mb-1">
-                                <User className="w-4 h-4 text-gray-900/60" />
-                              </div>
-                            )}
-                            <h2 className="text-[10px] font-bold text-gray-900 leading-tight">{data.title || 'İsminiz'}</h2>
-                            {data.username && <p className="text-gray-900/60 text-[9px]">@{data.username}</p>}
-                          </div>
-                          <div className="w-full max-w-[160px] space-y-0.5">
-                            {data.links.map((link) => (
-                              <a
-                                key={link.id}
-                                href={link.url || '#'}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="block w-full py-1 px-2 rounded-lg bg-gray-100 hover:bg-gray-200 border border-gray-200 backdrop-blur-md text-gray-900 font-medium transition-all text-[9px] truncate"
-                              >
-                                {link.title || 'Link Başlığı'}
-                              </a>
-                            ))}
-                            {data.links.length === 0 && <div className="py-2 text-gray-900/40 text-[10px]">Linkler burada görünecek</div>}
-                          </div>
-                          {data.username && (
-                            <div className="px-0.5 w-full text-center md:text-left">
-                              <p className="text-gray-900/40 text-[8px] break-all">
-                                {typeof window !== 'undefined'
-                                  ? generatedUrl || `${window.location.origin}/view/${data.username}`
-                                  : ''}
-                              </p>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </motion.div>
-          </div>
 
           {/* Links */}
           <div className="card-premium p-4 md:p-5">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-lg font-bold text-gray-900 flex items-center gap-2">
+              <h2 className="text-lg font-bold text-white flex items-center gap-2">
                 <LinkIcon className="w-5 h-5 text-emerald-400" />
                 Linkler
               </h2>
@@ -521,7 +348,7 @@ export default function BioLinkContent() {
                     initial={{ opacity: 0, height: 0 }}
                     animate={{ opacity: 1, height: 'auto' }}
                     exit={{ opacity: 0, height: 0 }}
-                    className="p-3 rounded-xl bg-gray-100 border border-gray-200/60"
+                    className="p-3 rounded-lg bg-white/[0.04] border border-white/[0.08]"
                   >
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <input
@@ -530,7 +357,7 @@ export default function BioLinkContent() {
                         onChange={(e) => updateLink(link.id, 'title', e.target.value)}
                         disabled={isGenerating}
                         placeholder="Başlık (ör: Instagram)"
-                        className="bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-gray-900 text-sm placeholder-slate-500 focus:outline-none focus:border-blue-500/50 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="bg-white/[0.05] border border-white/[0.08] rounded-md px-3 py-2 text-white text-sm placeholder-gray-500 focus:outline-none focus:border-blue-500/50 disabled:opacity-50 disabled:cursor-not-allowed"
                       />
                       <input
                         type="text"
@@ -542,12 +369,12 @@ export default function BioLinkContent() {
                         }}
                         disabled={isGenerating}
                         placeholder="https://..."
-                        className="bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-gray-900 text-sm placeholder-slate-500 focus:outline-none focus:border-blue-500/50 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="bg-white/[0.05] border border-white/[0.08] rounded-md px-3 py-2 text-white text-sm placeholder-gray-500 focus:outline-none focus:border-blue-500/50 disabled:opacity-50 disabled:cursor-not-allowed"
                       />
                     </div>
                     <button
                       onClick={() => removeLink(link.id)}
-                      className="mt-2 flex items-center gap-1 text-gray-600 hover:text-red-400 text-xs transition-colors"
+                      className="mt-2 flex items-center gap-1 text-gray-400 hover:text-red-400 text-xs transition-colors"
                     >
                       <Trash2 className="w-3 h-3" />
                       Sil
@@ -556,62 +383,18 @@ export default function BioLinkContent() {
                 ))}
               </AnimatePresence>
               {data.links.length === 0 && (
-                <div className="py-4 perspective-[1000px]">
-                  <div className="flex justify-center mb-5">
-                    <button
-                      onClick={addLink}
-                      className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-gray-900 rounded-xl shadow-lg shadow-blue-500/30 transition-all hover:scale-105 text-sm font-medium"
-                    >
-                      <Plus className="w-4 h-4" />
-                      Link Ekle
-                    </button>
+                <div className="py-8 flex flex-col items-center text-center rounded-lg border border-dashed border-white/15 bg-white/[0.02]">
+                  <div className="w-10 h-10 rounded-lg bg-white/[0.06] border border-white/[0.08] flex items-center justify-center mb-3">
+                    <LinkIcon className="w-5 h-5 text-gray-400" />
                   </div>
-                  <div className="flex justify-center" style={{ perspective: '1000px' }}>
-                    <motion.div
-                      initial={{ opacity: 0, y: 20, rotateY: -8 }}
-                      animate={{ opacity: 1, y: 0, rotateY: -8 }}
-                      transition={{ duration: 0.6 }}
-                      className="w-full max-w-[280px] sm:max-w-[320px] rounded-2xl bg-gray-100 backdrop-blur-sm border border-gray-200 shadow-2xl shadow-black/50 overflow-hidden"
-                      style={{ transform: 'rotateY(-8deg) translateZ(10px)', transformStyle: 'preserve-3d' }}
-                    >
-                      {/* Browser top bar */}
-                      <div className="bg-white/90 px-3 py-2 flex items-center gap-2 border-b border-gray-200">
-                        <div className="flex items-center gap-1.5">
-                          <div className="w-2.5 h-2.5 rounded-full bg-red-500" />
-                          <div className="w-2.5 h-2.5 rounded-full bg-yellow-500" />
-                          <div className="w-2.5 h-2.5 rounded-full bg-green-500" />
-                        </div>
-                        <div className="flex-1 mx-2 h-5 bg-gray-100 rounded-md flex items-center px-2">
-                          <div className="w-2 h-2 rounded-full bg-emerald-400/60 mr-2" />
-                          <span className="text-[10px] text-gray-600 truncate">luxqrpro.site/view/@kullanici</span>
-                        </div>
-                      </div>
-
-                      {/* Page preview */}
-                      <div className="p-4 bg-gradient-to-br ">
-                        <div className="flex flex-col items-center mb-4">
-                          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-500 mb-2 shadow-lg" />
-                          <div className="h-3 bg-gray-200 rounded w-32 mb-1.5" />
-                          <div className="h-2.5 bg-gray-100 rounded w-20" />
-                        </div>
-                        <div className="space-y-2">
-                          <div className="h-9 rounded-xl bg-gray-50 border border-gray-200 flex items-center justify-center gap-2">
-                            <div className="w-4 h-4 rounded-full bg-pink-500/40" />
-                            <div className="h-2 bg-gray-200 rounded w-20" />
-                          </div>
-                          <div className="h-9 rounded-xl bg-gray-50 border border-gray-200 flex items-center justify-center gap-2">
-                            <div className="w-4 h-4 rounded-full bg-sky-500/40" />
-                            <div className="h-2 bg-gray-200 rounded w-24" />
-                          </div>
-                          <div className="h-9 rounded-xl bg-gray-50 border border-gray-200 flex items-center justify-center gap-2">
-                            <div className="w-4 h-4 rounded-full bg-red-500/40" />
-                            <div className="h-2 bg-gray-200 rounded w-16" />
-                          </div>
-                        </div>
-                      </div>
-                    </motion.div>
-                  </div>
-                  <p className="text-gray-600 text-xs md:text-sm text-center mt-5">Link ekleyerek tüm sosyal medya ve web sayfalarınızı tek bir Bio Link sayfasında toplayın.</p>
+                  <p className="text-gray-400 text-xs mb-4 max-w-xs">Link ekleyerek tüm sosyal medya ve web sayfalarınızı tek bir Bio Link sayfasında toplayın.</p>
+                  <button
+                    onClick={addLink}
+                    className="flex items-center gap-2 px-4 py-2 bg-[#0078d4] hover:bg-[#1b8add] text-white rounded-lg text-sm font-semibold transition-colors"
+                  >
+                    <Plus className="w-4 h-4" />
+                    Link Ekle
+                  </button>
                 </div>
               )}
             </div>
@@ -619,7 +402,7 @@ export default function BioLinkContent() {
 
           {/* Expiration */}
           <div className="card-premium p-4 md:p-5">
-            <label className="flex items-center gap-2 text-gray-900 font-semibold mb-3">
+            <label className="flex items-center gap-2 text-white font-semibold mb-3">
               <Clock className="w-4 h-4 md:w-5 md:h-5 text-orange-400" />
               QR Geçerlilik Süresi
             </label>
@@ -636,11 +419,11 @@ export default function BioLinkContent() {
                   key={option.value}
                   onClick={() => setExpiration(option.value as typeof expiration)}
                   disabled={isGenerating}
-                  className={`flex flex-col items-center gap-1 md:gap-2 p-2 md:p-3 rounded-xl border transition-all disabled:opacity-50 disabled:cursor-not-allowed ${
-                    expiration === option.value ? option.activeColor : 'border-gray-200 text-gray-600 hover:border-gray-300'
+                  className={`flex flex-col items-center gap-1 md:gap-2 p-2 md:p-3 rounded-lg border transition-all disabled:opacity-50 disabled:cursor-not-allowed ${
+                    expiration === option.value ? option.activeColor : 'border-white/10 text-gray-400 hover:border-white/15'
                   }`}
                 >
-                  <option.icon className={`w-4 h-4 md:w-5 md:h-5 ${expiration === option.value ? option.color : 'text-gray-500'}`} />
+                  <option.icon className={`w-4 h-4 md:w-5 md:h-5 ${expiration === option.value ? option.color : 'text-gray-400'}`} />
                   <span className={`text-[11px] md:text-xs font-medium ${expiration === option.value ? option.color : ''}`}>{option.label}</span>
                 </button>
               ))}
@@ -651,7 +434,7 @@ export default function BioLinkContent() {
           <button
             onClick={handleGenerate}
             disabled={!isValid || isGenerating || logoUploading}
-            className={`btn-primary w-full py-3.5 rounded-2xl font-bold text-gray-900 flex items-center justify-center gap-2 transition-all ${
+            className={`btn-primary w-full !py-3 !rounded-lg flex items-center justify-center gap-2 transition-all ${
               !isValid || isGenerating || logoUploading ? 'opacity-50 cursor-not-allowed' : ''
             }`}
           >
@@ -668,49 +451,157 @@ export default function BioLinkContent() {
             )}
           </button>
           {!isValid && (
-            <p className="text-center text-gray-600 text-sm">Başlık, link adı ve en az bir geçerli link giriniz.</p>
+            <p className="text-center text-gray-400 text-sm">Başlık, link adı ve en az bir geçerli link giriniz.</p>
           )}
+        </motion.div>
 
-          {generatedUrl && (
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="card-premium p-4"
-            >
-              <div className="flex items-center gap-3 mb-3">
-                <div className="p-2 bg-green-500/20 rounded-xl">
-                  <QrCode className="w-6 h-6 text-green-400" />
-                </div>
-                <div>
-                  <h3 className="text-gray-900 font-bold">Bio Link Hazır!</h3>
-                  <p className="text-gray-600 text-xs">QR kodunuzu indirin veya linki paylaşın.</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-2 mb-3">
-                <input
-                  type="text"
-                  readOnly
-                  value={generatedUrl}
-                  className="flex-1 bg-gray-100 border border-gray-200 rounded-xl px-4 py-2.5 text-gray-900 text-sm"
-                />
-                <button
-                  onClick={handleCopy}
-                  className="p-2.5 rounded-xl bg-blue-500/20 hover:bg-blue-500/30 border border-blue-500/30 text-blue-300 transition-all"
-                >
-                  <Copy className="w-5 h-5" />
-                </button>
-              </div>
-              <a
-                href={generatedUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-gray-200 hover:bg-slate-600 text-gray-900 text-sm font-medium transition-all"
+        {/* Preview — sticky right column */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+          className="card-premium p-4 md:p-5 flex flex-col order-1 lg:order-2 lg:sticky lg:top-4 self-start"
+        >
+          <div className="flex items-center justify-between mb-3">
+            <h3 className="text-sm font-semibold text-gray-400 uppercase tracking-wider flex items-center gap-2">
+              <Eye className="w-4 h-4 text-purple-400" />
+              Önizleme
+            </h3>
+            <div className="flex items-center gap-1 p-1 rounded-lg bg-white/[0.05] border border-white/[0.08]">
+              <button
+                onClick={() => setPreviewMode('phone')}
+                className={`px-3 py-1 rounded-md text-xs font-semibold transition-all ${
+                  previewMode === 'phone' ? 'bg-[#0078d4] text-white' : 'text-gray-400 hover:text-white'
+                }`}
               >
-                <ExternalLink className="w-4 h-4" />
-                Sayfayı Görüntüle
-              </a>
-            </motion.div>
-          )}
+                Telefon
+              </button>
+              <button
+                onClick={() => setPreviewMode('tablet')}
+                className={`px-3 py-1 rounded-md text-xs font-semibold transition-all ${
+                  previewMode === 'tablet' ? 'bg-[#0078d4] text-white' : 'text-gray-400 hover:text-white'
+                }`}
+              >
+                Tablet
+              </button>
+            </div>
+          </div>
+          <div className="flex-1 flex items-center justify-center min-h-0">
+            <div className={`transition-all ${
+              previewMode === 'phone' ? 'w-[220px]' : 'w-[320px]'
+            }`}>
+              {previewMode === 'phone' ? (
+                <div className="relative rounded-[2rem] p-1.5 border-[3px] border-white/15">
+                  <div className="absolute top-2 left-1/2 -translate-x-1/2 w-14 h-3 bg-black rounded-full z-30 border border-white/10" />
+                  <div className="relative rounded-[1.5rem] overflow-hidden bg-white/5 border border-white/10" style={{ aspectRatio: '9 / 16.2' }}>
+                    <div
+                      className="absolute inset-0"
+                      style={{
+                        background: data.background,
+                        backgroundSize: 'cover',
+                        backgroundPosition: 'center',
+                        backgroundRepeat: 'no-repeat',
+                        backgroundColor: '#0f172a',
+                      }}
+                    />
+                    <div className={`absolute inset-0 ${bioTheme.overlay}`} />
+                    <div className="relative z-10 flex flex-col items-center justify-center h-full px-3 py-4 text-center">
+                      {data.logoUrl ? (
+                        <img src={data.logoUrl} alt={data.title} className={`w-11 h-11 rounded-full object-cover ring-2 ${bioTheme.avatarRing} mb-1.5`} />
+                      ) : (
+                        <div className={`w-11 h-11 rounded-full border ${bioTheme.avatarFallback} backdrop-blur-md flex items-center justify-center mb-1.5`}>
+                          <User className="w-5 h-5" />
+                        </div>
+                      )}
+                      <h2 className={`text-xs font-bold ${bioTheme.title} mb-0.5 leading-tight px-1`}>{data.title || 'İsminiz'}</h2>
+                      {data.username && <p className={`${bioTheme.subtitle} text-[10px] mb-2`}>@{data.username}</p>}
+                      <div className="w-full max-w-[180px] space-y-1">
+                        {data.links.map((link) => {
+                          const LinkIconCmp = getLinkIcon(link.url);
+                          return (
+                            <a
+                              key={link.id}
+                              href={link.url || '#'}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={`flex items-center justify-center gap-1 w-full py-1 px-2 rounded-lg border backdrop-blur-md font-medium transition-all text-[9px] ${bioTheme.linkButton}`}
+                            >
+                              <LinkIconCmp className="w-2.5 h-2.5 flex-shrink-0 opacity-80" />
+                              <span className="truncate">{link.title || 'Link Başlığı'}</span>
+                            </a>
+                          );
+                        })}
+                        {data.links.length === 0 && <div className={`py-2 ${bioTheme.muted} text-[10px]`}>Linkler burada görünecek</div>}
+                      </div>
+                      <div className="mt-auto pt-2 px-0.5">
+                        <p className={`${bioTheme.muted} text-[8px] font-semibold tracking-wide flex items-center gap-1`}>
+                          <QrCode className="w-2.5 h-2.5" />
+                          NedQr ile oluşturuldu
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-16 h-0.5 bg-slate-500/60 rounded-full z-30" />
+                </div>
+              ) : (
+                <div className="relative rounded-[1.2rem] p-1.5 border-[3px] border-white/15">
+                  <div className="absolute top-1.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-[#262626] rounded-full z-30 border border-white/15">
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-0.5 h-0.5 bg-blue-900/70 rounded-full" />
+                  </div>
+                  <div className="relative rounded-[0.8rem] overflow-hidden bg-white/5 border border-white/10" style={{ aspectRatio: '16 / 9' }}>
+                    <div
+                      className="absolute inset-0"
+                      style={{
+                        background: data.background,
+                        backgroundSize: 'cover',
+                        backgroundPosition: 'center',
+                        backgroundRepeat: 'no-repeat',
+                        backgroundColor: '#0f172a',
+                      }}
+                    />
+                    <div className={`absolute inset-0 ${bioTheme.overlay}`} />
+                    <div className="relative z-10 flex flex-col md:flex-row items-center justify-center gap-2 h-full px-3 py-2 text-center md:text-left">
+                      <div className="flex flex-col items-center md:items-start flex-shrink-0">
+                        {data.logoUrl ? (
+                          <img src={data.logoUrl} alt={data.title} className={`w-9 h-9 rounded-full object-cover ring-2 ${bioTheme.avatarRing} mb-1`} />
+                        ) : (
+                          <div className={`w-9 h-9 rounded-full border ${bioTheme.avatarFallback} backdrop-blur-md flex items-center justify-center mb-1`}>
+                            <User className="w-4 h-4" />
+                          </div>
+                        )}
+                        <h2 className={`text-[10px] font-bold ${bioTheme.title} leading-tight`}>{data.title || 'İsminiz'}</h2>
+                        {data.username && <p className={`${bioTheme.subtitle} text-[9px]`}>@{data.username}</p>}
+                      </div>
+                      <div className="w-full max-w-[160px] space-y-0.5">
+                        {data.links.map((link) => {
+                          const LinkIconCmp = getLinkIcon(link.url);
+                          return (
+                            <a
+                              key={link.id}
+                              href={link.url || '#'}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={`flex items-center justify-center gap-1 w-full py-1 px-2 rounded-lg border backdrop-blur-md font-medium transition-all text-[9px] ${bioTheme.linkButton}`}
+                            >
+                              <LinkIconCmp className="w-2.5 h-2.5 flex-shrink-0 opacity-80" />
+                              <span className="truncate">{link.title || 'Link Başlığı'}</span>
+                            </a>
+                          );
+                        })}
+                        {data.links.length === 0 && <div className={`py-2 ${bioTheme.muted} text-[10px]`}>Linkler burada görünecek</div>}
+                      </div>
+                      <div className="px-0.5 w-full text-center md:text-left">
+                        <p className={`${bioTheme.muted} text-[8px] font-semibold tracking-wide inline-flex items-center gap-1`}>
+                          <QrCode className="w-2.5 h-2.5" />
+                          NedQr ile oluşturuldu
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
         </motion.div>
 
         {/* Info sections */}
@@ -718,77 +609,72 @@ export default function BioLinkContent() {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="space-y-8 md:space-y-10"
+          className="space-y-6 order-3 lg:col-span-2"
         >
           {/* How it works */}
           <div className="card-premium p-4 md:p-6">
-            <h2 className="text-base md:text-2xl font-bold text-gray-900 mb-4 md:mb-6 flex items-center gap-2">
-              <Sparkles className="w-4 h-4 md:w-6 md:h-6 text-yellow-400" />
+            <h2 className="text-base md:text-lg font-bold text-white mb-4 flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-yellow-400" />
               Nasıl Çalışır?
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-6">
+            <ol className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {[
-                { step: '1', title: 'Bilgileri Gir', desc: 'İsminizi, kullanıcı adınızı ve logonuzu yükleyin.', icon: User, from: 'from-blue-500', to: 'to-cyan-500' },
-                { step: '2', title: 'Linkleri Ekle', desc: 'Sosyal medya ve web sayfalarınızın linklerini ekleyin.', icon: LinkIcon, from: 'from-emerald-500', to: 'to-teal-500' },
-                { step: '3', title: 'QR Oluştur', desc: 'Tek tıkla Bio Link sayfanızı ve QR kodunuzu oluşturun.', icon: QrCode, from: 'from-orange-500', to: 'to-amber-500' },
+                { step: '1', title: 'Bilgileri Gir', desc: 'İsminizi, kullanıcı adınızı ve logonuzu yükleyin.' },
+                { step: '2', title: 'Linkleri Ekle', desc: 'Sosyal medya ve web sayfalarınızın linklerini ekleyin.' },
+                { step: '3', title: 'QR Oluştur', desc: 'Tek tıkla Bio Link sayfanızı ve QR kodunuzu oluşturun.' },
               ].map((item) => (
-                <div
-                  key={item.step}
-                  className="group relative p-4 md:p-5 rounded-2xl bg-gray-100 backdrop-blur-sm border border-gray-200 flex flex-col items-center text-center hover:-translate-y-2 hover:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.5)] transition-all duration-300"
-                  style={{ perspective: '1000px' }}
-                >
-                  <div className={`absolute -top-2.5 md:-top-3 w-7 h-7 md:w-9 md:h-9 rounded-full bg-gradient-to-br ${item.from} ${item.to} ring-2 ring-white/20 flex items-center justify-center shadow-lg shadow-black/40`}>
-                    <span className="text-gray-900 font-black text-xs md:text-sm">{item.step}</span>
+                <li key={item.step} className="flex items-start gap-3 rounded-lg bg-white/[0.04] border border-white/[0.08] p-3.5">
+                  <span className="w-6 h-6 rounded-md bg-[#1f1f1f] border border-white/15 flex items-center justify-center flex-shrink-0 text-[11px] font-bold text-blue-400">
+                    {item.step}
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-semibold text-white mb-0.5">{item.title}</h3>
+                    <p className="text-gray-400 text-xs leading-relaxed">{item.desc}</p>
                   </div>
-                  <div className={`w-9 h-9 md:w-11 md:h-11 mt-3 md:mt-4 mb-2 md:mb-3 rounded-xl bg-gradient-to-br ${item.from} ${item.to} shadow-lg shadow-black/30 flex items-center justify-center`}>
-                    <item.icon className="w-4 h-4 md:w-5 md:h-5 text-gray-900 drop-shadow" />
-                  </div>
-                  <h3 className="text-gray-900 font-bold text-xs md:text-sm mb-1">{item.title}</h3>
-                  <p className="text-gray-600 text-[11px] md:text-xs leading-relaxed">{item.desc}</p>
-                </div>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
 
           {/* Features */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {[
               { title: 'Özel Logo', desc: 'Markanızı veya fotoğrafınızı sayfa başına yerleştirin.', icon: User, color: 'from-blue-500 to-cyan-500' },
               { title: 'Arka Plan Seçimi', desc: '30 farklı hazır renk temasından istediğinizi seçin.', icon: Palette, color: 'from-pink-500 to-rose-500' },
               { title: 'Sınırsız Link', desc: 'Tüm sosyal medya ve web linklerinizi tek ekranda toplayın.', icon: ExternalLink, color: 'from-emerald-500 to-teal-500' },
               { title: 'QR Kod', desc: 'Bio Link sayfanıza yönlendiren QR kodu saniyeler içinde oluşturun.', icon: QrCode, color: 'from-orange-500 to-amber-500' },
             ].map((f) => (
-              <div key={f.title} className="group relative p-4 md:p-5 rounded-2xl bg-gray-100 backdrop-blur-sm border border-gray-200 flex items-start gap-3 md:gap-4 hover:-translate-y-2 hover:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.5)] transition-all duration-300">
-                <div className={`w-9 h-9 md:w-11 md:h-11 rounded-xl bg-gradient-to-br ${f.color} flex items-center justify-center flex-shrink-0 shadow-lg shadow-black/30 ring-1 ring-white/20`}>
-                  <f.icon className="w-4 h-4 md:w-5 md:h-5 text-gray-900 drop-shadow" />
+              <div key={f.title} className="card-premium p-4 flex items-start gap-3">
+                <div className={`w-9 h-9 rounded-md bg-gradient-to-br ${f.color} flex items-center justify-center flex-shrink-0`}>
+                  <f.icon className="w-4 h-4 text-white" />
                 </div>
                 <div>
-                  <h3 className="text-gray-900 font-bold text-xs md:text-base mb-1">{f.title}</h3>
-                  <p className="text-gray-600 text-[11px] md:text-sm leading-relaxed">{f.desc}</p>
+                  <h3 className="text-white font-semibold text-sm mb-0.5">{f.title}</h3>
+                  <p className="text-gray-400 text-xs leading-relaxed">{f.desc}</p>
                 </div>
               </div>
             ))}
           </div>
 
           {/* Use cases */}
-          <div className="relative p-4 md:p-8 rounded-3xl bg-gray-100 backdrop-blur-sm border border-gray-200">
-            <h2 className="text-base md:text-2xl font-bold text-gray-900 mb-4 md:mb-6 flex items-center gap-2">
-              <Heart className="w-4 h-4 md:w-6 md:h-6 text-rose-400" />
+          <div className="card-premium p-4 md:p-6">
+            <h2 className="text-base md:text-lg font-bold text-white mb-4 flex items-center gap-2">
+              <Heart className="w-4 h-4 text-rose-400" />
               Bio Link Kimler İçin?
             </h2>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
               {[
                 { title: 'Etkinlikler', desc: 'Bilet, konum ve sosyal medya linklerini tek yerde paylaşın.', icon: Calendar, color: 'from-violet-500 to-purple-500' },
                 { title: 'İşletmeler', desc: 'Menü, rezervasyon ve iletişim linklerini müşterilere sunun.', icon: Store, color: 'from-blue-500 to-cyan-500' },
                 { title: 'Freelancer', desc: 'Portfolyo, blog ve sosyal medya hesaplarınızı sergileyin.', icon: Briefcase, color: 'from-emerald-500 to-teal-500' },
                 { title: 'İçerik Üreticileri', desc: 'Tüm platformları takipçilerinize tek linkle ulaştırın.', icon: Share2, color: 'from-orange-500 to-amber-500' },
               ].map((u) => (
-                <div key={u.title} className="group p-3 md:p-5 rounded-2xl bg-white/40 border border-gray-200 text-center hover:-translate-y-2 hover:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.5)] transition-all duration-300">
-                  <div className={`w-9 h-9 md:w-11 md:h-11 mx-auto mb-2 md:mb-3 rounded-xl bg-gradient-to-br ${u.color} flex items-center justify-center shadow-lg shadow-black/30 ring-1 ring-white/20`}>
-                    <u.icon className="w-4 h-4 md:w-5 md:h-5 text-gray-900 drop-shadow" />
+                <div key={u.title} className="p-3 rounded-lg bg-white/[0.04] border border-white/[0.08] text-center">
+                  <div className={`w-9 h-9 mx-auto mb-2 rounded-md bg-gradient-to-br ${u.color} flex items-center justify-center`}>
+                    <u.icon className="w-4 h-4 text-white" />
                   </div>
-                  <h3 className="text-gray-900 font-bold text-xs md:text-sm mb-1">{u.title}</h3>
-                  <p className="text-gray-600 text-[10px] md:text-xs leading-relaxed">{u.desc}</p>
+                  <h3 className="text-white font-semibold text-xs mb-0.5">{u.title}</h3>
+                  <p className="text-gray-400 text-[10px] leading-relaxed">{u.desc}</p>
                 </div>
               ))}
             </div>

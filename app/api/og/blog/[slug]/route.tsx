@@ -106,7 +106,7 @@ export async function GET(
                   color: '#fff',
                 }}
               >
-                LuxQr
+                NedQr
               </div>
             </div>
 

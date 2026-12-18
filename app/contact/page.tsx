@@ -81,10 +81,10 @@ export default function ContactPage() {
             style={{
               transformStyle: 'preserve-3d',
               perspective: '800px',
-              background: 'linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(237,233,254,0.8) 100%)',
+              background: 'linear-gradient(135deg, rgba(45,45,45,0.9) 0%, rgba(237,233,254,0.8) 100%)',
               backdropFilter: 'blur(20px)',
               border: '1px solid rgba(139,92,246,0.25)',
-              boxShadow: '0 8px 32px rgba(139,92,246,0.15), 0 2px 8px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.9)',
+              boxShadow: '0 8px 32px rgba(139,92,246,0.15), 0 2px 8px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.08)',
             }}
             className="relative rounded-3xl overflow-hidden p-6 md:p-8 max-w-2xl mx-auto"
           >
@@ -106,10 +106,10 @@ export default function ContactPage() {
                 </div>
               </div>
               <div className="text-center md:text-left">
-                <h1 className="text-2xl md:text-4xl font-bold text-gray-900 mb-1">
+                <h1 className="text-2xl md:text-4xl font-bold text-white mb-1">
                   Bizimle <span className="bg-gradient-to-r from-blue-500 to-violet-600 bg-clip-text text-transparent">İletişime Geçin</span>
                 </h1>
-                <p className="text-gray-600 text-sm md:text-base">Sorularınız, önerileriniz veya işbirliği teklifleriniz için buradayız</p>
+                <p className="text-gray-400 text-sm md:text-base">Sorularınız, önerileriniz veya işbirliği teklifleriniz için buradayız</p>
               </div>
             </div>
           </motion.div>
@@ -127,8 +127,8 @@ export default function ContactPage() {
               <div className={`inline-flex p-2 md:p-3 rounded-xl ${s.bg} mb-2`}>
                 <s.icon className={`w-4 h-4 md:w-5 md:h-5 ${s.color}`} />
               </div>
-              <p className="text-gray-900 font-bold text-sm md:text-lg">{s.value}</p>
-              <p className="text-gray-700 text-xs md:text-sm">{s.label}</p>
+              <p className="text-white font-bold text-sm md:text-lg">{s.value}</p>
+              <p className="text-gray-300 text-xs md:text-sm">{s.label}</p>
             </div>
           ))}
         </motion.div>
@@ -143,19 +143,19 @@ export default function ContactPage() {
           <div className="card-premium p-5 md:p-8">
             <div className="flex items-center gap-2 mb-5">
               <div className="p-2 rounded-xl bg-gradient-to-br from-blue-500 to-purple-500 shadow-lg">
-                <Headphones className="w-4 h-4 text-gray-900" />
+                <Headphones className="w-4 h-4 text-white" />
               </div>
-              <h2 className="text-lg md:text-xl font-bold text-gray-900">Nasıl Yardımcı Olabiliriz?</h2>
+              <h2 className="text-lg md:text-xl font-bold text-white">Nasıl Yardımcı Olabiliriz?</h2>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {reasons.map((r, i) => (
-                <div key={i} className="flex items-start gap-3 p-3 rounded-xl bg-gray-50 hover:bg-gray-100 transition-colors">
+                <div key={i} className="flex items-start gap-3 p-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors">
                   <div className={`flex-shrink-0 p-2 rounded-xl bg-gradient-to-br ${r.gradient} shadow-lg`}>
-                    <r.icon className="w-4 h-4 text-gray-900" />
+                    <r.icon className="w-4 h-4 text-white" />
                   </div>
                   <div>
-                    <p className="text-gray-900 font-semibold text-sm md:text-base">{r.title}</p>
-                    <p className="text-gray-700 text-xs md:text-sm mt-0.5">{r.desc}</p>
+                    <p className="text-white font-semibold text-sm md:text-base">{r.title}</p>
+                    <p className="text-gray-300 text-xs md:text-sm mt-0.5">{r.desc}</p>
                   </div>
                 </div>
               ))}
@@ -174,23 +174,23 @@ export default function ContactPage() {
             <div className="card-premium p-5 md:p-8 h-full">
               <div className="flex items-center gap-2 mb-5">
                 <div className="p-2 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 shadow-lg">
-                  <Send className="w-4 h-4 text-gray-900" />
+                  <Send className="w-4 h-4 text-white" />
                 </div>
-                <h2 className="text-lg md:text-xl font-bold text-gray-900">Mesaj Gönder</h2>
+                <h2 className="text-lg md:text-xl font-bold text-white">Mesaj Gönder</h2>
               </div>
 
               {submitted ? (
                 <div className="text-center py-10">
                   <div className="inline-flex p-4 rounded-2xl bg-gradient-to-br from-green-500 to-emerald-500 mb-5 shadow-lg shadow-emerald-500/30">
-                    <CheckCircle className="w-12 h-12 md:w-16 md:h-16 text-gray-900" />
+                    <CheckCircle className="w-12 h-12 md:w-16 md:h-16 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold text-gray-900 mb-2">Mesaj Gönderildi!</h3>
-                  <p className="text-gray-500">En kısa sürede size dönüş yapacağız.</p>
+                  <h3 className="text-2xl font-bold text-white mb-2">Mesaj Gönderildi!</h3>
+                  <p className="text-gray-400">En kısa sürede size dönüş yapacağız.</p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
-                    <label className="flex items-center gap-2 text-gray-900 font-medium mb-2 text-sm">
+                    <label className="flex items-center gap-2 text-white font-medium mb-2 text-sm">
                       <User className="w-4 h-4 text-cyan-400" />
                       Ad Soyad
                     </label>
@@ -200,13 +200,13 @@ export default function ContactPage() {
                       value={formData.name}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-gray-900 placeholder-gray-500 focus:outline-none focus:border-blue-500/50 transition-colors text-sm"
+                      className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500/50 transition-colors text-sm"
                       placeholder="Adınız Soyadınız"
                     />
                   </div>
 
                   <div>
-                    <label className="flex items-center gap-2 text-gray-900 font-medium mb-2 text-sm">
+                    <label className="flex items-center gap-2 text-white font-medium mb-2 text-sm">
                       <AtSign className="w-4 h-4 text-purple-400" />
                       E-posta
                     </label>
@@ -216,13 +216,13 @@ export default function ContactPage() {
                       value={formData.email}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-gray-900 placeholder-gray-500 focus:outline-none focus:border-blue-500/50 transition-colors text-sm"
+                      className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500/50 transition-colors text-sm"
                       placeholder="ornek@email.com"
                     />
                   </div>
 
                   <div>
-                    <label className="flex items-center gap-2 text-gray-900 font-medium mb-2 text-sm">
+                    <label className="flex items-center gap-2 text-white font-medium mb-2 text-sm">
                       <FileText className="w-4 h-4 text-amber-400" />
                       Konu
                     </label>
@@ -232,13 +232,13 @@ export default function ContactPage() {
                       value={formData.subject}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-gray-900 placeholder-gray-500 focus:outline-none focus:border-blue-500/50 transition-colors text-sm"
+                      className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500/50 transition-colors text-sm"
                       placeholder="Mesaj konusu"
                     />
                   </div>
 
                   <div>
-                    <label className="flex items-center gap-2 text-gray-900 font-medium mb-2 text-sm">
+                    <label className="flex items-center gap-2 text-white font-medium mb-2 text-sm">
                       <MessageSquare className="w-4 h-4 text-pink-400" />
                       Mesaj
                     </label>
@@ -248,7 +248,7 @@ export default function ContactPage() {
                       onChange={handleChange}
                       required
                       rows={5}
-                      className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-gray-900 placeholder-gray-500 focus:outline-none focus:border-blue-500/50 transition-colors resize-none text-sm"
+                      className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500/50 transition-colors resize-none text-sm"
                       placeholder="Mesajınızı buraya yazın..."
                     />
                   </div>
@@ -256,7 +256,7 @@ export default function ContactPage() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="btn-primary w-full py-3 md:py-4 rounded-xl text-gray-900 font-semibold text-base disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                    className="btn-primary w-full py-3 md:py-4 rounded-xl text-white font-semibold text-base disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                   >
                     {loading ? (
                       <>
@@ -286,34 +286,34 @@ export default function ContactPage() {
             <div className="card-premium p-5">
               <div className="flex items-center gap-3 mb-3">
                 <div className="p-3 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 shadow-lg shadow-blue-500/30">
-                  <Mail className="w-5 h-5 text-gray-900" />
+                  <Mail className="w-5 h-5 text-white" />
                 </div>
                 <div>
-                  <p className="text-gray-600 text-xs">E-posta</p>
-                  <p className="text-gray-900 font-semibold text-sm">luxqrpro@gmail.com</p>
+                  <p className="text-gray-400 text-xs">E-posta</p>
+                  <p className="text-white font-semibold text-sm">lux.studio.tr@gmail.com</p>
                 </div>
               </div>
-              <p className="text-gray-700 text-xs">Mesajlarınıza 24 saat içinde yanıt veriyoruz.</p>
+              <p className="text-gray-300 text-xs">Mesajlarınıza 24 saat içinde yanıt veriyoruz.</p>
             </div>
 
             {/* Response Time Card */}
             <div className="card-premium p-5">
               <div className="flex items-center gap-2 mb-3">
                 <div className="p-2 rounded-xl bg-gradient-to-br from-yellow-500 to-orange-500 shadow-lg">
-                  <Zap className="w-4 h-4 text-gray-900" />
+                  <Zap className="w-4 h-4 text-white" />
                 </div>
-                <p className="text-gray-900 font-semibold text-sm">Hızlı Destek</p>
+                <p className="text-white font-semibold text-sm">Hızlı Destek</p>
               </div>
-              <p className="text-gray-700 text-xs leading-relaxed">Teknik sorunlarınız için öncelikli destek hattımız 7/24 aktiftir.</p>
+              <p className="text-gray-300 text-xs leading-relaxed">Teknik sorunlarınız için öncelikli destek hattımız 7/24 aktiftir.</p>
             </div>
 
             {/* Tips Card */}
             <div className="card-premium p-5">
               <div className="flex items-center gap-2 mb-3">
                 <div className="p-2 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 shadow-lg">
-                  <Lightbulb className="w-4 h-4 text-gray-900" />
+                  <Lightbulb className="w-4 h-4 text-white" />
                 </div>
-                <p className="text-gray-900 font-semibold text-sm">İpuçları</p>
+                <p className="text-white font-semibold text-sm">İpuçları</p>
               </div>
               <ul className="space-y-2">
                 {[
@@ -321,7 +321,7 @@ export default function ContactPage() {
                   { color: 'text-purple-400', text: 'Hata mesajlarını ekleyin' },
                   { color: 'text-emerald-400', text: 'Tarayıcı bilgisi paylaşın' },
                 ].map((tip, i) => (
-                  <li key={i} className="flex items-center gap-2 text-xs text-gray-700">
+                  <li key={i} className="flex items-center gap-2 text-xs text-gray-300">
                     <span className={`${tip.color} font-bold`}>•</span>
                     {tip.text}
                   </li>

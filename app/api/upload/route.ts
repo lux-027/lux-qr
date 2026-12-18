@@ -12,19 +12,36 @@ export async function POST(request: Request) {
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const supabaseServiceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-    if (!supabaseUrl || !supabaseServiceRoleKey) {
-      console.error('Supabase Environment Variables Missing:', {
-        hasUrl: !!supabaseUrl,
-        hasServiceRoleKey: !!supabaseServiceRoleKey,
-        env: process.env.NODE_ENV
-      });
-      return NextResponse.json({ 
-        error: 'Supabase environment variables tanımlı değil. Lütfen Vercel Environment Variables kısmından NEXT_PUBLIC_SUPABASE_URL ve SUPABASE_SERVICE_ROLE_KEY değerlerini ekleyin.',
-        details: 'Missing environment variables'
-      }, { status: 500 });
-    }
+    const supabase = supabaseUrl && supabaseServiceRoleKey
+      ? createClient(supabaseUrl, supabaseServiceRoleKey)
+      : null;
 
-    const supabase = createClient(supabaseUrl, supabaseServiceRoleKey);
+    const saveLocal = async (buffer: Buffer, safeFileName: string) => {
+      const fs = await import('fs/promises');
+      const path = await import('path');
+      const dir = path.join(process.cwd(), 'public', 'uploads');
+      await fs.mkdir(dir, { recursive: true });
+      await fs.writeFile(path.join(dir, safeFileName), buffer);
+      return `/uploads/${safeFileName}`;
+    };
+
+    if (!supabase) {
+      if (process.env.VERCEL) {
+        return NextResponse.json({
+          error: 'Supabase environment variables tanımlı değil.',
+          details: 'Missing environment variables'
+        }, { status: 500 });
+      }
+      const formDataEarly = await request.formData();
+      const fileEarly = formDataEarly.get('file') as File | null;
+      if (!fileEarly) {
+        return NextResponse.json({ error: 'Dosya objesi bulunamadı.' }, { status: 400 });
+      }
+      const buf = Buffer.from(await fileEarly.arrayBuffer());
+      const extEarly = (fileEarly.name.split('.').pop() || 'bin').replace(/[^a-zA-Z0-9]/g, '');
+      const url = await saveLocal(buf, `${Date.now()}-${crypto.randomUUID()}.${extEarly}`);
+      return NextResponse.json({ success: true, url, storage: 'local' });
+    }
 
     const formData = await request.formData();
     const file = formData.get('file') as File | null;
@@ -114,7 +131,7 @@ export async function POST(request: Request) {
       originalFileName: file.name,
       fileSize: buffer.length,
       contentType: file.type,
-      bucket: 'luxqr-files'
+      bucket: 'nedqr-files'
     });
 
     console.log('Starting Supabase upload...');
@@ -123,7 +140,7 @@ export async function POST(request: Request) {
     
     try {
       const result = await supabase.storage
-        .from('luxqr-files')
+        .from('nedqr-files')
         .upload(safeFileName, buffer, {
           contentType: file.type,
           upsert: true,
@@ -144,6 +161,14 @@ export async function POST(request: Request) {
         statusCode: storageError.statusCode,
         fullError: storageError
       });
+      if (!process.env.VERCEL) {
+        try {
+          const url = await saveLocal(buffer, safeFileName);
+          return NextResponse.json({ success: true, url, storage: 'local' });
+        } catch (localErr) {
+          console.error('Local fallback upload failed:', localErr);
+        }
+      }
       return NextResponse.json({ 
         error: storageError.message || 'Dosya yükleme hatası',
         details: storageError.message,
@@ -154,7 +179,7 @@ export async function POST(request: Request) {
     // Public URL alma
     console.log('Public URL Alınıyor:', { fileName: safeFileName });
     const { data: urlData } = supabase.storage
-      .from('luxqr-files')
+      .from('nedqr-files')
       .getPublicUrl(safeFileName);
     console.log('Public URL obtained:', urlData?.publicUrl);
 

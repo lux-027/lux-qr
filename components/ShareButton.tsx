@@ -6,7 +6,7 @@ import { X, Copy, Check, Link2 } from 'lucide-react';
 import { showNotification } from '@/components/Notification';
 
 const SITE_URL = 'https://luxqrpro.site';
-const SITE_TITLE = 'LuxQr - Modern QR Kod Platformu';
+const SITE_TITLE = 'NedQr - Modern QR Kod Platformu';
 const SITE_DESC = 'Dijital içeriklerinizi saniyeler içinde yüksek kaliteli QR kodlara dönüştürün!';
 
 interface ShareButtonProps {
@@ -82,8 +82,8 @@ export default function ShareButton({ variant = 'outline', className = '' }: Sha
         onClick={() => setOpen(true)}
         className={`w-10 h-10 flex items-center justify-center rounded-xl transition-all duration-200 flex-shrink-0 ${
           variant === 'solid'
-            ? 'bg-white hover:bg-gray-50 border border-gray-200 shadow-sm'
-            : 'bg-gray-50 hover:bg-gray-100 text-gray-600 border border-gray-200'
+            ? 'bg-[#262626] hover:bg-white/5 border border-white/10 shadow-sm'
+            : 'bg-white/5 hover:bg-white/10 text-gray-400 border border-white/10'
         } ${className}`}
         title="Siteyi Paylaş"
       >
@@ -112,7 +112,7 @@ export default function ShareButton({ variant = 'outline', className = '' }: Sha
           {/* Modal card */}
           <div className="relative w-[92%] max-w-[320px] md:max-w-[420px] rounded-3xl overflow-hidden"
             style={{
-              background: '#ffffff',
+              background: '#2b2b2b',
               boxShadow: '0 -8px 40px rgba(0,0,0,0.18), 0 24px 64px rgba(0,0,0,0.12)',
             }}>
 
@@ -128,10 +128,10 @@ export default function ShareButton({ variant = 'outline', className = '' }: Sha
               {/* logo */}
               <div className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg"
                 style={{ background: 'rgba(255,255,255,0.18)', border: '1.5px solid rgba(255,255,255,0.30)' }}>
-                <img src="/favicon.svg" alt="LuxQr" className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 drop-shadow" />
+                <img src="/favicon.svg" alt="NedQr" className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 drop-shadow" />
               </div>
               <div className="min-w-0">
-                <p className="text-white font-black text-sm sm:text-base md:text-lg leading-tight">LuxQr</p>
+                <p className="text-white font-black text-sm sm:text-base md:text-lg leading-tight">NedQr</p>
                 <p className="text-white/70 text-[11px] sm:text-xs md:text-sm font-medium leading-tight">Ücretsiz QR Kod Platformu</p>
                 <p className="text-white/50 text-[10px] font-mono mt-0.5 truncate">{SITE_URL}</p>
               </div>
@@ -152,13 +152,13 @@ export default function ShareButton({ variant = 'outline', className = '' }: Sha
                       style={{ background: bg }}>
                       {logo}
                     </div>
-                    <span className="text-[10px] sm:text-[11px] md:text-xs text-gray-600 font-medium">{label}</span>
+                    <span className="text-[10px] sm:text-[11px] md:text-xs text-gray-400 font-medium">{label}</span>
                   </a>
                 ) : (
                   <button key={label}
                     onClick={async () => {
                       if (navigator.share) {
-                        try { await navigator.share({ title: 'LuxQr', text: SITE_DESC, url: SITE_URL }); } catch {}
+                        try { await navigator.share({ title: 'NedQr', text: SITE_DESC, url: SITE_URL }); } catch {}
                       }
                     }}
                     className="flex flex-col items-center gap-2 group">
@@ -166,7 +166,7 @@ export default function ShareButton({ variant = 'outline', className = '' }: Sha
                       style={{ background: bg }}>
                       {logo}
                     </div>
-                    <span className="text-[10px] sm:text-[11px] md:text-xs text-gray-600 font-medium">{label}</span>
+                    <span className="text-[10px] sm:text-[11px] md:text-xs text-gray-400 font-medium">{label}</span>
                   </button>
                 )
               ))}
@@ -174,11 +174,11 @@ export default function ShareButton({ variant = 'outline', className = '' }: Sha
 
             {/* ── URL copy row ── */}
             <div className="mx-4 mb-3 sm:mx-5 sm:mb-4 md:mx-6 md:mb-5 flex items-center gap-2 px-3 py-2.5 md:px-4 md:py-3 rounded-xl"
-              style={{ background: '#f3f4f6', border: '1px solid #e5e7eb' }}>
+              style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid #e5e7eb' }}>
               <Link2 className="w-3.5 h-3.5 md:w-4 md:h-4 text-gray-400 flex-shrink-0" />
-              <span className="text-xs md:text-sm text-gray-500 font-mono flex-1 truncate">{SITE_URL}</span>
+              <span className="text-xs md:text-sm text-gray-400 font-mono flex-1 truncate">{SITE_URL}</span>
               <button onClick={copyLink}
-                className="flex-shrink-0 p-1 rounded-lg transition-colors hover:bg-gray-200">
+                className="flex-shrink-0 p-1 rounded-lg transition-colors hover:bg-white/15">
                 {copied
                   ? <Check className="w-4 h-4 md:w-5 md:h-5 text-emerald-500" />
                   : <Copy className="w-4 h-4 md:w-5 md:h-5 text-indigo-400" />}

@@ -87,7 +87,7 @@ Doğum günü, yıldönümü gibi özel günlerde müşterilerinize özel mesajl
 **Sadakat Programı:**
 QR menü üzerinden sadakat programı entegrasyonu yapabilir, düzenli müşterilerinizi ödüllendirebilirsiniz.
 
-LuxQr ile restoranınız için profesyonel QR menü oluşturmak hemen başlayabilirsiniz!`,
+NedQr ile restoranınız için profesyonel QR menü oluşturmak hemen başlayabilirsiniz!`,
         createdAt: new Date().toISOString(),
         published: true,
       },
@@ -116,7 +116,7 @@ Minimalist ve modern tasarım ile iş ortaklarınızda güçlü bir ilk izlenim 
 
 ### Nasıl Kullanılır?
 
-1. LuxQr ile QR kod oluşturun
+1. NedQr ile QR kod oluşturun
 2. İletişim bilgilerinizi içeren bir sayfaya yönlendirin
 3. QR kodu kartvizitinize ekleyin
 4. Tarama ile tüm bilgilerinize anında erişim sağlayın
@@ -129,7 +129,7 @@ Tek tarama ile tüm iletişim bilgilerinizi paylaşmanın kolaylığını deneyi
         id: 'post-4',
         title: 'QR Kod Güvenliği: Sahte Kodlardan Nasıl Korunuruz?',
         slug: 'qr-kod-guvenligi-sahte-kodlardan-nasil-korunuruz',
-        description: 'QR kodları tararken nelere dikkat etmeli? Güvenli olmayan sitelere yönlendirilmemek için LuxQr sunduğu güvenlik ipuçları.',
+        description: 'QR kodları tararken nelere dikkat etmeli? Güvenli olmayan sitelere yönlendirilmemek için NedQr sunduğu güvenlik ipuçları.',
         category: 'Güvenlik',
         mainImage: 'https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=500&q=70&fm=webp',
         content: `QR kodlar hayatımızın her alanında olsa da, güvenlik riskleri de beraberinde getirebilir. Sahte QR kodlarından korunmak için bilmeniz gerekenler.
@@ -144,7 +144,7 @@ QR kodları kendiliğinden zararlı değildir, ancak yönlendirdikleri URL'ler g
 QR kodu taramadan önce, yönlendirileceğiniz URL'yi kontrol edin. Tanımadığınız veya şüpheli görünen sitelerden kaçının.
 
 **2. Güvenli QR Platformları**
-LuxQr gibi güvenli ve şeffaf platformları kullanın. Bu platformlar, oluşturulan kodların arkasına reklam veya zararlı içerik yerleştirmez.
+NedQr gibi güvenli ve şeffaf platformları kullanın. Bu platformlar, oluşturulan kodların arkasına reklam veya zararlı içerik yerleştirmez.
 
 **3. Resmi Kaynakları Doğrulayın**
 Kamusal alanlarda gördüğünüz QR kodların resmi kaynaklardan geldiğinden emin olun.
@@ -152,15 +152,15 @@ Kamusal alanlarda gördüğünüz QR kodların resmi kaynaklardan geldiğinden e
 **4. Mobil Güvenlik Uygulamaları**
 QR tarayıcı uygulamaları yerine, güvenlik özellikleri olan tarayıcıları kullanın.
 
-### LuxQr ile Güvenli QR Kodlar
+### NedQr ile Güvenli QR Kodlar
 
-LuxQr, kullanıcı güvenliğini ön planda tutar:
+NedQr, kullanıcı güvenliğini ön planda tutar:
 - Şeffaf ve reklamsız kod oluşturma
 - Ömür boyu kalıcı linkler
 - Güvenli URL yönlendirmeleri
 - Kullanıcı verilerinin korunması
 
-Güvenli QR kod oluşturmak için LuxQr'ı tercih edin!`,
+Güvenli QR kod oluşturmak için NedQr'ı tercih edin!`,
         createdAt: new Date().toISOString(),
         published: true,
       },
@@ -197,9 +197,9 @@ Kağıt bilet israfını önleyin. Dijital biletler hem çevre dostu hem de ekon
 3. Girişte QR kodları tarayın
 4. Gerçek zamanlı katılım takibi yapın
 
-### LuxQr ile Etkinlik Yönetimi
+### NedQr ile Etkinlik Yönetimi
 
-LuxQr ile:
+NedQr ile:
 - Toplu QR kod oluşturma
 - Dinamik bilet yönetimi
 - Güvenli giriş kontrolü

@@ -7,13 +7,11 @@ import MobileHeader from './MobileHeader';
 
 export default function LayoutWrapper({ children, footer }: { children: React.ReactNode; footer?: React.ReactNode }) {
   const pathname = usePathname();
-  const isLuxStudio = pathname === '/lux-studio';
 
-  const [isSidebarOpen, setIsSidebarOpen] = useState(isLuxStudio);
-  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(isLuxStudio);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
-  const hideChrome = pathname.startsWith('/view/') || pathname.startsWith('/menu/') || pathname === '/lux-studio';
-  const hideFooter = pathname === '/lux-studio';
+  const hideChrome = pathname.startsWith('/view/') || pathname.startsWith('/menu/');
 
   const toggleSidebar = () => {
     setIsSidebarOpen(!isSidebarOpen);
@@ -34,7 +32,7 @@ export default function LayoutWrapper({ children, footer }: { children: React.Re
       />
       <div className={`pt-16 md:pt-0 px-3 md:px-20 transition-all duration-300 ${isSidebarCollapsed ? 'md:ml-0' : 'md:ml-60'}`}>
         {children}
-        {!hideFooter && footer}
+        {footer}
       </div>
     </>
   );

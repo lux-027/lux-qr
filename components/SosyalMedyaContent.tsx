@@ -1,9 +1,11 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Share2, Instagram, Facebook, Youtube, Clock, Shield, Zap, Video, FileText, Music, QrCode, Timer, AlarmClock, CalendarDays, CalendarRange, X as XIcon, Linkedin, MessageCircle, MapPin } from 'lucide-react';
+import { Share2, Instagram, Facebook, Youtube, Clock, Shield, Zap, Video, FileText, Music, QrCode, Timer, AlarmClock, CalendarDays, CalendarRange, X as XIcon, Linkedin, MessageCircle, MapPin, Star, Store, Megaphone } from 'lucide-react';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import QrTypeHero from '@/components/QrTypeHero';
+import { QrUseCases, QrHowItWorks } from '@/components/QrExtras';
 import { showNotification } from '@/components/Notification';
 import QRGenerateButton from '@/components/QRGenerateButton';
 import { SOCIAL_PLATFORM_SEO, type SocialPlatform } from '@/lib/socialPlatformSeo';
@@ -114,52 +116,14 @@ export default function SosyalMedyaContent({ initialPlatform }: SosyalMedyaConte
       className="min-h-screen p-4 md:p-8"
     >
       <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="mb-8 md:mb-12"
-        >
-          <motion.div
-            whileHover={{ y: -4, rotateX: 3, rotateY: -3 }}
-            style={{
-              transformStyle: 'preserve-3d',
-              perspective: '800px',
-              background: 'linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(252,231,243,0.8) 100%)',
-              backdropFilter: 'blur(20px)',
-              border: '1px solid rgba(236,72,153,0.25)',
-              boxShadow: '0 8px 32px rgba(236,72,153,0.15), 0 2px 8px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.9)',
-            }}
-            className="relative rounded-3xl overflow-hidden p-6 md:p-8 max-w-2xl mx-auto"
-          >
-            <div className="absolute top-0 left-0 right-0 h-1/2 rounded-t-3xl pointer-events-none"
-              style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0.55) 0%, transparent 100%)' }} />
-            <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full pointer-events-none"
-              style={{ background: 'radial-gradient(circle, rgba(236,72,153,0.2) 0%, transparent 70%)' }} />
-            <div className="relative z-10 flex flex-col md:flex-row items-center gap-5 md:gap-8">
-              <div className="flex-shrink-0">
-                <div className="relative">
-                  <div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl flex items-center justify-center rotate-3 hover:-rotate-3 transition-transform duration-300"
-                    style={{ background: 'linear-gradient(135deg, #ec4899, #e11d48)', boxShadow: '0 8px 24px rgba(236,72,153,0.45)' }}>
-                    <Share2 className="w-8 h-8 md:w-10 md:h-10 text-white drop-shadow-lg" />
-                  </div>
-                  <div className="absolute -top-2 -right-2 w-7 h-7 rounded-xl flex items-center justify-center shadow-lg -rotate-12"
-                    style={{ background: 'linear-gradient(135deg, #f97316, #ec4899)', boxShadow: '0 4px 12px rgba(249,115,22,0.4)' }}>
-                    <QrCode className="w-4 h-4 text-white" />
-                  </div>
-                </div>
-              </div>
-              <div className="text-center md:text-left">
-                <h1 className="text-2xl md:text-4xl font-bold text-gray-900 mb-1">
-                  {isDedicated ? activeSeo?.label : 'Sosyal Medya'} <span className="bg-gradient-to-r from-pink-500 to-rose-600 bg-clip-text text-transparent">QR Kodu</span>
-                </h1>
-                <p className="text-gray-600 text-sm md:text-base">
-                  {isDedicated && activeSeo ? activeSeo.description : 'Instagram, TikTok, Facebook, YouTube, LinkedIn, WhatsApp ve daha fazlası için QR kod oluşturun'}
-                </p>
-              </div>
-            </div>
-          </motion.div>
-        </motion.div>
+        <QrTypeHero
+          tag={isDedicated ? `${activeSeo?.label} QR` : 'Sosyal Medya QR'}
+          title={isDedicated ? `${activeSeo?.label} QR Kodu` : 'Sosyal Medya QR Kodu'}
+          desc={isDedicated ? `${activeSeo?.label} profilinizi QR kodla paylaşın — takipçileriniz tek taramayla ulaşsın.` : 'Instagram, TikTok ve YouTube profillerinize tek QR kodla ulaşın.'}
+          icon={Share2}
+          gradient="linear-gradient(120deg, #500724 0%, #be185d 45%, #f97316 100%)"
+          accent="#f9a8d4"
+        />
 
         {/* Platform Selection */}
         <motion.div
@@ -180,7 +144,7 @@ export default function SosyalMedyaContent({ initialPlatform }: SosyalMedyaConte
               activeBorder: 'rgba(236,72,153,0.5)',
               activeGlow: 'rgba(236,72,153,0.25)',
               badge: 'Reels · Story',
-              badgeColor: 'bg-pink-100 text-pink-700',
+              badgeColor: 'bg-pink-500/15 text-pink-300',
             },
             {
               id: 'tiktok',
@@ -193,7 +157,7 @@ export default function SosyalMedyaContent({ initialPlatform }: SosyalMedyaConte
               activeBorder: 'rgba(6,182,212,0.5)',
               activeGlow: 'rgba(6,182,212,0.25)',
               badge: 'Video',
-              badgeColor: 'bg-cyan-100 text-cyan-700',
+              badgeColor: 'bg-cyan-500/15 text-cyan-300',
             },
             {
               id: 'facebook',
@@ -206,7 +170,7 @@ export default function SosyalMedyaContent({ initialPlatform }: SosyalMedyaConte
               activeBorder: 'rgba(59,130,246,0.5)',
               activeGlow: 'rgba(59,130,246,0.25)',
               badge: 'Sayfa · Profil',
-              badgeColor: 'bg-blue-100 text-blue-700',
+              badgeColor: 'bg-blue-500/15 text-blue-300',
             },
             {
               id: 'youtube',
@@ -219,7 +183,7 @@ export default function SosyalMedyaContent({ initialPlatform }: SosyalMedyaConte
               activeBorder: 'rgba(239,68,68,0.5)',
               activeGlow: 'rgba(239,68,68,0.25)',
               badge: 'Kanal',
-              badgeColor: 'bg-red-100 text-red-700',
+              badgeColor: 'bg-red-500/15 text-red-300',
             },
             {
               id: 'twitter',
@@ -232,7 +196,7 @@ export default function SosyalMedyaContent({ initialPlatform }: SosyalMedyaConte
               activeBorder: 'rgba(17,24,39,0.5)',
               activeGlow: 'rgba(17,24,39,0.25)',
               badge: 'Gönderi · Profil',
-              badgeColor: 'bg-gray-200 text-gray-800',
+              badgeColor: 'bg-white/15 text-gray-100',
             },
             {
               id: 'linkedin',
@@ -245,7 +209,7 @@ export default function SosyalMedyaContent({ initialPlatform }: SosyalMedyaConte
               activeBorder: 'rgba(14,165,233,0.5)',
               activeGlow: 'rgba(14,165,233,0.25)',
               badge: 'Profil · İş',
-              badgeColor: 'bg-sky-100 text-sky-700',
+              badgeColor: 'bg-sky-500/15 text-sky-300',
             },
             {
               id: 'whatsapp',
@@ -258,7 +222,7 @@ export default function SosyalMedyaContent({ initialPlatform }: SosyalMedyaConte
               activeBorder: 'rgba(34,197,94,0.5)',
               activeGlow: 'rgba(34,197,94,0.25)',
               badge: 'wa.me',
-              badgeColor: 'bg-green-100 text-green-700',
+              badgeColor: 'bg-green-500/15 text-green-300',
             },
             {
               id: 'pinterest',
@@ -271,7 +235,7 @@ export default function SosyalMedyaContent({ initialPlatform }: SosyalMedyaConte
               activeBorder: 'rgba(239,68,68,0.5)',
               activeGlow: 'rgba(239,68,68,0.25)',
               badge: 'Pin · Pano',
-              badgeColor: 'bg-red-100 text-red-700',
+              badgeColor: 'bg-red-500/15 text-red-300',
             },
           ].map(({ id, label, desc, icon: Icon, gradient, glow, activeBg, activeBorder, activeGlow, badge, badgeColor }) => {
             const isActive = selectedPlatform === id;
@@ -284,11 +248,11 @@ export default function SosyalMedyaContent({ initialPlatform }: SosyalMedyaConte
                 transition={{ type: 'spring', stiffness: 300, damping: 22 }}
                 className={`relative rounded-2xl overflow-hidden p-4 md:p-5 ${loading ? 'pointer-events-none opacity-50' : 'cursor-pointer'}`}
                 style={{
-                  background: isActive ? activeBg : 'rgba(255,255,255,0.85)',
+                  background: isActive ? activeBg : 'rgba(45,45,45,0.85)',
                   border: `1.5px solid ${isActive ? activeBorder : 'rgba(209,213,219,0.8)'}`,
                   boxShadow: isActive
-                    ? `0 8px 32px ${activeGlow}, 0 2px 8px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.9)`
-                    : '0 2px 8px rgba(0,0,0,0.04), inset 0 1px 0 rgba(255,255,255,0.8)',
+                    ? `0 8px 32px ${activeGlow}, 0 2px 8px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.08)`
+                    : '0 2px 8px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.08)',
                   backdropFilter: 'blur(12px)',
                 }}
               >
@@ -316,8 +280,8 @@ export default function SosyalMedyaContent({ initialPlatform }: SosyalMedyaConte
                   </div>
 
                   <div>
-                    <h3 className={`text-sm md:text-base font-bold mb-0.5 ${isActive ? 'text-gray-900' : 'text-gray-700'}`}>{label}</h3>
-                    <p className="text-gray-500 text-[10px] md:text-xs leading-snug hidden md:block">{desc}</p>
+                    <h3 className={`text-sm md:text-base font-bold mb-0.5 ${isActive ? 'text-white' : 'text-gray-300'}`}>{label}</h3>
+                    <p className="text-gray-400 text-[10px] md:text-xs leading-snug hidden md:block">{desc}</p>
                   </div>
 
                   <span className={`text-[9px] md:text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeColor}`}>{badge}</span>
@@ -332,15 +296,15 @@ export default function SosyalMedyaContent({ initialPlatform }: SosyalMedyaConte
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4 }}
-          className="card-premium p-4 md:p-8 md:p-12 mb-6 md:mb-8"
+          id="qr-form" className="card-premium p-4 md:p-8 md:p-12 mb-6 md:mb-8"
         >
           <div>
-            <label className="flex items-center gap-2 text-gray-900 font-semibold mb-1 md:mb-2">
+            <label className="flex items-center gap-2 text-white font-semibold mb-1 md:mb-2">
               {selectedPlatform === 'instagram' && <Instagram className="w-4 h-4 md:w-5 md:h-5 text-pink-400" />}
               {selectedPlatform === 'tiktok' && <Music className="w-4 h-4 md:w-5 md:h-5 text-cyan-400" />}
               {selectedPlatform === 'facebook' && <Facebook className="w-4 h-4 md:w-5 md:h-5 text-blue-500" />}
               {selectedPlatform === 'youtube' && <Youtube className="w-4 h-4 md:w-5 md:h-5 text-red-400" />}
-              {selectedPlatform === 'twitter' && <XIcon className="w-4 h-4 md:w-5 md:h-5 text-gray-700" />}
+              {selectedPlatform === 'twitter' && <XIcon className="w-4 h-4 md:w-5 md:h-5 text-gray-300" />}
               {selectedPlatform === 'linkedin' && <Linkedin className="w-4 h-4 md:w-5 md:h-5 text-sky-500" />}
               {selectedPlatform === 'whatsapp' && <MessageCircle className="w-4 h-4 md:w-5 md:h-5 text-green-500" />}
               {selectedPlatform === 'pinterest' && <MapPin className="w-4 h-4 md:w-5 md:h-5 text-red-500" />}
@@ -375,8 +339,8 @@ export default function SosyalMedyaContent({ initialPlatform }: SosyalMedyaConte
                   ? 'https://wa.me/905551234567'
                   : 'https://pinterest.com/kullaniciadi'
               }
-              className={`w-full bg-white/80 border rounded-xl p-3 md:p-4 text-gray-900 placeholder-gray-400 focus:outline-none text-sm md:text-base disabled:opacity-50 disabled:cursor-not-allowed ${
-                validationError ? 'border-red-500' : 'border-gray-200 focus:border-blue-500/50'
+              className={`w-full bg-[#262626]/80 border rounded-xl p-3 md:p-4 text-white placeholder-gray-500 focus:outline-none text-sm md:text-base disabled:opacity-50 disabled:cursor-not-allowed ${
+                validationError ? 'border-red-500' : 'border-white/10 focus:border-blue-500/50'
               }`}
             />
             {validationError && (
@@ -386,7 +350,7 @@ export default function SosyalMedyaContent({ initialPlatform }: SosyalMedyaConte
 
           {/* Note/Description Field */}
           <div className="mt-4 md:mt-6">
-            <label className="flex items-center gap-2 text-gray-900 font-semibold mb-2 md:mb-3">
+            <label className="flex items-center gap-2 text-white font-semibold mb-2 md:mb-3">
               <FileText className="w-4 h-4 md:w-5 md:h-5 text-violet-400" />
               Not / Açıklama
             </label>
@@ -395,13 +359,13 @@ export default function SosyalMedyaContent({ initialPlatform }: SosyalMedyaConte
               onChange={(e) => setNote(e.target.value)}
               disabled={loading}
               placeholder="QR sosyal medya profili hakkında açıklama veya not ekleyin... (opsiyonel)"
-              className="w-full h-20 md:h-24 bg-white/80 border border-gray-200 rounded-xl p-3 md:p-4 text-gray-900 placeholder-gray-400 focus:border-blue-500/50 focus:outline-none resize-none text-sm md:text-base disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full h-20 md:h-24 bg-[#262626]/80 border border-white/10 rounded-xl p-3 md:p-4 text-white placeholder-gray-500 focus:border-blue-500/50 focus:outline-none resize-none text-sm md:text-base disabled:opacity-50 disabled:cursor-not-allowed"
             />
           </div>
 
           {/* Expiration Selection */}
           <div className="mt-4 md:mt-6">
-            <label className="flex items-center gap-2 text-gray-900 font-semibold mb-2 md:mb-3">
+            <label className="flex items-center gap-2 text-white font-semibold mb-2 md:mb-3">
               <Clock className="w-4 h-4 md:w-5 md:h-5 text-orange-400" />
               Geçerlilik Süresi
             </label>
@@ -419,10 +383,10 @@ export default function SosyalMedyaContent({ initialPlatform }: SosyalMedyaConte
                   onClick={() => setExpiration(option.value as any)}
                   disabled={loading}
                   className={`flex flex-col items-center gap-1 md:gap-2 p-2 md:p-4 rounded-xl border transition-all disabled:opacity-50 disabled:cursor-not-allowed ${
-                    expiration === option.value ? option.activeColor : 'border-gray-200 text-gray-600 hover:border-gray-300'
+                    expiration === option.value ? option.activeColor : 'border-white/10 text-gray-400 hover:border-white/15'
                   }`}
                 >
-                  <option.icon className={`w-4 h-4 md:w-5 md:h-5 ${expiration === option.value ? option.color : 'text-gray-500'}`} />
+                  <option.icon className={`w-4 h-4 md:w-5 md:h-5 ${expiration === option.value ? option.color : 'text-gray-400'}`} />
                   <span className={`text-xs md:text-sm font-medium ${expiration === option.value ? option.color : ''}`}>{option.label}</span>
                 </button>
               ))}
@@ -441,6 +405,10 @@ export default function SosyalMedyaContent({ initialPlatform }: SosyalMedyaConte
           </div>
         </motion.div>
 
+        <QrHowItWorks steps={[{ title: 'Platformu Seçin', desc: 'Instagram, TikTok veya YouTube hesabınızı seçin.' }, { title: 'Kullanıcı Adınızı Girin', desc: 'Profil kullanıcı adınızı yazın.' }, { title: 'QR Kodu Paylaşın', desc: 'QR kodu vitrininize, kartvizitinize veya içeriklerinize ekleyin.' }]} />
+
+        <QrUseCases items={[{ icon: Star, title: 'Influencer', desc: 'Takipçilerinizi tüm profillerinize yönlendirin.' }, { icon: Store, title: 'Mağaza', desc: 'Vitrine QR asarak sosyal hesaplarınızı büyütün.' }, { icon: CalendarDays, title: 'Etkinlik', desc: 'Katılımcıları sosyal medya hesaplarınıza çekin.' }, { icon: Megaphone, title: 'Kampanya', desc: 'Kampanya sayfalarınıza organik trafik çekin.' }]} />
+
         {/* Informative Content */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -450,30 +418,30 @@ export default function SosyalMedyaContent({ initialPlatform }: SosyalMedyaConte
         >
           <div className="card-premium p-3 md:p-6">
             <div className="inline-flex p-2 md:p-3 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-500 mb-2 md:mb-4 shadow-lg">
-              <Zap className="w-5 h-5 md:w-6 md:h-6 text-gray-900" />
+              <Zap className="w-5 h-5 md:w-6 md:h-6 text-white" />
             </div>
-            <h3 className="text-sm md:text-xl font-semibold text-gray-900 mb-1 md:mb-2">Hızlı Erişim</h3>
-            <p className="text-gray-600 text-xs md:text-sm hidden md:block">
+            <h3 className="text-sm md:text-xl font-semibold text-white mb-1 md:mb-2">Hızlı Erişim</h3>
+            <p className="text-gray-400 text-xs md:text-sm hidden md:block">
               Takipçileriniz tek tıkla hesabınıza ulaşsın.
             </p>
           </div>
 
           <div className="card-premium p-3 md:p-6">
             <div className="inline-flex p-2 md:p-3 rounded-2xl bg-gradient-to-br from-purple-500 to-pink-500 mb-2 md:mb-4 shadow-lg">
-              <Shield className="w-5 h-5 md:w-6 md:h-6 text-gray-900" />
+              <Shield className="w-5 h-5 md:w-6 md:h-6 text-white" />
             </div>
-            <h3 className="text-sm md:text-xl font-semibold text-gray-900 mb-1 md:mb-2">Güvenli</h3>
-            <p className="text-gray-600 text-xs md:text-sm hidden md:block">
+            <h3 className="text-sm md:text-xl font-semibold text-white mb-1 md:mb-2">Güvenli</h3>
+            <p className="text-gray-400 text-xs md:text-sm hidden md:block">
               Doğrudan ve güvenli yönlendirme.
             </p>
           </div>
 
           <div className="card-premium p-3 md:p-6 col-span-2 md:col-span-1">
             <div className="inline-flex p-2 md:p-3 rounded-2xl bg-gradient-to-br from-orange-500 to-red-500 mb-2 md:mb-4 shadow-lg">
-              <Share2 className="w-5 h-5 md:w-6 md:h-6 text-gray-900" />
+              <Share2 className="w-5 h-5 md:w-6 md:h-6 text-white" />
             </div>
-            <h3 className="text-sm md:text-xl font-semibold text-gray-900 mb-1 md:mb-2">Çoklu Platform</h3>
-            <p className="text-gray-600 text-xs md:text-sm hidden md:block">
+            <h3 className="text-sm md:text-xl font-semibold text-white mb-1 md:mb-2">Çoklu Platform</h3>
+            <p className="text-gray-400 text-xs md:text-sm hidden md:block">
               Instagram, TikTok ve Link-in-bio desteği.
             </p>
           </div>
@@ -487,16 +455,16 @@ export default function SosyalMedyaContent({ initialPlatform }: SosyalMedyaConte
           className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-6 md:mb-8"
         >
           <div className="card-premium p-4 md:p-6">
-            <h3 className="text-base md:text-lg font-semibold text-gray-900 mb-2 md:mb-3 text-gradient">Link-in-Bio Nedir?</h3>
-            <p className="text-gray-600 text-xs md:text-sm leading-relaxed">
+            <h3 className="text-base md:text-lg font-semibold text-white mb-2 md:mb-3 text-gradient">Link-in-Bio Nedir?</h3>
+            <p className="text-gray-400 text-xs md:text-sm leading-relaxed">
               Link-in-bio, Instagram, TikTok ve X (Twitter) hesaplarınızı tek ekranda sunan çözümlerdir. 
               QR kod ile birleştirildiğinde, marka değerinizi ve etkileşiminizi maksimuma çıkarabilirsiniz.
             </p>
           </div>
 
           <div className="card-premium p-4 md:p-6">
-            <h3 className="text-base md:text-lg font-semibold text-gray-900 mb-2 md:mb-3 text-gradient">Sosyal Medya Pazarlaması</h3>
-            <p className="text-gray-600 text-xs md:text-sm leading-relaxed">
+            <h3 className="text-base md:text-lg font-semibold text-white mb-2 md:mb-3 text-gradient">Sosyal Medya Pazarlaması</h3>
+            <p className="text-gray-400 text-xs md:text-sm leading-relaxed">
               QR kodlar ile fiziksel pazarlama malzemelerinizi dijital dünyaya bağlayın. 
               Kartvizitler, broşürler ve etkinliklerde takipçi kazanımını artırın.
             </p>
@@ -510,17 +478,17 @@ export default function SosyalMedyaContent({ initialPlatform }: SosyalMedyaConte
           transition={{ delay: 0.6 }}
           className="card-premium p-4 md:p-8 md:p-12"
         >
-          <h2 className="text-lg md:text-2xl font-bold text-gray-900 mb-3 md:mb-4 text-gradient">Link-in-Bio Çözümlerinin Marka Değerine Etkisi</h2>
-          <p className="text-gray-600 mb-4 md:mb-6 text-sm md:text-base">
+          <h2 className="text-lg md:text-2xl font-bold text-white mb-3 md:mb-4 text-gradient">Link-in-Bio Çözümlerinin Marka Değerine Etkisi</h2>
+          <p className="text-gray-400 mb-4 md:mb-6 text-sm md:text-base">
             Instagram, TikTok ve X (Twitter) hesaplarınızı tek ekranda sunan Link-in-bio çözümleri, modern dijital pazarlamanın en önemli araçlarından biri haline geldi.
             QR kod ile birleştirildiğinde, marka değerinizi ve etkileşiminizi maksimuma çıkarabilirsiniz.
           </p>
 
-          <h3 className="text-base md:text-xl font-semibold text-gray-900 mb-2 md:mb-3">Marka Değerine Katkıları</h3>
-          <p className="text-gray-600 mb-4 md:mb-6 text-sm md:text-base">
+          <h3 className="text-base md:text-xl font-semibold text-white mb-2 md:mb-3">Marka Değerine Katkıları</h3>
+          <p className="text-gray-400 mb-4 md:mb-6 text-sm md:text-base">
             Link-in-bio QR kodları ile:
           </p>
-          <ul className="text-gray-600 space-y-2 mb-6">
+          <ul className="text-gray-400 space-y-2 mb-6">
             <li className="flex items-start gap-2">
               <span className="text-blue-400">•</span>
               <span>Tüm sosyal medya hesaplarınızı tek noktada toplayın</span>
@@ -539,8 +507,8 @@ export default function SosyalMedyaContent({ initialPlatform }: SosyalMedyaConte
             </li>
           </ul>
 
-          <h3 className="text-base md:text-xl font-semibold text-gray-900 mb-2 md:mb-3">Nasıl Kullanılır?</h3>
-          <ul className="text-gray-600 space-y-2 md:space-y-2 mb-4 md:mb-6 text-sm md:text-base">
+          <h3 className="text-base md:text-xl font-semibold text-white mb-2 md:mb-3">Nasıl Kullanılır?</h3>
+          <ul className="text-gray-400 space-y-2 md:space-y-2 mb-4 md:mb-6 text-sm md:text-base">
             <li className="flex items-start gap-2">
               <span className="text-blue-400">•</span>
               <span>Platform seçin (Instagram, TikTok veya Link-in-bio)</span>
@@ -559,8 +527,8 @@ export default function SosyalMedyaContent({ initialPlatform }: SosyalMedyaConte
             </li>
           </ul>
 
-          <h3 className="text-base md:text-xl font-semibold text-gray-900 mb-2 md:mb-3">Avantajları</h3>
-          <ul className="text-gray-600 space-y-2 md:space-y-2 text-sm md:text-base">
+          <h3 className="text-base md:text-xl font-semibold text-white mb-2 md:mb-3">Avantajları</h3>
+          <ul className="text-gray-400 space-y-2 md:space-y-2 text-sm md:text-base">
             <li className="flex items-start gap-2">
               <span className="text-blue-400">•</span>
               <span>Tek tıkla takipçi kazanımı</span>

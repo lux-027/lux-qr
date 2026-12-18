@@ -1,4 +1,4 @@
-# LuxQr - Premium QR Code Generator
+# NedQr - Premium QR Code Generator
 
 Modern, premium QR code generation and management web application with expiration dates and file support.
 
@@ -76,7 +76,7 @@ npm run dev
 ## Project Structure
 
 ```
-LuxQr/
+NedQr/
 ├── app/
 │   ├── api/
 │   │   ├── generate/      # QR code generation API (Vercel KV)

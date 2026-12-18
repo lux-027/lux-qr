@@ -1,9 +1,11 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { CreditCard, Clock, Shield, Zap, FileText, Building2, QrCode, Landmark, Timer, AlarmClock, CalendarDays, CalendarRange } from 'lucide-react';
+import { CreditCard, Clock, Shield, Zap, FileText, Building2, QrCode, Landmark, Timer, AlarmClock, CalendarDays, CalendarRange, ShoppingBag, Briefcase, Heart, UtensilsCrossed } from 'lucide-react';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import QrTypeHero from '@/components/QrTypeHero';
+import { QrUseCases, QrHowItWorks } from '@/components/QrExtras';
 import { showNotification } from '@/components/Notification';
 import QRGenerateButton from '@/components/QRGenerateButton';
 
@@ -97,61 +99,25 @@ export default function IbanContent() {
       className="min-h-screen p-4 md:p-8"
     >
       <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="mb-8 md:mb-12"
-        >
-          <motion.div
-            whileHover={{ y: -4, rotateX: 3, rotateY: -3 }}
-            style={{
-              transformStyle: 'preserve-3d',
-              perspective: '800px',
-              background: 'linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(254,249,195,0.8) 100%)',
-              backdropFilter: 'blur(20px)',
-              border: '1px solid rgba(234,179,8,0.25)',
-              boxShadow: '0 8px 32px rgba(234,179,8,0.15), 0 2px 8px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.9)',
-            }}
-            className="relative rounded-3xl overflow-hidden p-6 md:p-8 max-w-2xl mx-auto"
-          >
-            <div className="absolute top-0 left-0 right-0 h-1/2 rounded-t-3xl pointer-events-none"
-              style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0.55) 0%, transparent 100%)' }} />
-            <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full pointer-events-none"
-              style={{ background: 'radial-gradient(circle, rgba(234,179,8,0.2) 0%, transparent 70%)' }} />
-            <div className="relative z-10 flex flex-col md:flex-row items-center gap-5 md:gap-8">
-              <div className="flex-shrink-0">
-                <div className="relative">
-                  <div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl flex items-center justify-center rotate-3 hover:-rotate-3 transition-transform duration-300"
-                    style={{ background: 'linear-gradient(135deg, #eab308, #d97706)', boxShadow: '0 8px 24px rgba(234,179,8,0.45)' }}>
-                    <Landmark className="w-8 h-8 md:w-10 md:h-10 text-white drop-shadow-lg" />
-                  </div>
-                  <div className="absolute -top-2 -right-2 w-7 h-7 rounded-xl flex items-center justify-center shadow-lg -rotate-12"
-                    style={{ background: 'linear-gradient(135deg, #f97316, #eab308)', boxShadow: '0 4px 12px rgba(249,115,22,0.4)' }}>
-                    <QrCode className="w-4 h-4 text-white" />
-                  </div>
-                </div>
-              </div>
-              <div className="text-center md:text-left">
-                <h1 className="text-2xl md:text-4xl font-bold text-gray-900 mb-1">
-                  IBAN <span className="bg-gradient-to-r from-yellow-500 to-amber-600 bg-clip-text text-transparent">QR Kodu</span>
-                </h1>
-                <p className="text-gray-600 text-sm md:text-base">IBAN bilgilerinizi QR kod olarak oluşturun ve paylaşın</p>
-              </div>
-            </div>
-          </motion.div>
-        </motion.div>
+        <QrTypeHero
+          tag="IBAN QR"
+          title="IBAN QR Kodu"
+          desc="IBAN bilgilerinizi QR koda dönüştürün — karşı taraf elle yazmadan anında transfer yapsın."
+          icon={Landmark}
+          gradient="linear-gradient(120deg, #451a03 0%, #b45309 45%, #f59e0b 100%)"
+          accent="#fcd34d"
+        />
 
         {/* Form Section */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="card-premium p-4 md:p-8 md:p-12 mb-6 md:mb-8"
+          id="qr-form" className="card-premium p-4 md:p-8 md:p-12 mb-6 md:mb-8"
         >
           {/* Bank Name Input */}
           <div className="mb-4 md:mb-6">
-            <label className="flex items-center gap-2 text-gray-900 font-semibold mb-2 md:mb-3">
+            <label className="flex items-center gap-2 text-white font-semibold mb-2 md:mb-3">
               <Building2 className="w-4 h-4 md:w-5 md:h-5 text-amber-400" />
               Banka Adı (Opsiyonel)
             </label>
@@ -161,13 +127,13 @@ export default function IbanContent() {
               onChange={(e) => setBankName(e.target.value)}
               disabled={loading}
               placeholder="Banka adı girin"
-              className="w-full bg-white/80 border border-gray-200 rounded-2xl p-3 md:p-4 text-gray-900 placeholder-gray-400 focus:border-blue-500/50 focus:outline-none text-sm md:text-base disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full bg-[#262626]/80 border border-white/10 rounded-2xl p-3 md:p-4 text-white placeholder-gray-500 focus:border-blue-500/50 focus:outline-none text-sm md:text-base disabled:opacity-50 disabled:cursor-not-allowed"
             />
           </div>
 
           {/* IBAN Input */}
           <div className="mb-4 md:mb-6">
-            <label className="flex items-center gap-2 text-gray-900 font-semibold mb-2 md:mb-3">
+            <label className="flex items-center gap-2 text-white font-semibold mb-2 md:mb-3">
               <CreditCard className="w-4 h-4 md:w-5 md:h-5 text-cyan-400" />
               IBAN Numarası
             </label>
@@ -177,7 +143,7 @@ export default function IbanContent() {
               onChange={handleIbanChange}
               disabled={loading}
               placeholder="TRXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX"
-              className={`w-full bg-white/80 border border-gray-200 rounded-2xl p-3 md:p-4 text-gray-900 placeholder-gray-400 focus:border-blue-500/50 focus:outline-none text-sm md:text-base font-mono tracking-wider disabled:opacity-50 disabled:cursor-not-allowed ${
+              className={`w-full bg-[#262626]/80 border border-white/10 rounded-2xl p-3 md:p-4 text-white placeholder-gray-500 focus:border-blue-500/50 focus:outline-none text-sm md:text-base font-mono tracking-wider disabled:opacity-50 disabled:cursor-not-allowed ${
                 showError ? 'border-red-500' : ''
               }`}
               maxLength={33}
@@ -189,7 +155,7 @@ export default function IbanContent() {
 
           {/* Account Holder Input */}
           <div className="mb-4 md:mb-6">
-            <label className="flex items-center gap-2 text-gray-900 font-semibold mb-2 md:mb-3">
+            <label className="flex items-center gap-2 text-white font-semibold mb-2 md:mb-3">
               <FileText className="w-4 h-4 md:w-5 md:h-5 text-emerald-400" />
               Hesap Sahibi (Opsiyonel)
             </label>
@@ -199,13 +165,13 @@ export default function IbanContent() {
               onChange={(e) => setAccountHolder(e.target.value)}
               disabled={loading}
               placeholder="Hesap sahibi adı"
-              className="w-full bg-white/80 border border-gray-200 rounded-2xl p-3 md:p-4 text-gray-900 placeholder-gray-400 focus:border-blue-500/50 focus:outline-none text-sm md:text-base disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full bg-[#262626]/80 border border-white/10 rounded-2xl p-3 md:p-4 text-white placeholder-gray-500 focus:border-blue-500/50 focus:outline-none text-sm md:text-base disabled:opacity-50 disabled:cursor-not-allowed"
             />
           </div>
 
           {/* Note/Description Field */}
           <div className="mb-4 md:mb-6">
-            <label className="flex items-center gap-2 text-gray-900 font-semibold mb-2 md:mb-3">
+            <label className="flex items-center gap-2 text-white font-semibold mb-2 md:mb-3">
               <FileText className="w-4 h-4 md:w-5 md:h-5 text-violet-400" />
               Not / Açıklama
             </label>
@@ -214,13 +180,13 @@ export default function IbanContent() {
               onChange={(e) => setNote(e.target.value)}
               disabled={loading}
               placeholder="QR kod hakkında açıklama veya not ekleyin... (opsiyonel)"
-              className="w-full h-20 md:h-24 bg-white/80 border border-gray-200 rounded-2xl p-3 md:p-4 text-gray-900 placeholder-gray-400 focus:border-blue-500/50 focus:outline-none resize-none text-sm md:text-base disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full h-20 md:h-24 bg-[#262626]/80 border border-white/10 rounded-2xl p-3 md:p-4 text-white placeholder-gray-500 focus:border-blue-500/50 focus:outline-none resize-none text-sm md:text-base disabled:opacity-50 disabled:cursor-not-allowed"
             />
           </div>
 
           {/* Expiration Selection */}
           <div className="mb-4 md:mb-6">
-            <label className="flex items-center gap-2 text-gray-900 font-semibold mb-2 md:mb-3">
+            <label className="flex items-center gap-2 text-white font-semibold mb-2 md:mb-3">
               <Clock className="w-4 h-4 md:w-5 md:h-5 text-orange-400" />
               Geçerlilik Süresi
             </label>
@@ -238,10 +204,10 @@ export default function IbanContent() {
                   onClick={() => setExpiration(option.value as any)}
                   disabled={loading}
                   className={`flex flex-col items-center gap-1 md:gap-2 p-2 md:p-4 rounded-xl border transition-all disabled:opacity-50 disabled:cursor-not-allowed ${
-                    expiration === option.value ? option.activeColor : 'border-gray-200 text-gray-600 hover:border-gray-300'
+                    expiration === option.value ? option.activeColor : 'border-white/10 text-gray-400 hover:border-white/15'
                   }`}
                 >
-                  <option.icon className={`w-4 h-4 md:w-5 md:h-5 ${expiration === option.value ? option.color : 'text-gray-500'}`} />
+                  <option.icon className={`w-4 h-4 md:w-5 md:h-5 ${expiration === option.value ? option.color : 'text-gray-400'}`} />
                   <span className={`text-xs md:text-sm font-medium ${expiration === option.value ? option.color : ''}`}>{option.label}</span>
                 </button>
               ))}
@@ -259,6 +225,10 @@ export default function IbanContent() {
           </div>
         </motion.div>
 
+        <QrHowItWorks steps={[{ title: 'Banka ve IBAN Girin', desc: 'Banka adı, IBAN ve hesap sahibi bilgilerini doldurun.' }, { title: 'Bilgileri Doğrulayın', desc: 'Girdiğiniz bilgilerin doğruluğunu kontrol edin.' }, { title: 'QR Kodu Paylaşın', desc: 'Ödeme almak istediğiniz kişiye QR kodu gönderin.' }]} />
+
+        <QrUseCases items={[{ icon: ShoppingBag, title: 'E-Ticaret', desc: 'Ödeme bilginizi müşteriye anında iletin.' }, { icon: Briefcase, title: 'Serbest Çalışma', desc: 'Fatura ödemelerini QR ile kolaylaştırın.' }, { icon: Heart, title: 'Bağış & Aidat', desc: 'Dernek ve bağış ödemelerini hızlandırın.' }, { icon: UtensilsCrossed, title: 'Restoran', desc: 'Adisyon ödemelerini QR ile alın.' }]} />
+
         {/* Informative Content */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -268,30 +238,30 @@ export default function IbanContent() {
         >
           <div className="card-premium p-3 md:p-6">
             <div className="inline-flex p-2 md:p-3 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-500 mb-2 md:mb-4 shadow-lg">
-              <Zap className="w-5 h-5 md:w-6 md:h-6 text-gray-900" />
+              <Zap className="w-5 h-5 md:w-6 md:h-6 text-white" />
             </div>
-            <h3 className="text-sm md:text-xl font-semibold text-gray-900 mb-1 md:mb-2">Hızlı Paylaşım</h3>
-            <p className="text-gray-600 text-xs md:text-sm hidden md:block">
+            <h3 className="text-sm md:text-xl font-semibold text-white mb-1 md:mb-2">Hızlı Paylaşım</h3>
+            <p className="text-gray-400 text-xs md:text-sm hidden md:block">
               IBAN bilgilerinizi saniyeler içinde paylaşın.
             </p>
           </div>
 
           <div className="card-premium p-3 md:p-6">
             <div className="inline-flex p-2 md:p-3 rounded-2xl bg-gradient-to-br from-purple-500 to-pink-500 mb-2 md:mb-4 shadow-lg">
-              <Shield className="w-5 h-5 md:w-6 md:h-6 text-gray-900" />
+              <Shield className="w-5 h-5 md:w-6 md:h-6 text-white" />
             </div>
-            <h3 className="text-sm md:text-xl font-semibold text-gray-900 mb-1 md:mb-2">Güvenli</h3>
-            <p className="text-gray-600 text-xs md:text-sm hidden md:block">
+            <h3 className="text-sm md:text-xl font-semibold text-white mb-1 md:mb-2">Güvenli</h3>
+            <p className="text-gray-400 text-xs md:text-sm hidden md:block">
               Banka bilgileriniz güvende. Şifreli ve güvenli paylaşım.
             </p>
           </div>
 
           <div className="card-premium p-3 md:p-6 col-span-2 md:col-span-1">
             <div className="inline-flex p-2 md:p-3 rounded-2xl bg-gradient-to-br from-orange-500 to-red-500 mb-2 md:mb-4 shadow-lg">
-              <Clock className="w-5 h-5 md:w-6 md:h-6 text-gray-900" />
+              <Clock className="w-5 h-5 md:w-6 md:h-6 text-white" />
             </div>
-            <h3 className="text-sm md:text-xl font-semibold text-gray-900 mb-1 md:mb-2">Geçerlilik</h3>
-            <p className="text-gray-600 text-xs md:text-sm hidden md:block">
+            <h3 className="text-sm md:text-xl font-semibold text-white mb-1 md:mb-2">Geçerlilik</h3>
+            <p className="text-gray-400 text-xs md:text-sm hidden md:block">
               Belirli süre geçerli QR kod oluşturun.
             </p>
           </div>
@@ -305,15 +275,15 @@ export default function IbanContent() {
           className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-6 md:mb-8"
         >
           <div className="card-premium p-4 md:p-6">
-            <h3 className="text-base md:text-lg font-semibold text-gray-900 mb-2 md:mb-3 text-gradient">IBAN QR Kodları</h3>
-            <p className="text-gray-600 text-xs md:text-sm leading-relaxed">
+            <h3 className="text-base md:text-lg font-semibold text-white mb-2 md:mb-3 text-gradient">IBAN QR Kodları</h3>
+            <p className="text-gray-400 text-xs md:text-sm leading-relaxed">
               Banka hesap bilgilerinizi QR kod ile kolayca paylaşın. 
               Ödemeler, bağışlar ve para transferleri için hızlı erişim sağlar.
             </p>
           </div>
           <div className="card-premium p-4 md:p-6">
-            <h3 className="text-base md:text-lg font-semibold text-gray-900 mb-2 md:mb-3 text-gradient">Hızlı Transfer</h3>
-            <p className="text-gray-600 text-xs md:text-sm leading-relaxed">
+            <h3 className="text-base md:text-lg font-semibold text-white mb-2 md:mb-3 text-gradient">Hızlı Transfer</h3>
+            <p className="text-gray-400 text-xs md:text-sm leading-relaxed">
               IBAN bilgilerinizi saniyeler içinde QR koda dönüştürün. 
               Mobil bankacılık uygulamaları ile entegre çalışır.
             </p>
@@ -327,16 +297,16 @@ export default function IbanContent() {
           transition={{ delay: 0.6 }}
           className="card-premium p-4 md:p-8 md:p-12"
         >
-          <h2 className="text-lg md:text-2xl font-bold text-gray-900 mb-3 md:mb-4 text-gradient">IBAN Paylaşımında QR Kodun Sağladığı Kolaylık</h2>
-          <p className="text-gray-600 mb-4 md:mb-6 leading-relaxed text-sm md:text-base">
+          <h2 className="text-lg md:text-2xl font-bold text-white mb-3 md:mb-4 text-gradient">IBAN Paylaşımında QR Kodun Sağladığı Kolaylık</h2>
+          <p className="text-gray-400 mb-4 md:mb-6 leading-relaxed text-sm md:text-base">
             Geleneksel IBAN paylaşım yöntemleri artık yetersiz kalıyor. Uzun IBAN numaralarını manuel olarak kopyalama ve gönderme süreci yerine, QR kod teknolojisi ile saniyeler içinde paylaşım yapabilirsiniz. 
             Özellikle toplantılar, etkinlikler ve ticari işlemler için QR kod tabanlı IBAN paylaşımı, hata riskini en aza indirirken işlem hızını maksimuma çıkarır.
           </p>
 
-          <h3 className="text-base md:text-xl font-semibold text-gray-900 mb-2 md:mb-3">Dijital Ödeme Rehberi</h3>
-          <p className="text-gray-600 mb-4 md:mb-6 leading-relaxed text-sm md:text-base">Dijital dönüşüm çağında ödeme süreçleri de evriliyor. QR kod teknolojisi ile:</p>
+          <h3 className="text-base md:text-xl font-semibold text-white mb-2 md:mb-3">Dijital Ödeme Rehberi</h3>
+          <p className="text-gray-400 mb-4 md:mb-6 leading-relaxed text-sm md:text-base">Dijital dönüşüm çağında ödeme süreçleri de evriliyor. QR kod teknolojisi ile:</p>
 
-          <ul className="text-gray-600 space-y-2 md:space-y-3 mb-4 md:mb-6 text-sm md:text-base">
+          <ul className="text-gray-400 space-y-2 md:space-y-3 mb-4 md:mb-6 text-sm md:text-base">
             <li className="flex items-start gap-3">
               <div className="flex-shrink-0 w-6 h-6 rounded-full bg-green-500/20 flex items-center justify-center mt-0.5">
                 <span className="text-green-400 text-xs">✓</span>
@@ -363,8 +333,8 @@ export default function IbanContent() {
             </li>
           </ul>
 
-          <p className="text-gray-600 text-sm md:text-base leading-relaxed">
-            LuxQR ile IBAN bilgilerinizi güvenli ve hızlı bir şekilde paylaşın. Modern ödeme çözümleri için ideal platform.
+          <p className="text-gray-400 text-sm md:text-base leading-relaxed">
+            NedQR ile IBAN bilgilerinizi güvenli ve hızlı bir şekilde paylaşın. Modern ödeme çözümleri için ideal platform.
           </p>
         </motion.div>
       </div>

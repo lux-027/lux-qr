@@ -52,7 +52,7 @@ Logolu QR kodlarda H seviyesi tercih edilir; logo kodu kısmen kapatsa bile okun
 
 **Dinamik QR Kodlar:** Kısa bir yönlendirme URL'si içerir. Asıl hedef dilediğiniz zaman değiştirilebilir, tarama sayısı takip edilebilir.
 
-LuxQr tarafından sunulan QR kodlar dinamik sisteme dayanır; bir kez oluşturarak içeriği istediğiniz zaman değiştirebilirsiniz.
+NedQr tarafından sunulan QR kodlar dinamik sisteme dayanır; bir kez oluşturarak içeriği istediğiniz zaman değiştirebilirsiniz.
 
 ## Günlük Hayattaki Kullanım Alanları
 
@@ -87,9 +87,9 @@ NFC ve biyometrik sistemler yaygınlaşsa da QR kodların kullanımı azalmıyor
 - Sessiz bölge (kodun etrafındaki boşluk) unutulursa okuyucu kodu tanıyamaz.
 - İçeriği değiştirmek istendiğinde statik kod kullanmak yeni baskı gerektirir.
 
-## LuxQr ile QR Kod Oluşturma
+## NedQr ile QR Kod Oluşturma
 
-LuxQr platformunda QR kod oluşturmak son derece basittir. Metin, bağlantı, WiFi şifresi, kartvizit, IBAN veya ses dosyası için dakikalar içinde profesyonel bir QR kod oluşturabilirsiniz. Oluşturduğunuz kodlar yüksek çözünürlüklü olarak indirilir, sosyal medyada paylaşılır ve yazdırılabilir. Dinamik QR özelliği sayesinde aynı kodu güncel tutabilir, tarama istatistiklerini takip edebilirsiniz. Hemen deneyin!`,
+NedQr platformunda QR kod oluşturmak son derece basittir. Metin, bağlantı, WiFi şifresi, kartvizit, IBAN veya ses dosyası için dakikalar içinde profesyonel bir QR kod oluşturabilirsiniz. Oluşturduğunuz kodlar yüksek çözünürlüklü olarak indirilir, sosyal medyada paylaşılır ve yazdırılabilir. Dinamik QR özelliği sayesinde aynı kodu güncel tutabilir, tarama istatistiklerini takip edebilirsiniz. Hemen deneyin!`,
         createdAt: new Date(now - 9 * day).toISOString(),
         published: true,
       },
@@ -124,7 +124,7 @@ Teknik format: \`WIFI:S:AgAdi;T:WPA;P:Sifre;H:false;;\`
 
 ## Adım Adım Oluşturma
 
-1. LuxQr'a gidin, **WiFi QR** seçin
+1. NedQr'a gidin, **WiFi QR** seçin
 2. Ağ adını ve şifreyi girin
 3. Güvenlik türünü seçin
 4. QR Oluştur → İndirin
@@ -140,7 +140,7 @@ Teknik format: \`WIFI:S:AgAdi;T:WPA;P:Sifre;H:false;;\`
 
 ## Tasarım İpuçları
 
-LuxQr'ın gradient renk seçenekleriyle markanızla uyumlu tasarım oluşturun. "WiFi'ye Bağlan" başlığını eklemeyi unutmayın. Minimum 3x3 cm boyutunda yazdırın.
+NedQr'ın gradient renk seçenekleriyle markanızla uyumlu tasarım oluşturun. "WiFi'ye Bağlan" başlığını eklemeyi unutmayın. Minimum 3x3 cm boyutunda yazdırın.
 
 ## Güvenlik Önerileri
 
@@ -148,7 +148,7 @@ LuxQr'ın gradient renk seçenekleriyle markanızla uyumlu tasarım oluşturun. 
 - Şifrenizi belirli aralıklarla değiştirin
 - Dinamik QR ile şifre değişince sadece kodu güncelleyin
 
-LuxQr ile WiFi QR kodunuzu oluşturun ve misafir deneyimini bir üst seviyeye taşıyın!`,
+NedQr ile WiFi QR kodunuzu oluşturun ve misafir deneyimini bir üst seviyeye taşıyın!`,
         createdAt: new Date(now - 8 * day).toISOString(),
         published: true,
       },
@@ -178,7 +178,7 @@ LuxQr ile WiFi QR kodunuzu oluşturun ve misafir deneyimini bir üst seviyeye ta
 
 ## vCard Formatı
 
-LuxQr Kartvizit QR, uluslararası vCard standardını kullanır. Tarayan kişi "Kişiyi Kaydet" seçeneğiyle bilgilerinizi direkt rehberine ekler.
+NedQr Kartvizit QR, uluslararası vCard standardını kullanır. Tarayan kişi "Kişiyi Kaydet" seçeneğiyle bilgilerinizi direkt rehberine ekler.
 
 vCard içerebilecekler:
 - Ad, soyad, unvan, şirket
@@ -194,7 +194,7 @@ vCard içerebilecekler:
 
 **Satış profesyonelleri:** Toplantıdan çıkarken müşteriniz kodu tarasın.
 
-## LuxQr ile Oluşturma
+## NedQr ile Oluşturma
 
 1. **Kartvizit QR** seçin
 2. Bilgilerinizi girin
@@ -244,7 +244,7 @@ Tabelada "Instagram: @kafemiz" yazan ile QR kod koyan arasındaki dönüşüm fa
 
 ## Tasarım İpuçları
 
-- Marka renklerinizle uyumlu gradient QR (LuxQr'da mevcut)
+- Marka renklerinizle uyumlu gradient QR (NedQr'da mevcut)
 - "Instagram'da takip edin" gibi açık CTA metni
 - Minimum 2.5 x 2.5 cm boyut
 - Farklı cihazlarla test edin
@@ -255,7 +255,7 @@ Tabelada "Instagram: @kafemiz" yazan ile QR kod koyan arasındaki dönüşüm fa
 - Lokasyon bazlı analiz yapın
 - Kampanya tarihleriyle takipçi artışını karşılaştırın
 
-LuxQr ile sosyal medya QR kodlarınızı oluşturun, takipçi büyümenizi hızlandırın!`,
+NedQr ile sosyal medya QR kodlarınızı oluşturun, takipçi büyümenizi hızlandırın!`,
         createdAt: new Date(now - 6 * day).toISOString(),
         published: true,
       },
@@ -293,14 +293,14 @@ Kullanım kılavuzlarına video QR. Yeni çalışan prosedür erişimi. Sertifik
 QR rozetli kişisel kartvizit. Oturum geçişi kontrolü. Program ve anket entegrasyonu.
 
 ## 9. Ödeme Kolaylığı
-IBAN QR ile anında havale. Bağış kampanyaları. LuxQr'ın IBAN QR özelliğini deneyin.
+IBAN QR ile anında havale. Bağış kampanyaları. NedQr'ın IBAN QR özelliğini deneyin.
 
 ## 10. Sosyal Sorumluluk
 Ambalaj QR → geri dönüşüm talimatları. Karbon ayak izi hesaplama. Çevre dostu marka imajı.
 
 ## Başlamak için Ne Gerekli?
 
-Yalnızca LuxQr. Ücretsiz QR kodlarınızı oluşturun, indirin, kullanmaya başlayın!`,
+Yalnızca NedQr. Ücretsiz QR kodlarınızı oluşturun, indirin, kullanmaya başlayın!`,
         createdAt: new Date(now - 5 * day).toISOString(),
         published: true,
       },
@@ -346,7 +346,7 @@ Ortak doküman, toplantı notu, sunum dosyası QR ile paylaşın.
 - **Tarih:** Belgesel, tarihi haritalar, birincil kaynaklar
 - **Dil:** Telaffuz ses dosyaları, kelime oyunları
 
-LuxQr ile eğitim amaçlı QR kodlar ücretsiz ve kolay. Hemen başlayın!`,
+NedQr ile eğitim amaçlı QR kodlar ücretsiz ve kolay. Hemen başlayın!`,
         createdAt: new Date(now - 4 * day).toISOString(),
         published: true,
       },
@@ -381,7 +381,7 @@ Banka hesap bilgilerinizi içeren ve bankacılık uygulamalarıyla taranabilen b
 - Fiziksel ortamda başkasının QR'ını üstünüze yapıştırmasına dikkat
 - Ödeme öncesi IBAN son 4 haneyi karşılaştırın
 
-## LuxQr ile Oluşturma
+## NedQr ile Oluşturma
 
 1. **IBAN QR** seçin
 2. IBAN numaranızı girin (TR ile başlayan 26 hane)
@@ -427,7 +427,7 @@ Tek bir URL altında birden fazla bağlantıyı toplayan özel bir açılış sa
 - **Müzisyenler:** Tüm platformlar + bilet satışı
 - **Freelancer:** Portföy, LinkedIn, Calendly bir arada
 
-## LuxQr Bio Link Özellikleri
+## NedQr Bio Link Özellikleri
 
 - 30+ özelleştirilebilir arka plan gradyanı
 - Sınırsız link ekleme
@@ -454,7 +454,7 @@ Tek bir URL altında birden fazla bağlantıyı toplayan özel bir açılış sa
 
 Bio link + QR kombinasyonu: kartvizit, ürün ambalajı, etkinlik rozeti, vitrin, flyer. Tek kod ile tüm dijital dünyaya erişim.
 
-LuxQr'da Bio Link ücretsiz. Hemen oluşturun!`,
+NedQr'da Bio Link ücretsiz. Hemen oluşturun!`,
         createdAt: new Date(now - 2 * day).toISOString(),
         published: true,
       },
@@ -488,7 +488,7 @@ Merkeze logo eklemek mümkündür ama kurallara uyun:
 - Logo etrafında beyaz boşluk bırakın
 - Her zaman test taraması yapın
 
-LuxQr, logo ile gradient QR kodları otomatik olarak H seviyesiyle oluşturur.
+NedQr, logo ile gradient QR kodları otomatik olarak H seviyesiyle oluşturur.
 
 ## Boyut Standartları
 
@@ -505,7 +505,7 @@ QR kodun etrafında en az 4 modül genişliğinde boşluk bırakın. Bu boşluk 
 
 ## Renk Seçimi
 
-**Gradient kullanımı:** LuxQr'ın 5 gradient teması hem görsel olarak çekici hem de yeterli kontrast sağlar.
+**Gradient kullanımı:** NedQr'ın 5 gradient teması hem görsel olarak çekici hem de yeterli kontrast sağlar.
 
 **Kaçınılacaklar:**
 - Kırmızı-yeşil kombinasyonu (renk körü erişilebilirliği)
@@ -527,7 +527,7 @@ Açıklayıcı metin eklemek tarama oranını artırır:
 - "Bizi takip et" → Instagram ikonu + QR
 - "WiFi'ye bağlan" → WiFi ikonu + QR
 
-LuxQr ile profesyonel QR tasarımınızı dakikalar içinde oluşturun. Gradient temalar, logo desteği ve yüksek çözünürlüklü indirme ile her yerde harika görünsün!`,
+NedQr ile profesyonel QR tasarımınızı dakikalar içinde oluşturun. Gradient temalar, logo desteği ve yüksek çözünürlüklü indirme ile her yerde harika görünsün!`,
         createdAt: new Date(now - 1 * day).toISOString(),
         published: true,
       },
@@ -564,7 +564,7 @@ Modern QR okuyucular taramadan önce URL'yi gösterir. Tanımadığınız veya �
 Yönlendirilen site HTTPS kullanıyor mu? HTTP olan sitelerde kişisel bilgi girmeyin.
 
 **4. Güvenli Platformlar Kullanın**
-LuxQr gibi şeffaf platformlarda oluşturulan kodlar reklam veya zararlı içerik barındırmaz.
+NedQr gibi şeffaf platformlarda oluşturulan kodlar reklam veya zararlı içerik barındırmaz.
 
 **5. Resmi Kaynakları Doğrulayın**
 Kamusal alanlardaki QR'ların resmi kaynaklardan geldiğinden emin olun.
@@ -577,15 +577,15 @@ Kendi QR kodlarınızı korumak için:
 - Dinamik QR ile tarama istatistiklerini takip edin
 - Şüpheli tarama artışlarını inceleyin
 
-## LuxQr ile Güvenli QR
+## NedQr ile Güvenli QR
 
-LuxQr kullanıcı güvenliğini ön planda tutar:
+NedQr kullanıcı güvenliğini ön planda tutar:
 - Şeffaf ve reklamsız kod oluşturma
 - Güvenli URL yönlendirmeleri
 - Kullanıcı verilerinin korunması
 - Açık kaynak doğrulanabilir yapı
 
-Güvenli QR kod oluşturmak için LuxQr'ı tercih edin!`,
+Güvenli QR kod oluşturmak için NedQr'ı tercih edin!`,
         createdAt: new Date(now).toISOString(),
         published: true,
       },

@@ -44,7 +44,7 @@ module.exports = {
       { loc: '/about', priority: 0.7, changefreq: 'monthly' },
       { loc: '/contact', priority: 0.7, changefreq: 'monthly' },
       { loc: '/faq', priority: 0.8, changefreq: 'monthly' },
-      { loc: '/lux-studio', priority: 0.6, changefreq: 'monthly' },
+      { loc: '/ned-studio', priority: 0.6, changefreq: 'monthly' },
       { loc: '/privacy', priority: 0.5, changefreq: 'monthly' },
       { loc: '/terms', priority: 0.5, changefreq: 'monthly' },
       { loc: '/blog', priority: 0.8, changefreq: 'weekly' },

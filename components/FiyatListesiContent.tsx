@@ -10,6 +10,7 @@ import {
   MousePointerClick, FolderOpen, PlusCircle, Sparkles,
   MapPin, Phone, Globe, Instagram, Link2
 } from 'lucide-react';
+import QrTypeHero from '@/components/QrTypeHero';
 
 interface MenuItem {
   id: string;
@@ -505,50 +506,34 @@ export default function FiyatListesiContent() {
     <div className="min-h-screen p-3 md:p-8">
       <div className="max-w-6xl mx-auto">
 
-      {/* Page Title */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2 }}
-        className="text-center mb-6 md:mb-16"
-      >
-        <div className="flex items-center justify-center gap-3 md:gap-5 mb-3 md:mb-6">
-          <div className="relative">
-            <div className="w-14 h-14 md:w-20 md:h-20 bg-gradient-to-br from-orange-500 to-amber-500 rounded-2xl flex items-center justify-center shadow-2xl shadow-orange-500/40 rotate-3 hover:-rotate-3 transition-transform duration-300">
-              <ShoppingBag className="w-7 h-7 md:w-10 md:h-10 text-white drop-shadow-lg" />
-            </div>
-            <div className="absolute -top-2 -right-2 w-6 h-6 md:w-7 md:h-7 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-xl flex items-center justify-center shadow-lg -rotate-12">
-              <QrCode className="w-3 h-3 md:w-4 md:h-4 text-gray-900" />
-            </div>
-          </div>
-          <div className="text-left">
-            <h1 className="text-xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">Fiyat Listesi</h1>
-            <p className="text-sm md:text-2xl font-semibold bg-gradient-to-r from-orange-400 via-amber-400 to-orange-400 bg-clip-text text-transparent">QR Kod</p>
-          </div>
-        </div>
-        <p className="text-gray-600 text-xs md:text-lg max-w-2xl mx-auto text-center mt-1">
-          Restoran menüsü, hizmet veya ürün fiyat listenizi QR koda dönüştürün
-        </p>
-      </motion.div>
+      {/* Promo Hero */}
+      <QrTypeHero
+        tag="Fiyat Listesi QR"
+        title="Fiyat Listesi QR Kodu"
+        desc="Restoran menüsü, hizmet veya ürün fiyat listenizi QR koda dönüştürün — müşteriler güncel listeye anında ulaşsın."
+        icon={ShoppingBag}
+        gradient="linear-gradient(120deg, #431407 0%, #b45309 45%, #f59e0b 100%)"
+        accent="#fcd34d"
+      />
 
-      <div className="space-y-5 md:space-y-8">
+      <div className="space-y-5 md:space-y-8" id="qr-form">
       {/* Brand Info Card */}
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
         <div className="card-premium p-4 md:p-8">
           <div className="flex items-center justify-between mb-4 md:mb-6">
             <div className="flex items-center gap-2 md:gap-3">
               <div className="p-2 md:p-3 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 shadow-lg">
-                <ShoppingBag className="w-4 h-4 md:w-6 md:h-6 text-gray-900" />
+                <ShoppingBag className="w-4 h-4 md:w-6 md:h-6 text-white" />
               </div>
               <div>
-                <h2 className="text-base md:text-xl font-bold text-gray-900">Marka Bilgileri</h2>
-                <p className="text-gray-600 text-xs hidden md:block">Marka, kategori ve ürünlerinizi ekleyin</p>
+                <h2 className="text-base md:text-xl font-bold text-white">Marka Bilgileri</h2>
+                <p className="text-gray-400 text-xs hidden md:block">Marka, kategori ve ürünlerinizi ekleyin</p>
               </div>
             </div>
             <button
               onClick={fillDemo}
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-white text-xs font-bold transition-all hover:-translate-y-0.5 duration-200"
-              style={{ background: 'linear-gradient(135deg,#f59e0b,#f97316,#ef4444)', boxShadow: '0 4px 14px rgba(249,115,22,0.40), inset 0 1px 0 rgba(255,255,255,0.2)' }}
+              style={{ background: 'linear-gradient(135deg,#f59e0b,#f97316,#ef4444)', boxShadow: '0 4px 14px rgba(249,115,22,0.40), inset 0 1px 0 rgba(255,255,255,0.08)' }}
             >
               <Wand2 className="w-3.5 h-3.5" />
               Demo ile Doldur
@@ -558,7 +543,7 @@ export default function FiyatListesiContent() {
           {/* Brand Info */}
           <div className="space-y-4">
             <div>
-              <label className="flex items-center gap-2 text-sm font-medium text-gray-600 mb-2">
+              <label className="flex items-center gap-2 text-sm font-medium text-gray-400 mb-2">
                 <Store className="w-4 h-4 text-amber-400" />
                 Marka / İşletme Adı *
               </label>
@@ -567,12 +552,12 @@ export default function FiyatListesiContent() {
                 value={priceList.brandName}
                 onChange={(e) => setPriceList((p) => ({ ...p, brandName: e.target.value }))}
                 placeholder="Örn: Cafe Lux, Berber Mehmet..."
-                className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-blue-500/50 focus:bg-gray-100 transition-all"
+                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500/50 focus:bg-white/10 transition-all"
               />
             </div>
             {/* Logo Upload */}
             <div>
-              <label className="flex items-center gap-2 text-sm font-medium text-gray-600 mb-2">
+              <label className="flex items-center gap-2 text-sm font-medium text-gray-400 mb-2">
                 <ImagePlus className="w-4 h-4 text-pink-400" />
                 İşletme Logosu (İsteğe Bağlı)
               </label>
@@ -582,11 +567,11 @@ export default function FiyatListesiContent() {
                     <img
                       src={priceList.logoUrl || logoPreview}
                       alt="Logo"
-                      className="w-20 h-20 rounded-xl object-cover border border-gray-200"
+                      className="w-20 h-20 rounded-xl object-cover border border-white/10"
                     />
                     {logoUploading && (
                       <div className="absolute inset-0 bg-black/50 rounded-xl flex items-center justify-center">
-                        <Loader2 className="w-5 h-5 text-gray-900 animate-spin" />
+                        <Loader2 className="w-5 h-5 text-white animate-spin" />
                       </div>
                     )}
                     {!logoUploading && (
@@ -602,13 +587,13 @@ export default function FiyatListesiContent() {
                   <button
                     onClick={() => logoInputRef.current?.click()}
                     disabled={logoUploading}
-                    className="flex flex-col items-center justify-center w-20 h-20 border-2 border-dashed border-gray-300 hover:border-orange-500/50 rounded-xl text-gray-400 hover:text-orange-400 transition-all flex-shrink-0"
+                    className="flex flex-col items-center justify-center w-20 h-20 border-2 border-dashed border-white/15 hover:border-orange-500/50 rounded-xl text-gray-400 hover:text-orange-400 transition-all flex-shrink-0"
                   >
                     <ImagePlus className="w-5 h-5 mb-1" />
                     <span className="text-xs">Yükle</span>
                   </button>
                 )}
-                <p className="text-gray-600 text-xs leading-relaxed">
+                <p className="text-gray-400 text-xs leading-relaxed">
                   PNG, JPG veya WebP formatında logo yükleyin. QR tarandığında marka başlığının yanında görünür.
                 </p>
                 <input
@@ -622,7 +607,7 @@ export default function FiyatListesiContent() {
             </div>
 
             <div>
-              <label className="flex items-center gap-2 text-sm font-medium text-gray-600 mb-2">
+              <label className="flex items-center gap-2 text-sm font-medium text-gray-400 mb-2">
                 <FileText className="w-4 h-4 text-violet-400" />
                 Kısa Açıklama (İsteğe Bağlı)
               </label>
@@ -631,13 +616,13 @@ export default function FiyatListesiContent() {
                 value={priceList.brandDescription}
                 onChange={(e) => setPriceList((p) => ({ ...p, brandDescription: e.target.value }))}
                 placeholder="Örn: Taze malzemelerle hazırlanan lezzetler"
-                className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-blue-500/50 focus:bg-gray-100 transition-all"
+                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500/50 focus:bg-white/10 transition-all"
               />
             </div>
 
             {/* Location */}
-            <div className="pt-2 border-t border-gray-100">
-              <label className="flex items-center gap-2 text-sm font-medium text-gray-900 mb-3">
+            <div className="pt-2 border-t border-white/5">
+              <label className="flex items-center gap-2 text-sm font-medium text-white mb-3">
                 <MapPin className="w-4 h-4 text-emerald-500" />
                 Konum (İsteğe Bağlı)
               </label>
@@ -647,14 +632,14 @@ export default function FiyatListesiContent() {
                   value={priceList.address}
                   onChange={(e) => setPriceList((p) => ({ ...p, address: e.target.value }))}
                   placeholder="Adres"
-                  className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-blue-500/50 focus:bg-gray-100 transition-all"
+                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500/50 focus:bg-white/10 transition-all"
                 />
                 <input
                   type="text"
                   value={priceList.city}
                   onChange={(e) => setPriceList((p) => ({ ...p, city: e.target.value }))}
                   placeholder="Şehir"
-                  className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-blue-500/50 focus:bg-gray-100 transition-all"
+                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500/50 focus:bg-white/10 transition-all"
                 />
               </div>
               <input
@@ -662,13 +647,13 @@ export default function FiyatListesiContent() {
                 value={priceList.mapsUrl}
                 onChange={(e) => setPriceList((p) => ({ ...p, mapsUrl: e.target.value }))}
                 placeholder="Google Maps linki (isteğe bağlı)"
-                className="w-full mt-3 bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-blue-500/50 focus:bg-gray-100 transition-all"
+                className="w-full mt-3 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500/50 focus:bg-white/10 transition-all"
               />
             </div>
 
             {/* Contact */}
-            <div className="pt-2 border-t border-gray-100">
-              <label className="flex items-center gap-2 text-sm font-medium text-gray-900 mb-3">
+            <div className="pt-2 border-t border-white/5">
+              <label className="flex items-center gap-2 text-sm font-medium text-white mb-3">
                 <Phone className="w-4 h-4 text-blue-500" />
                 İletişim (İsteğe Bağlı)
               </label>
@@ -678,34 +663,34 @@ export default function FiyatListesiContent() {
                   value={priceList.phone}
                   onChange={(e) => setPriceList((p) => ({ ...p, phone: e.target.value }))}
                   placeholder="Telefon"
-                  className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-blue-500/50 focus:bg-gray-100 transition-all"
+                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500/50 focus:bg-white/10 transition-all"
                 />
                 <input
                   type="text"
                   value={priceList.instagram}
                   onChange={(e) => setPriceList((p) => ({ ...p, instagram: e.target.value }))}
                   placeholder="Instagram @kullanici"
-                  className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-blue-500/50 focus:bg-gray-100 transition-all"
+                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500/50 focus:bg-white/10 transition-all"
                 />
                 <input
                   type="text"
                   value={priceList.website}
                   onChange={(e) => setPriceList((p) => ({ ...p, website: e.target.value }))}
                   placeholder="Web sitesi"
-                  className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-blue-500/50 focus:bg-gray-100 transition-all"
+                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500/50 focus:bg-white/10 transition-all"
                 />
               </div>
             </div>
 
             <div>
-              <label className="flex items-center gap-2 text-sm font-medium text-gray-600 mb-2">
+              <label className="flex items-center gap-2 text-sm font-medium text-gray-400 mb-2">
                 <DollarSign className="w-4 h-4 text-emerald-400" />
                 Para Birimi
               </label>
               <select
                 value={priceList.currency}
                 onChange={(e) => setPriceList((p) => ({ ...p, currency: e.target.value }))}
-                className="w-full bg-gray-100 border border-gray-200 rounded-xl px-4 py-3 text-gray-900 focus:outline-none focus:border-blue-500/50 transition-all"
+                className="w-full bg-white/10 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500/50 transition-all"
               >
                 {currencyOptions.map((o) => (
                   <option key={o.value} value={o.value}>{o.label}</option>
@@ -732,7 +717,7 @@ export default function FiyatListesiContent() {
             <div className="p-2.5 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-500 shadow-lg shadow-orange-500/30">
               <Sparkles className="w-5 h-5 text-white" />
             </div>
-            <h2 className="text-lg md:text-2xl font-black text-gray-900">Nasıl Kullanılır?</h2>
+            <h2 className="text-lg md:text-2xl font-black text-white">Nasıl Kullanılır?</h2>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -793,10 +778,10 @@ export default function FiyatListesiContent() {
                       >
                         <Icon className="w-6 h-6 text-white drop-shadow" />
                       </div>
-                      <span className="text-2xl font-black text-gray-200/80">{step}</span>
+                      <span className="text-2xl font-black text-white/60">{step}</span>
                     </div>
-                    <h3 className="text-base md:text-lg font-bold text-gray-900 mb-2">{title}</h3>
-                    <p className="text-gray-600 text-xs md:text-sm leading-relaxed mt-auto">{desc}</p>
+                    <h3 className="text-base md:text-lg font-bold text-white mb-2">{title}</h3>
+                    <p className="text-gray-400 text-xs md:text-sm leading-relaxed mt-auto">{desc}</p>
                   </div>
                 </motion.div>
               </div>
@@ -814,8 +799,8 @@ export default function FiyatListesiContent() {
                 <Layers className="w-5 h-5 text-white" />
               </div>
               <div>
-                <h3 className="text-lg md:text-2xl font-bold text-gray-900">Kategoriler ve Ürünler</h3>
-                <p className="text-gray-600 text-xs md:text-sm mt-0.5">Önce kategorileri oluşturun, ardından ürünleri ekleyin</p>
+                <h3 className="text-lg md:text-2xl font-bold text-white">Kategoriler ve Ürünler</h3>
+                <p className="text-gray-400 text-xs md:text-sm mt-0.5">Önce kategorileri oluşturun, ardından ürünleri ekleyin</p>
               </div>
             </div>
             <button
@@ -826,7 +811,7 @@ export default function FiyatListesiContent() {
               className="group relative overflow-hidden flex items-center gap-2 pl-3 pr-4 py-2 rounded-2xl text-sm font-semibold transition-all duration-200 hover:scale-105 active:scale-95"
               style={{
                 background: 'linear-gradient(135deg,#f97316,#f59e0b)',
-                boxShadow: '0 4px 14px rgba(249,115,22,0.4), inset 0 1px 0 rgba(255,255,255,0.25)',
+                boxShadow: '0 4px 14px rgba(249,115,22,0.4), inset 0 1px 0 rgba(255,255,255,0.08)',
               }}
             >
               <span className="absolute inset-0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none" />
@@ -838,19 +823,19 @@ export default function FiyatListesiContent() {
           </div>
 
           {priceList.categories.length === 0 ? (
-            <div className="text-center py-10 rounded-2xl border border-dashed border-gray-300 bg-gray-50">
+            <div className="text-center py-10 rounded-2xl border border-dashed border-white/15 bg-white/5">
               <Package className="w-10 h-10 text-gray-400 mx-auto mb-3" />
-              <p className="text-sm font-semibold text-gray-700">Henüz kategori yok</p>
-              <p className="text-xs text-gray-500 mt-1">“Ürünleri Ekle” butonuyla kategori ve ürün ekleyebilirsiniz</p>
+              <p className="text-sm font-semibold text-gray-300">Henüz kategori yok</p>
+              <p className="text-xs text-gray-400 mt-1">“Ürünleri Ekle” butonuyla kategori ve ürün ekleyebilirsiniz</p>
             </div>
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
               {priceList.categories.map((cat) => (
-                <div key={cat.id} className="relative overflow-hidden rounded-2xl aspect-[4/3] bg-gray-100 border border-gray-200 shadow-sm group">
+                <div key={cat.id} className="relative overflow-hidden rounded-2xl aspect-[4/3] bg-white/10 border border-white/10 shadow-sm group">
                   {cat.imageUrl ? (
                     <img src={cat.imageUrl} alt={cat.name} className="absolute inset-0 w-full h-full object-cover" />
                   ) : (
-                    <div className="absolute inset-0 bg-gradient-to-br from-orange-100 to-amber-50" />
+                    <div className="absolute inset-0 bg-gradient-to-br from-orange-500/20 to-amber-500/15" />
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-3">
@@ -868,7 +853,7 @@ export default function FiyatListesiContent() {
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
         <div className="card-premium p-4 md:p-8 space-y-4">
           <div>
-            <label className="flex items-center gap-2 text-sm font-medium text-gray-600 mb-2">
+            <label className="flex items-center gap-2 text-sm font-medium text-gray-400 mb-2">
               <Clock className="w-4 h-4 text-orange-400" />
               Geçerlilik Süresi
             </label>
@@ -880,8 +865,8 @@ export default function FiyatListesiContent() {
                   disabled={isGenerating}
                   className={`py-2.5 rounded-xl border text-xs md:text-sm font-medium transition-all disabled:opacity-50 disabled:cursor-not-allowed ${
                     expiration === opt.value
-                      ? 'bg-blue-500/30 border-blue-500/50 text-gray-900 shadow-[0_0_15px_rgba(59,130,246,0.3)]'
-                      : 'bg-gray-50 border-gray-200 text-gray-600 hover:bg-gray-100'
+                      ? 'bg-blue-500/30 border-blue-500/50 text-white shadow-[0_0_15px_rgba(59,130,246,0.3)]'
+                      : 'bg-white/5 border-white/10 text-gray-400 hover:bg-white/10'
                   }`}
                 >
                   {opt.label}
@@ -900,7 +885,7 @@ export default function FiyatListesiContent() {
               disabled={isGenerating}
               rows={2}
               placeholder="QR kod için ek not..."
-              className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-gray-900 text-sm placeholder-gray-600 focus:outline-none focus:border-blue-500/50 focus:bg-gray-100 transition-all resize-none disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-white text-sm placeholder-gray-500 focus:outline-none focus:border-blue-500/50 focus:bg-white/10 transition-all resize-none disabled:opacity-50 disabled:cursor-not-allowed"
             />
           </div>
         </div>
@@ -911,7 +896,7 @@ export default function FiyatListesiContent() {
         <button
           onClick={handleGenerate}
           disabled={!isValid || isGenerating || !!itemUploading || !!catUploading || logoUploading}
-          className={`btn-primary w-full py-2.5 md:py-4 rounded-xl md:rounded-2xl font-bold text-gray-900 text-sm md:text-lg flex items-center justify-center gap-2 md:gap-3 transition-all duration-300 ${
+          className={`btn-primary w-full py-2.5 md:py-4 rounded-xl md:rounded-2xl font-bold text-white text-sm md:text-lg flex items-center justify-center gap-2 md:gap-3 transition-all duration-300 ${
             !isValid || isGenerating || !!itemUploading || !!catUploading || logoUploading ? 'opacity-50 cursor-not-allowed' : ''
           }`}
         >
@@ -938,7 +923,7 @@ export default function FiyatListesiContent() {
           </p>
         )}
         {!isValid && emptyNamedCategories.length === 0 && (
-          <p className="text-center text-gray-600 text-sm mt-2">
+          <p className="text-center text-gray-400 text-sm mt-2">
             Marka adı, en az bir kategori ve ürün (ad + fiyat) giriniz
           </p>
         )}
@@ -949,11 +934,11 @@ export default function FiyatListesiContent() {
         <div className="card-premium p-3 md:p-8">
           <div className="flex items-center gap-2 md:gap-3 mb-3 md:mb-5">
             <div className="p-1.5 md:p-2 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 shadow-lg">
-              <ImagePlus className="w-3 h-3 md:w-4 md:h-4 text-gray-900" />
+              <ImagePlus className="w-3 h-3 md:w-4 md:h-4 text-white" />
             </div>
             <div>
-              <h3 className="text-sm md:text-lg font-bold text-gray-900">Örnek Ürün Görselleri</h3>
-              <p className="text-gray-500 text-xs hidden md:block mt-0.5">Her sektöre uygun fiyat listesi oluşturabilirsiniz</p>
+              <h3 className="text-sm md:text-lg font-bold text-white">Örnek Ürün Görselleri</h3>
+              <p className="text-gray-400 text-xs hidden md:block mt-0.5">Her sektöre uygun fiyat listesi oluşturabilirsiniz</p>
             </div>
           </div>
           <div className="grid grid-cols-4 md:grid-cols-4 gap-1.5 md:gap-3">
@@ -975,12 +960,12 @@ export default function FiyatListesiContent() {
                 />
                 <div className={`absolute inset-0 bg-gradient-to-t ${item.color} opacity-0 group-hover:opacity-60 transition-opacity duration-300`} />
                 <div className="absolute bottom-0 left-0 right-0 p-2 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                  <p className="text-gray-900 text-xs font-semibold text-center drop-shadow">{item.label}</p>
+                  <p className="text-white text-xs font-semibold text-center drop-shadow">{item.label}</p>
                 </div>
               </div>
             ))}
           </div>
-          <p className="text-gray-600 text-xs text-center mt-4">Ürünlerinize kendi resimlerinizi ekleyerek daha profesyonel görünüm elde edin</p>
+          <p className="text-gray-400 text-xs text-center mt-4">Ürünlerinize kendi resimlerinizi ekleyerek daha profesyonel görünüm elde edin</p>
         </div>
       </motion.div>
 
@@ -989,35 +974,23 @@ export default function FiyatListesiContent() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.5 }}
-        className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-6"
+        className="grid grid-cols-1 sm:grid-cols-3 gap-3"
       >
-        <div className="card-premium p-3 md:p-6">
-          <div className="inline-flex p-2 md:p-3 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-500 mb-2 md:mb-4 shadow-lg">
-            <Zap className="w-5 h-5 md:w-6 md:h-6 text-gray-900" />
+        {[
+          { title: 'Hızlı Paylaşım', desc: 'Fiyat listenizi saniyeler içinde QR koda dönüştürün.', icon: Zap, color: 'from-orange-500 to-amber-500' },
+          { title: 'Her İşletme', desc: 'Restoran, berber, mağaza; her işletme için uygun.', icon: Store, color: 'from-purple-500 to-pink-500' },
+          { title: 'Geçerlilik', desc: 'Belirli süre geçerli QR kod oluşturun.', icon: Clock, color: 'from-blue-500 to-cyan-500' },
+        ].map((f) => (
+          <div key={f.title} className="card-premium p-4 flex items-start gap-3">
+            <div className={`w-9 h-9 rounded-md bg-gradient-to-br ${f.color} flex items-center justify-center flex-shrink-0`}>
+              <f.icon className="w-4 h-4 text-white" />
+            </div>
+            <div>
+              <h3 className="text-white font-semibold text-sm mb-0.5">{f.title}</h3>
+              <p className="text-gray-400 text-xs leading-relaxed hidden md:block">{f.desc}</p>
+            </div>
           </div>
-          <h3 className="text-sm md:text-xl font-semibold text-gray-900 mb-1 md:mb-2">Hızlı Paylaşım</h3>
-          <p className="text-gray-600 text-xs md:text-sm hidden md:block">
-            Fiyat listenizi saniyeler içinde QR koda dönüştürün.
-          </p>
-        </div>
-        <div className="card-premium p-3 md:p-6">
-          <div className="inline-flex p-2 md:p-3 rounded-2xl bg-gradient-to-br from-purple-500 to-pink-500 mb-2 md:mb-4 shadow-lg">
-            <Store className="w-5 h-5 md:w-6 md:h-6 text-gray-900" />
-          </div>
-          <h3 className="text-sm md:text-xl font-semibold text-gray-900 mb-1 md:mb-2">Her İşletme</h3>
-          <p className="text-gray-600 text-xs md:text-sm hidden md:block">
-            Restoran, berber, mağaza; her işletme için uygun.
-          </p>
-        </div>
-        <div className="card-premium p-3 md:p-6 col-span-2 md:col-span-1">
-          <div className="inline-flex p-2 md:p-3 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-500 mb-2 md:mb-4 shadow-lg">
-            <Clock className="w-5 h-5 md:w-6 md:h-6 text-gray-900" />
-          </div>
-          <h3 className="text-sm md:text-xl font-semibold text-gray-900 mb-1 md:mb-2">Geçerlilik</h3>
-          <p className="text-gray-600 text-xs md:text-sm hidden md:block">
-            Belirli süre geçerli QR kod oluşturun.
-          </p>
-        </div>
+        ))}
       </motion.div>
 
       {/* Info Cards */}
@@ -1028,14 +1001,14 @@ export default function FiyatListesiContent() {
         className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6"
       >
         <div className="card-premium p-4 md:p-6">
-          <h3 className="text-base md:text-lg font-semibold text-gray-900 mb-2 md:mb-3 text-gradient">Restoran Menüsü</h3>
-          <p className="text-gray-600 text-xs md:text-sm leading-relaxed">
+          <h3 className="text-base md:text-lg font-semibold text-white mb-2 md:mb-3 text-gradient">Restoran Menüsü</h3>
+          <p className="text-gray-400 text-xs md:text-sm leading-relaxed">
             Başlangıç, ana yemek, tatlı gibi kategoriler ekleyip ürün ve fiyatlarınızı girin. QR kodu masalara koyun, müşteriler telefonuyla okutarak menüye erişsin.
           </p>
         </div>
         <div className="card-premium p-4 md:p-6">
-          <h3 className="text-base md:text-lg font-semibold text-gray-900 mb-2 md:mb-3 text-gradient">Hizmet Listesi</h3>
-          <p className="text-gray-600 text-xs md:text-sm leading-relaxed">
+          <h3 className="text-base md:text-lg font-semibold text-white mb-2 md:mb-3 text-gradient">Hizmet Listesi</h3>
+          <p className="text-gray-400 text-xs md:text-sm leading-relaxed">
             Berber, güzellik salonu, tamirci gibi işletmeler için hizmet kategorileri ve fiyatlarını paylaşın. Güncelleme gerektiğinde yeni QR kolayca oluşturun.
           </p>
         </div>
@@ -1048,13 +1021,13 @@ export default function FiyatListesiContent() {
         transition={{ delay: 0.6 }}
         className="card-premium p-4 md:p-8"
       >
-        <h2 className="text-lg md:text-2xl font-bold text-gray-900 mb-3 md:mb-4 text-gradient">Dijital Fiyat Listesiyle İşletmenizi Modernleştirin</h2>
-        <p className="text-gray-600 mb-4 md:mb-6 leading-relaxed text-sm md:text-base">
+        <h2 className="text-lg md:text-2xl font-bold text-white mb-3 md:mb-4 text-gradient">Dijital Fiyat Listesiyle İşletmenizi Modernleştirin</h2>
+        <p className="text-gray-400 mb-4 md:mb-6 leading-relaxed text-sm md:text-base">
           Kağıt menü ve fiyat listelerinin yerini artık dijital QR kodlar alıyor. Müşterileriniz telefonlarıyla saniyeler içinde güncel fiyat listenize ulaşabilir.
           Hem maliyet tasarrufu sağlarsınız hem de güncellemeler anında yansır.
         </p>
-        <h3 className="text-base md:text-xl font-semibold text-gray-900 mb-2 md:mb-3">Fiyat Listesi QR Kodunun Avantajları</h3>
-        <ul className="text-gray-700 space-y-2 md:space-y-3 mb-4 md:mb-6 text-sm md:text-base">
+        <h3 className="text-base md:text-xl font-semibold text-white mb-2 md:mb-3">Fiyat Listesi QR Kodunun Avantajları</h3>
+        <ul className="text-gray-300 space-y-2 md:space-y-3 mb-4 md:mb-6 text-sm md:text-base">
           <li className="flex items-start gap-3">
             <div className="flex-shrink-0 w-6 h-6 rounded-full bg-orange-500/20 flex items-center justify-center mt-0.5">
               <span className="text-orange-400 text-xs">✓</span>
@@ -1080,8 +1053,8 @@ export default function FiyatListesiContent() {
             <span>Restoran, kafe, berber, mağaza — her işletme için uygun</span>
           </li>
         </ul>
-        <p className="text-gray-600 text-sm md:text-base leading-relaxed">
-          LuxQR ile fiyat listenizi saniyeler içinde QR koda dönüştürün. Modern işletmeler için ideal dijital çözüm.
+        <p className="text-gray-400 text-sm md:text-base leading-relaxed">
+          NedQR ile fiyat listenizi saniyeler içinde QR koda dönüştürün. Modern işletmeler için ideal dijital çözüm.
         </p>
       </motion.div>
       </div>
@@ -1108,14 +1081,14 @@ export default function FiyatListesiContent() {
               exit={{ opacity: 0, y: 60, scale: 0.97 }}
               transition={{ type: 'spring', damping: 25, stiffness: 300 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md bg-white border border-gray-200 rounded-3xl overflow-hidden shadow-2xl"
+              className="w-full max-w-md bg-[#262626] border border-white/10 rounded-3xl overflow-hidden shadow-2xl"
             >
-              <div className="flex items-center justify-between px-5 py-4 border-b border-gray-200">
+              <div className="flex items-center justify-between px-5 py-4 border-b border-white/10">
                 <div className="flex items-center gap-2">
                   <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center"><Package className="w-4 h-4 text-white" /></div>
-                  <h3 className="text-gray-900 font-bold text-base">{itemModal.isNew ? 'Ürün Ekle' : 'Ürünü Düzenle'}</h3>
+                  <h3 className="text-white font-bold text-base">{itemModal.isNew ? 'Ürün Ekle' : 'Ürünü Düzenle'}</h3>
                 </div>
-                <button onClick={() => setItemModal(null)} className="w-8 h-8 flex items-center justify-center rounded-full text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-all"><XIcon className="w-4 h-4" /></button>
+                <button onClick={() => setItemModal(null)} className="w-8 h-8 flex items-center justify-center rounded-full text-gray-400 hover:text-white hover:bg-white/10 transition-all"><XIcon className="w-4 h-4" /></button>
               </div>
 
               <div className="p-5 space-y-4 max-h-[70vh] overflow-y-auto">
@@ -1124,32 +1097,32 @@ export default function FiyatListesiContent() {
                   {itemModal.item.imageUrl ? (
                     <div className="relative group flex-shrink-0">
                       <img src={itemModal.item.imageUrl} alt="" className="w-20 h-20 rounded-2xl object-cover border border-white/15" />
-                      {itemModalUploading && <div className="absolute inset-0 bg-black/60 rounded-2xl flex items-center justify-center"><Loader2 className="w-5 h-5 text-gray-900 animate-spin" /></div>}
+                      {itemModalUploading && <div className="absolute inset-0 bg-black/60 rounded-2xl flex items-center justify-center"><Loader2 className="w-5 h-5 text-white animate-spin" /></div>}
                       <button onClick={() => setItemModal((p) => p ? { ...p, item: { ...p.item, imageUrl: '' } } : null)} className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-red-500 rounded-full hidden group-hover:flex items-center justify-center shadow"><XIcon className="w-3 h-3 text-white" /></button>
                     </div>
                   ) : (
-                    <button onClick={() => itemModalImgRef.current?.click()} className="w-20 h-20 rounded-2xl border-2 border-dashed border-gray-300 hover:border-orange-400/60 flex flex-col items-center justify-center gap-1.5 text-gray-500 hover:text-orange-400 transition-all flex-shrink-0">
+                    <button onClick={() => itemModalImgRef.current?.click()} className="w-20 h-20 rounded-2xl border-2 border-dashed border-white/15 hover:border-orange-400/60 flex flex-col items-center justify-center gap-1.5 text-gray-400 hover:text-orange-400 transition-all flex-shrink-0">
                       {itemModalUploading ? <Loader2 className="w-6 h-6 animate-spin" /> : <><ImagePlus className="w-6 h-6" /><span className="text-[10px]">Resim ekle</span></>}
                     </button>
                   )}
                   <div className="flex-1">
-                    <p className="text-gray-500 text-xs mb-1">Ürün görseli (isteğe bağlı)</p>
-                    <p className="text-gray-600 text-[11px]">JPG, PNG, WEBP desteklenir</p>
+                    <p className="text-gray-400 text-xs mb-1">Ürün görseli (isteğe bağlı)</p>
+                    <p className="text-gray-400 text-[11px]">JPG, PNG, WEBP desteklenir</p>
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-gray-500 mb-1.5">Ürün Adı <span className="text-red-400">*</span></label>
+                  <label className="block text-xs font-medium text-gray-400 mb-1.5">Ürün Adı <span className="text-red-400">*</span></label>
                   <input type="text" value={itemModal.item.name} onChange={(e) => setItemModal((p) => p ? { ...p, item: { ...p.item, name: e.target.value } } : null)}
                     placeholder="Ör: Mercimek Çorbası" autoFocus
-                    className="w-full bg-gray-100 border border-gray-300 focus:border-orange-400 rounded-xl px-4 py-2.5 text-gray-900 text-sm placeholder-slate-600 focus:outline-none transition-all" />
+                    className="w-full bg-white/10 border border-white/15 focus:border-orange-400 rounded-xl px-4 py-2.5 text-white text-sm placeholder-gray-500 focus:outline-none transition-all" />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-gray-500 mb-1.5">Açıklama</label>
+                  <label className="block text-xs font-medium text-gray-400 mb-1.5">Açıklama</label>
                   <textarea value={itemModal.item.description} onChange={(e) => setItemModal((p) => p ? { ...p, item: { ...p.item, description: e.target.value } } : null)}
                     placeholder="Ürün hakkında kısa açıklama..." rows={2}
-                    className="w-full bg-gray-100 border border-gray-300 focus:border-slate-500 rounded-xl px-4 py-2.5 text-slate-300 text-sm placeholder-slate-600 focus:outline-none transition-all resize-none" />
+                    className="w-full bg-white/10 border border-white/15 focus:border-white/15 rounded-xl px-4 py-2.5 text-slate-300 text-sm placeholder-gray-500 focus:outline-none transition-all resize-none" />
                 </div>
 
                 {(() => {
@@ -1159,9 +1132,9 @@ export default function FiyatListesiContent() {
                   return (
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-xs font-medium text-gray-500 mb-1.5">Fiyat <span className="text-red-400">*</span></label>
-                        <div className="flex items-center gap-1.5 bg-gray-100 border border-gray-300 focus-within:border-amber-400 rounded-xl px-3 py-2.5 transition-all">
-                          <span className="text-gray-500 text-xs font-semibold">{priceList.currency}</span>
+                        <label className="block text-xs font-medium text-gray-400 mb-1.5">Fiyat <span className="text-red-400">*</span></label>
+                        <div className="flex items-center gap-1.5 bg-white/10 border border-white/15 focus-within:border-amber-400 rounded-xl px-3 py-2.5 transition-all">
+                          <span className="text-gray-400 text-xs font-semibold">{priceList.currency}</span>
                           <input type="text" inputMode="decimal" value={itemModal.item.price}
                             onChange={(e) => {
                               const v = e.target.value.replace(/[^0-9.,]/g, '').replace(',', '.');
@@ -1169,13 +1142,13 @@ export default function FiyatListesiContent() {
                                 setItemModal((p) => p ? { ...p, item: { ...p.item, price: v, discount: '', discountedPrice: undefined } } : null);
                               }
                             }}
-                            placeholder="0.00" className="flex-1 bg-transparent text-amber-300 text-sm font-bold placeholder-slate-600 focus:outline-none" />
+                            placeholder="0.00" className="flex-1 bg-transparent text-amber-300 text-sm font-bold placeholder-gray-500 focus:outline-none" />
                         </div>
                       </div>
                       <div>
-                        <label className="block text-xs font-medium text-gray-500 mb-1.5">İndirimli Fiyat</label>
-                        <div className={`flex items-center gap-1.5 bg-gray-100 border rounded-xl px-3 py-2.5 transition-all ${discTooHigh ? 'border-red-500/60 focus-within:border-red-400' : 'border-gray-300 focus-within:border-emerald-400'}`}>
-                          <span className="text-gray-500 text-xs font-semibold">{priceList.currency}</span>
+                        <label className="block text-xs font-medium text-gray-400 mb-1.5">İndirimli Fiyat</label>
+                        <div className={`flex items-center gap-1.5 bg-white/10 border rounded-xl px-3 py-2.5 transition-all ${discTooHigh ? 'border-red-500/60 focus-within:border-red-400' : 'border-white/15 focus-within:border-emerald-400'}`}>
+                          <span className="text-gray-400 text-xs font-semibold">{priceList.currency}</span>
                           <input type="text" inputMode="decimal"
                             value={itemModal.item.discountedPrice || ''}
                             onChange={(e) => {
@@ -1187,7 +1160,7 @@ export default function FiyatListesiContent() {
                                 setItemModal((p) => p ? { ...p, item: { ...p.item, discountedPrice: v, discount: pct } } : null);
                               }
                             }}
-                            placeholder="0.00" className="flex-1 bg-transparent text-emerald-400 text-sm font-bold placeholder-slate-600 focus:outline-none" />
+                            placeholder="0.00" className="flex-1 bg-transparent text-emerald-400 text-sm font-bold placeholder-gray-500 focus:outline-none" />
                         </div>
                         {discTooHigh && (
                           <p className="text-[10px] text-red-400 mt-1 font-medium">İndirimli fiyat orijinal fiyattan düşük olmalı</p>
@@ -1201,10 +1174,10 @@ export default function FiyatListesiContent() {
                 })()}
               </div>
 
-              <div className="flex gap-3 px-5 py-4 border-t border-gray-200">
-                <button onClick={() => setItemModal(null)} className="flex-1 py-2.5 rounded-xl border border-gray-200 text-gray-500 hover:text-gray-900 text-sm font-medium transition-all">İptal</button>
+              <div className="flex gap-3 px-5 py-4 border-t border-white/10">
+                <button onClick={() => setItemModal(null)} className="flex-1 py-2.5 rounded-xl border border-white/10 text-gray-400 hover:text-white text-sm font-medium transition-all">İptal</button>
                 <button disabled={!itemModal.item.name.trim() || !itemModal.item.price.trim() || itemModalUploading || (!!itemModal.item.discountedPrice && Number(itemModal.item.discountedPrice) >= Number(itemModal.item.price) && Number(itemModal.item.price) > 0)} onClick={saveItemModal}
-                  className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 disabled:opacity-40 disabled:cursor-not-allowed text-gray-900 text-sm font-bold transition-all shadow-lg shadow-orange-500/30">
+                  className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-bold transition-all shadow-lg shadow-orange-500/30">
                   {itemModal.isNew ? 'Ürünü Ekle' : 'Kaydet'}
                 </button>
               </div>
@@ -1297,28 +1270,28 @@ function CategoryManagerModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 md:p-6 bg-black/70 backdrop-blur-sm" onClick={onClose}>
       <div
-        className="w-full max-w-4xl h-[85vh] md:h-[80vh] bg-white border border-gray-200 rounded-3xl shadow-2xl overflow-hidden flex flex-col"
+        className="w-full max-w-4xl h-[85vh] md:h-[80vh] bg-[#262626] border border-white/10 rounded-3xl shadow-2xl overflow-hidden flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-200 bg-gray-50/50">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-white/10 bg-white/10">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 shadow-md shadow-orange-500/20">
               <Layers className="w-4 h-4 text-white" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-gray-900">Kategori ve Ürün Yönetimi</h3>
-              <p className="text-xs text-gray-500">Kategorileri oluşturun, ürünleri ekleyin ve düzenleyin</p>
+              <h3 className="text-base font-bold text-white">Kategori ve Ürün Yönetimi</h3>
+              <p className="text-xs text-gray-400">Kategorileri oluşturun, ürünleri ekleyin ve düzenleyin</p>
             </div>
           </div>
-          <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-full text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-all">
+          <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-full text-gray-400 hover:text-white hover:bg-white/10 transition-all">
             <XIcon className="w-4 h-4" />
           </button>
         </div>
 
         <div className="flex-1 flex flex-col md:flex-row min-h-0">
           {/* Left: categories */}
-          <div className="md:w-72 border-b md:border-b-0 md:border-r border-gray-200 flex flex-col min-h-0">
-            <div className="p-4 border-b border-gray-200">
+          <div className="md:w-72 border-b md:border-b-0 md:border-r border-white/10 flex flex-col min-h-0">
+            <div className="p-4 border-b border-white/10">
               <div className="flex items-center gap-2">
                 <input
                   type="text"
@@ -1326,7 +1299,7 @@ function CategoryManagerModal({
                   onChange={(e) => setNewCatName(e.target.value)}
                   onKeyDown={handleKeyDown}
                   placeholder="Yeni kategori adı"
-                  className="flex-1 min-w-0 bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-orange-400 transition-all"
+                  className="flex-1 min-w-0 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-orange-400 transition-all"
                 />
                 <button
                   onClick={handleAddCategory}
@@ -1349,27 +1322,27 @@ function CategoryManagerModal({
                   onClick={() => setSelectedCatId(cat.id)}
                   className={`flex items-center gap-2 p-2 rounded-xl cursor-pointer transition-all ${
                     selectedCatId === cat.id
-                      ? 'bg-orange-50 border border-orange-200'
-                      : 'hover:bg-gray-50 border border-transparent'
+                      ? 'bg-orange-500/10 border border-orange-500/30'
+                      : 'hover:bg-white/5 border border-transparent'
                   }`}
                 >
                   {cat.imageUrl ? (
-                    <img src={cat.imageUrl} alt={cat.name} className="w-9 h-9 rounded-lg object-cover border border-gray-100" />
+                    <img src={cat.imageUrl} alt={cat.name} className="w-9 h-9 rounded-lg object-cover border border-white/5" />
                   ) : (
-                    <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-orange-100 to-amber-50 flex items-center justify-center text-orange-500">
+                    <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-orange-500/20 to-amber-500/15 flex items-center justify-center text-orange-500">
                       <Layers className="w-4 h-4" />
                     </div>
                   )}
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold text-gray-800 truncate">{cat.name}</p>
-                    <p className="text-[10px] text-gray-500">{cat.items.length} ürün</p>
+                    <p className="text-sm font-semibold text-gray-100 truncate">{cat.name}</p>
+                    <p className="text-[10px] text-gray-400">{cat.items.length} ürün</p>
                   </div>
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
                       removeCategory(cat.id);
                     }}
-                    className="w-7 h-7 flex items-center justify-center rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50 transition-all"
+                    className="w-7 h-7 flex items-center justify-center rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-500/10 transition-all"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -1379,10 +1352,10 @@ function CategoryManagerModal({
           </div>
 
           {/* Right: selected category products */}
-          <div className="flex-1 flex flex-col min-h-0 bg-white">
+          <div className="flex-1 flex flex-col min-h-0 bg-[#262626]">
             {selectedCat ? (
               <>
-                <div className="p-4 border-b border-gray-200">
+                <div className="p-4 border-b border-white/10">
                   <input
                     type="file"
                     accept="image/*"
@@ -1395,7 +1368,7 @@ function CategoryManagerModal({
                   <div className="flex items-center gap-3">
                     {selectedCat.imageUrl ? (
                       <div className="relative group flex-shrink-0">
-                        <img src={selectedCat.imageUrl} alt={selectedCat.name} className="w-14 h-14 rounded-xl object-cover border border-gray-200" />
+                        <img src={selectedCat.imageUrl} alt={selectedCat.name} className="w-14 h-14 rounded-xl object-cover border border-white/10" />
                         {catUploading === selectedCat.id && (
                           <div className="absolute inset-0 bg-black/50 rounded-xl flex items-center justify-center">
                             <Loader2 className="w-4 h-4 text-white animate-spin" />
@@ -1414,7 +1387,7 @@ function CategoryManagerModal({
                           setPendingCatId(selectedCat.id);
                           catImgRef.current?.click();
                         }}
-                        className="w-14 h-14 rounded-xl border-2 border-dashed border-gray-300 hover:border-orange-400/60 flex flex-col items-center justify-center gap-1 text-gray-400 hover:text-orange-500 transition-all flex-shrink-0"
+                        className="w-14 h-14 rounded-xl border-2 border-dashed border-white/15 hover:border-orange-400/60 flex flex-col items-center justify-center gap-1 text-gray-400 hover:text-orange-500 transition-all flex-shrink-0"
                       >
                         {catUploading === selectedCat.id ? <Loader2 className="w-5 h-5 animate-spin" /> : <ImagePlus className="w-5 h-5" />}
                       </button>
@@ -1424,45 +1397,45 @@ function CategoryManagerModal({
                       value={selectedCat.name}
                       onChange={(e) => updateCategory(selectedCat.id, e.target.value)}
                       placeholder="Kategori adı"
-                      className="flex-1 min-w-0 bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-sm font-semibold text-gray-900 placeholder-gray-400 focus:outline-none focus:border-orange-400 transition-all"
+                      className="flex-1 min-w-0 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-sm font-semibold text-white placeholder-gray-500 focus:outline-none focus:border-orange-400 transition-all"
                     />
                   </div>
                 </div>
 
                 <div className="flex-1 overflow-y-auto p-4 space-y-3">
                   {selectedCat.items.map((item) => (
-                    <div key={item.id} className="flex items-center gap-3 bg-gray-50 border border-gray-200 hover:border-gray-300 rounded-xl px-3 py-2.5 transition-all">
+                    <div key={item.id} className="flex items-center gap-3 bg-white/5 border border-white/10 hover:border-white/15 rounded-xl px-3 py-2.5 transition-all">
                       {item.imageUrl ? (
-                        <img src={item.imageUrl} alt={item.name} className="w-10 h-10 rounded-lg object-cover border border-gray-200 flex-shrink-0" />
+                        <img src={item.imageUrl} alt={item.name} className="w-10 h-10 rounded-lg object-cover border border-white/10 flex-shrink-0" />
                       ) : (
-                        <div className="w-10 h-10 rounded-lg bg-gray-100 border border-gray-200 flex items-center justify-center flex-shrink-0">
+                        <div className="w-10 h-10 rounded-lg bg-white/10 border border-white/10 flex items-center justify-center flex-shrink-0">
                           <Package className="w-4 h-4 text-gray-400" />
                         </div>
                       )}
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-gray-900 truncate">{item.name || <span className="text-gray-400 italic">İsimsiz ürün</span>}</p>
+                        <p className="text-sm font-medium text-white truncate">{item.name || <span className="text-gray-400 italic">İsimsiz ürün</span>}</p>
                         <div className="flex items-center gap-2 mt-0.5">
                           {item.price ? (
-                            <span className="text-amber-600 text-xs font-bold">{priceList.currency} {item.price}</span>
+                            <span className="text-amber-400 text-xs font-bold">{priceList.currency} {item.price}</span>
                           ) : (
                             <span className="text-gray-400 text-xs">Fiyat girilmedi</span>
                           )}
                           {item.discount && Number(item.discount) > 0 && (
-                            <span className="text-[10px] bg-red-100 text-red-600 border border-red-200 px-1.5 py-0.5 rounded-full font-bold">%{item.discount}</span>
+                            <span className="text-[10px] bg-red-500/15 text-red-400 border border-red-500/30 px-1.5 py-0.5 rounded-full font-bold">%{item.discount}</span>
                           )}
                         </div>
                       </div>
                       <div className="flex items-center gap-1.5 flex-shrink-0">
                         <button
                           onClick={() => onEditItem(selectedCat.id, item)}
-                          className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-500 hover:text-blue-600 hover:bg-blue-50 border border-transparent hover:border-blue-200 transition-all"
+                          className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:text-blue-400 hover:bg-blue-500/10 border border-transparent hover:border-blue-500/30 transition-all"
                           title="Düzenle"
                         >
                           <Pencil className="w-3.5 h-3.5" />
                         </button>
                         <button
                           onClick={() => removeItem(selectedCat.id, item.id)}
-                          className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-500 hover:text-red-500 hover:bg-red-50 border border-transparent hover:border-red-200 transition-all"
+                          className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-500/10 border border-transparent hover:border-red-500/30 transition-all"
                           title="Sil"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -1473,7 +1446,7 @@ function CategoryManagerModal({
 
                   <button
                     onClick={() => onAddItem(selectedCat.id)}
-                    className="flex items-center gap-1.5 w-full justify-center py-2.5 text-orange-600 hover:text-gray-900 text-sm font-semibold transition-all border border-orange-500/40 hover:border-orange-500 bg-orange-50 hover:bg-orange-100 rounded-xl"
+                    className="flex items-center gap-1.5 w-full justify-center py-2.5 text-orange-400 hover:text-white text-sm font-semibold transition-all border border-orange-500/40 hover:border-orange-500 bg-orange-500/10 hover:bg-orange-500/15 rounded-xl"
                   >
                     <Plus className="w-4 h-4" />
                     Ürün Ekle
@@ -1508,12 +1481,12 @@ function DiscountModalInner({ discountModal, setDiscountModal, priceList, setPri
     : 0;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm px-4" onClick={() => setDiscountModal(null)}>
-      <div className="w-full max-w-xs bg-white border border-gray-200 rounded-2xl p-5 shadow-2xl" onClick={e => e.stopPropagation()}>
-        <h3 className="text-gray-900 font-bold text-base mb-1">İndirim Ekle</h3>
-        <p className="text-gray-500 text-xs mb-4">{item.name || 'Ürün'} — Fiyat: {priceList.currency}{item.price}</p>
-        <label className="text-gray-500 text-xs font-semibold block mb-1">İndirimli Fiyat</label>
-        <div className="flex items-center gap-2 bg-gray-100 border border-gray-300 rounded-xl px-3 py-2.5 mb-3">
-          <span className="text-gray-500 text-sm font-semibold">{priceList.currency}</span>
+      <div className="w-full max-w-xs bg-[#262626] border border-white/10 rounded-2xl p-5 shadow-2xl" onClick={e => e.stopPropagation()}>
+        <h3 className="text-white font-bold text-base mb-1">İndirim Ekle</h3>
+        <p className="text-gray-400 text-xs mb-4">{item.name || 'Ürün'} — Fiyat: {priceList.currency}{item.price}</p>
+        <label className="text-gray-400 text-xs font-semibold block mb-1">İndirimli Fiyat</label>
+        <div className="flex items-center gap-2 bg-white/10 border border-white/15 rounded-xl px-3 py-2.5 mb-3">
+          <span className="text-gray-400 text-sm font-semibold">{priceList.currency}</span>
           <input
             type="number"
             inputMode="decimal"
@@ -1523,17 +1496,17 @@ function DiscountModalInner({ discountModal, setDiscountModal, priceList, setPri
             value={discountModal.tempVal}
             onChange={e => setDiscountModal({ ...discountModal, tempVal: e.target.value })}
             placeholder="0.00"
-            className="flex-1 bg-transparent border-none text-emerald-400 text-lg font-bold placeholder-slate-600 focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+            className="flex-1 bg-transparent border-none text-emerald-400 text-lg font-bold placeholder-gray-500 focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
           />
         </div>
         {pct > 0 && (
           <div className="bg-red-500/10 border border-red-500/20 rounded-xl px-3 py-2 mb-4 flex items-center justify-between">
-            <span className="text-gray-500 text-xs">Hesaplanan indirim</span>
+            <span className="text-gray-400 text-xs">Hesaplanan indirim</span>
             <span className="text-red-400 font-bold text-lg">%{pct}</span>
           </div>
         )}
         <div className="flex gap-2">
-          <button onClick={() => setDiscountModal(null)} className="flex-1 py-2.5 rounded-xl border border-gray-200 text-gray-500 hover:text-gray-900 text-sm font-medium transition-all">İptal</button>
+          <button onClick={() => setDiscountModal(null)} className="flex-1 py-2.5 rounded-xl border border-white/10 text-gray-400 hover:text-white text-sm font-medium transition-all">İptal</button>
           <button
             disabled={!discountModal.tempVal || pct <= 0}
             onClick={() => {
@@ -1547,7 +1520,7 @@ function DiscountModalInner({ discountModal, setDiscountModal, priceList, setPri
               }));
               setDiscountModal(null);
             }}
-            className="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-30 disabled:cursor-not-allowed text-gray-900 text-sm font-bold transition-all"
+            className="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-30 disabled:cursor-not-allowed text-white text-sm font-bold transition-all"
           >Onayla</button>
         </div>
       </div>

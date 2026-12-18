@@ -34,10 +34,10 @@ export default function AboutPage() {
             style={{
               transformStyle: 'preserve-3d',
               perspective: '800px',
-              background: 'linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(219,234,254,0.8) 100%)',
+              background: 'linear-gradient(135deg, rgba(45,45,45,0.9) 0%, rgba(219,234,254,0.8) 100%)',
               backdropFilter: 'blur(20px)',
               border: '1px solid rgba(59,130,246,0.25)',
-              boxShadow: '0 8px 32px rgba(59,130,246,0.15), 0 2px 8px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.9)',
+              boxShadow: '0 8px 32px rgba(59,130,246,0.15), 0 2px 8px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.08)',
             }}
             className="relative rounded-3xl overflow-hidden p-6 md:p-8 max-w-2xl mx-auto"
           >
@@ -59,10 +59,10 @@ export default function AboutPage() {
                 </div>
               </div>
               <div className="text-center md:text-left">
-                <h1 className="text-2xl md:text-4xl font-bold text-gray-900 mb-1">
-                  Hakkımızda — <span className="bg-gradient-to-r from-blue-500 to-cyan-500 bg-clip-text text-transparent">LuxQr</span>
+                <h1 className="text-2xl md:text-4xl font-bold text-white mb-1">
+                  Hakkımızda — <span className="bg-gradient-to-r from-blue-500 to-cyan-500 bg-clip-text text-transparent">NedQr</span>
                 </h1>
-                <p className="text-gray-600 text-sm md:text-base">Dijital dünyada dosya ve metin paylaşımını kolaylaştıran modern QR kod çözümü</p>
+                <p className="text-gray-400 text-sm md:text-base">Dijital dünyada dosya ve metin paylaşımını kolaylaştıran modern QR kod çözümü</p>
               </div>
             </div>
           </motion.div>
@@ -75,14 +75,14 @@ export default function AboutPage() {
           transition={{ delay: 0.2 }}
           className="max-w-4xl mx-auto mb-16"
         >
-          <div className="bg-gray-50 backdrop-blur-sm glow-border-strong rounded-2xl p-4 md:p-8">
-            <h2 className="text-lg md:text-3xl font-bold text-gray-900 mb-3 md:mb-6">Misyonumuz</h2>
-            <p className="text-gray-700 text-xs md:text-lg leading-relaxed mb-3 md:mb-4">
-              LuxQr, karmaşık dosya paylaşım süreçlerini basitleştirmek için tasarlandı. 
+          <div className="bg-white/5 backdrop-blur-sm glow-border-strong rounded-2xl p-4 md:p-8">
+            <h2 className="text-lg md:text-3xl font-bold text-white mb-3 md:mb-6">Misyonumuz</h2>
+            <p className="text-gray-300 text-xs md:text-lg leading-relaxed mb-3 md:mb-4">
+              NedQr, karmaşık dosya paylaşım süreçlerini basitleştirmek için tasarlandı. 
               Geleneksel paylaşım yöntemlerinin karmaşıklığına son vererek, 
               kullanıcıların metin, resim, video ve dosyalarını saniyeler içinde güvenle paylaşmalarını sağlıyoruz.
             </p>
-            <p className="text-gray-700 text-xs md:text-lg leading-relaxed">
+            <p className="text-gray-300 text-xs md:text-lg leading-relaxed">
               Teknolojiyi herkes için erişilebilir kılarak, dijital iletişimi daha hızlı, 
               daha güvenli ve daha verimli hale getiriyoruz.
             </p>
@@ -96,64 +96,64 @@ export default function AboutPage() {
           transition={{ delay: 0.4 }}
           className="max-w-6xl mx-auto mb-16"
         >
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 text-center mb-6 md:mb-10">Özelliklerimiz</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-white text-center mb-6 md:mb-10">Özelliklerimiz</h2>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6">
-            <div className="bg-gray-50 backdrop-blur-sm glow-border rounded-2xl p-4 md:p-6 hover:bg-gray-100 transition-colors">
+            <div className="bg-white/5 backdrop-blur-sm glow-border rounded-2xl p-4 md:p-6 hover:bg-white/10 transition-colors">
               <div className="p-2 md:p-3 rounded-xl bg-blue-500/20 glow-border w-fit mb-3 md:mb-4">
                 <Zap className="w-5 h-5 md:w-6 md:h-6 text-blue-400" />
               </div>
-              <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-2">Anında Oluşturma</h3>
-              <p className="text-gray-700 text-sm md:text-base">
+              <h3 className="text-lg md:text-xl font-bold text-white mb-2">Anında Oluşturma</h3>
+              <p className="text-gray-300 text-sm md:text-base">
                 QR kodlarınız saniyeler içinde oluşturulur ve hemen kullanıma hazır hale gelir.
               </p>
             </div>
 
-            <div className="bg-gray-50 backdrop-blur-sm glow-border rounded-2xl p-4 md:p-6 hover:bg-gray-100 transition-colors">
+            <div className="bg-white/5 backdrop-blur-sm glow-border rounded-2xl p-4 md:p-6 hover:bg-white/10 transition-colors">
               <div className="p-2 md:p-3 rounded-xl bg-blue-500/20 glow-border w-fit mb-3 md:mb-4">
                 <Shield className="w-5 h-5 md:w-6 md:h-6 text-blue-400" />
               </div>
-              <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-2">Güvenli Paylaşım</h3>
-              <p className="text-gray-700 text-sm md:text-base">
+              <h3 className="text-lg md:text-xl font-bold text-white mb-2">Güvenli Paylaşım</h3>
+              <p className="text-gray-300 text-sm md:text-base">
                 Vercel KV ve Blob teknolojileri ile verileriniz güvenli bir şekilde saklanır.
               </p>
             </div>
 
-            <div className="bg-gray-50 backdrop-blur-sm glow-border rounded-2xl p-4 md:p-6 hover:bg-gray-100 transition-colors">
+            <div className="bg-white/5 backdrop-blur-sm glow-border rounded-2xl p-4 md:p-6 hover:bg-white/10 transition-colors">
               <div className="p-2 md:p-3 rounded-xl bg-blue-500/20 glow-border w-fit mb-3 md:mb-4">
                 <Clock className="w-5 h-5 md:w-6 md:h-6 text-blue-400" />
               </div>
-              <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-2">Süreli Paylaşım</h3>
-              <p className="text-gray-700 text-sm md:text-base">
+              <h3 className="text-lg md:text-xl font-bold text-white mb-2">Süreli Paylaşım</h3>
+              <p className="text-gray-300 text-sm md:text-base">
                 Paylaşımlarınız için geçerlilik süresi belirleyerek kontrolü elinizde tutun.
               </p>
             </div>
 
-            <div className="bg-gray-50 backdrop-blur-sm glow-border rounded-2xl p-4 md:p-6 hover:bg-gray-100 transition-colors">
+            <div className="bg-white/5 backdrop-blur-sm glow-border rounded-2xl p-4 md:p-6 hover:bg-white/10 transition-colors">
               <div className="p-2 md:p-3 rounded-xl bg-blue-500/20 glow-border w-fit mb-3 md:mb-4">
                 <Globe className="w-5 h-5 md:w-6 md:h-6 text-blue-400" />
               </div>
-              <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-2">Çoklu Format</h3>
-              <p className="text-gray-700 text-sm md:text-base">
+              <h3 className="text-lg md:text-xl font-bold text-white mb-2">Çoklu Format</h3>
+              <p className="text-gray-300 text-sm md:text-base">
                 Metin, resim, video ve dosya formatlarını destekleyen esnek yapı.
               </p>
             </div>
 
-            <div className="bg-gray-50 backdrop-blur-sm glow-border rounded-2xl p-4 md:p-6 hover:bg-gray-100 transition-colors">
+            <div className="bg-white/5 backdrop-blur-sm glow-border rounded-2xl p-4 md:p-6 hover:bg-white/10 transition-colors">
               <div className="p-2 md:p-3 rounded-xl bg-blue-500/20 glow-border w-fit mb-3 md:mb-4">
                 <Lock className="w-5 h-5 md:w-6 md:h-6 text-blue-400" />
               </div>
-              <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-2">Otomatik Temizlik</h3>
-              <p className="text-gray-700 text-sm md:text-base">
+              <h3 className="text-lg md:text-xl font-bold text-white mb-2">Otomatik Temizlik</h3>
+              <p className="text-gray-300 text-sm md:text-base">
                 Süresi dolan paylaşımlar otomatik olarak temizlenir, veri güvenliği sağlanır.
               </p>
             </div>
 
-            <div className="bg-gray-50 backdrop-blur-sm glow-border rounded-2xl p-4 md:p-6 hover:bg-gray-100 transition-colors">
+            <div className="bg-white/5 backdrop-blur-sm glow-border rounded-2xl p-4 md:p-6 hover:bg-white/10 transition-colors">
               <div className="p-2 md:p-3 rounded-xl bg-blue-500/20 glow-border w-fit mb-3 md:mb-4">
                 <QrCode className="w-5 h-5 md:w-6 md:h-6 text-blue-400" />
               </div>
-              <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-2">Modern Tasarım</h3>
-              <p className="text-gray-700 text-sm md:text-base">
+              <h3 className="text-lg md:text-xl font-bold text-white mb-2">Modern Tasarım</h3>
+              <p className="text-gray-300 text-sm md:text-base">
                 Kullanıcı dostu arayüz ve akıcı animasyonlarla mükemmel deneyim.
               </p>
             </div>
@@ -167,30 +167,30 @@ export default function AboutPage() {
           transition={{ delay: 0.6 }}
           className="max-w-4xl mx-auto"
         >
-          <div className="bg-gray-50 backdrop-blur-sm glow-border-strong rounded-2xl p-4 md:p-8">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4 md:mb-6">Teknoloji</h2>
+          <div className="bg-white/5 backdrop-blur-sm glow-border-strong rounded-2xl p-4 md:p-8">
+            <h2 className="text-2xl md:text-3xl font-bold text-white mb-4 md:mb-6">Teknoloji</h2>
             <div className="space-y-3 md:space-y-4">
               <div>
                 <h3 className="text-lg md:text-xl font-semibold text-blue-400 mb-2">Next.js 14</h3>
-                <p className="text-gray-700 text-sm md:text-base">
+                <p className="text-gray-300 text-sm md:text-base">
                   Hızlı ve modern bir web deneyimi için React tabanlı framework.
                 </p>
               </div>
               <div>
                 <h3 className="text-lg md:text-xl font-semibold text-blue-400 mb-2">Vercel KV</h3>
-                <p className="text-gray-700 text-sm md:text-base">
+                <p className="text-gray-300 text-sm md:text-base">
                   Yüksek performanslı key-value depolama ile anında veri erişimi.
                 </p>
               </div>
               <div>
                 <h3 className="text-lg md:text-xl font-semibold text-blue-400 mb-2">Vercel Blob</h3>
-                <p className="text-gray-700 text-sm md:text-base">
+                <p className="text-gray-300 text-sm md:text-base">
                   Büyük dosyalar için güvenli ve ölçeklenebilir depolama çözümü.
                 </p>
               </div>
               <div>
                 <h3 className="text-lg md:text-xl font-semibold text-blue-400 mb-2">Framer Motion</h3>
-                <p className="text-gray-700 text-sm md:text-base">
+                <p className="text-gray-300 text-sm md:text-base">
                   Akıcı animasyonlar ve etkileşimli kullanıcı deneyimi.
                 </p>
               </div>

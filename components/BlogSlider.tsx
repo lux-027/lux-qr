@@ -177,10 +177,10 @@ export default function BlogSlider() {
         className="card-premium p-8 mb-16"
       >
         <div className="animate-pulse space-y-4">
-          <div className="h-8 bg-gray-200 rounded-2xl w-1/3"></div>
+          <div className="h-8 bg-white/15 rounded-2xl w-1/3"></div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="h-64 bg-gray-100 rounded-2xl"></div>
+              <div key={i} className="h-64 bg-white/10 rounded-2xl"></div>
             ))}
           </div>
         </div>
@@ -206,13 +206,13 @@ export default function BlogSlider() {
             <FileText className="w-5 h-5 text-white" />
           </div>
           <div>
-            <h2 className="text-xl font-bold text-gray-900">Son Blog Yazıları</h2>
-            <p className="text-gray-600 text-sm">En son güncellemeler ve rehberler</p>
+            <h2 className="text-xl font-bold text-white">Son Blog Yazıları</h2>
+            <p className="text-gray-400 text-sm">En son güncellemeler ve rehberler</p>
           </div>
         </div>
         <Link 
           href="/blog" 
-          className="flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 bg-gray-50 hover:bg-gray-100 border border-gray-200 hover:border-blue-500/30 rounded-xl text-blue-600 hover:text-blue-700 transition-all duration-300 text-xs md:text-sm font-medium whitespace-nowrap"
+          className="flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-blue-500/30 rounded-xl text-blue-400 hover:text-blue-300 transition-all duration-300 text-xs md:text-sm font-medium whitespace-nowrap"
         >
           Tümünü Gör
           <ArrowRight className="w-4 h-4" />
@@ -241,7 +241,7 @@ export default function BlogSlider() {
               className="flex-shrink-0 w-full md:w-[calc(50%-8px)] lg:w-[calc(33.333%-11px)] xl:w-[calc(33.333%-11px)] snap-center"
             >
               <Link href={`/blog/${blog.slug}`}>
-                <div className="group/card bg-gray-50 backdrop-blur-sm border border-gray-200 hover:border-blue-500/30 rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-blue-500/10 hover:-translate-y-1 h-full flex flex-col">
+                <div className="group/card bg-white/5 backdrop-blur-sm border border-white/10 hover:border-blue-500/30 rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-blue-500/10 hover:-translate-y-1 h-full flex flex-col">
                   {blog.mainImage && (
                     <div className="relative h-48 overflow-hidden flex-shrink-0">
                       <Image
@@ -261,18 +261,18 @@ export default function BlogSlider() {
                   )}
                   
                   <div className="p-5 flex-1 flex flex-col">
-                    <h3 className="text-base font-bold text-gray-900 mb-2 line-clamp-2 leading-snug group-hover/card:text-blue-400 transition-colors">
+                    <h3 className="text-base font-bold text-white mb-2 line-clamp-2 leading-snug group-hover/card:text-blue-400 transition-colors">
                       {blog.title}
                     </h3>
-                    <p className="text-gray-600 text-sm mb-4 line-clamp-2 leading-relaxed flex-1">
+                    <p className="text-gray-400 text-sm mb-4 line-clamp-2 leading-relaxed flex-1">
                       {blog.description}
                     </p>
-                    <div className="flex items-center justify-between pt-3 border-t border-gray-200">
-                      <div className="flex items-center gap-2 text-xs text-gray-600">
+                    <div className="flex items-center justify-between pt-3 border-t border-white/10">
+                      <div className="flex items-center gap-2 text-xs text-gray-400">
                         <Clock className="w-3.5 h-3.5" />
                         {format(new Date(blog.createdAt), 'dd MMM yyyy', { locale: tr })}
                       </div>
-                      <div className="flex items-center gap-2 text-blue-600 text-sm font-medium group-hover/card:gap-3 transition-all">
+                      <div className="flex items-center gap-2 text-blue-400 text-sm font-medium group-hover/card:gap-3 transition-all">
                         <span>Devamını Oku</span>
                         <ArrowRight className="w-4 h-4" />
                       </div>
@@ -290,21 +290,21 @@ export default function BlogSlider() {
         <button
           onClick={() => scroll('left')}
           aria-label="Önceki"
-          className="w-8 h-8 rounded-full bg-gray-50 hover:bg-gray-100 border border-gray-200 hover:border-blue-500/30 flex items-center justify-center text-gray-900 transition-all"
+          className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-blue-500/30 flex items-center justify-center text-white transition-all"
         >
           <ChevronLeft className="w-4 h-4" />
         </button>
 
         <div className="flex items-center gap-3">
-          <span className="text-gray-900 font-semibold">{activeDot + 1}</span>
-          <span className="text-gray-600">/</span>
-          <span className="text-gray-600">{getTotalPages()}</span>
+          <span className="text-white font-semibold">{activeDot + 1}</span>
+          <span className="text-gray-400">/</span>
+          <span className="text-gray-400">{getTotalPages()}</span>
         </div>
 
         <button
           onClick={() => scroll('right')}
           aria-label="Sonraki"
-          className="w-8 h-8 rounded-full bg-gray-50 hover:bg-gray-100 border border-gray-200 hover:border-blue-500/30 flex items-center justify-center text-gray-900 transition-all"
+          className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-blue-500/30 flex items-center justify-center text-white transition-all"
         >
           <ChevronRight className="w-4 h-4" />
         </button>

@@ -1,6 +1,6 @@
 {
-  "name": "LuxQr - Ücretsiz QR Kod Oluşturucu",
-  "short_name": "LuxQr",
+  "name": "NedQr - Ücretsiz QR Kod Oluşturucu",
+  "short_name": "NedQr",
   "description": "Türkiye'nin en gelişmiş QR kod oluşturucu. Metin, resim, video, belge, WiFi, kartvizit, sosyal medya ve ses dosyaları için ücretsiz QR kod oluşturun.",
   "start_url": "/",
   "display": "standalone",

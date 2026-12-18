@@ -27,14 +27,14 @@ export default function Loader({
       role="status"
       aria-live="polite"
     >
-      <Loader2 className={`${sizeClasses[size]} text-indigo-600 animate-spin`} />
-      {text && <span className="text-sm text-gray-600 font-medium">{text}</span>}
+      <Loader2 className={`${sizeClasses[size]} text-indigo-400 animate-spin`} />
+      {text && <span className="text-sm text-gray-400 font-medium">{text}</span>}
     </div>
   );
 
   if (fullScreen) {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-white/80 backdrop-blur-sm">
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#262626]/80 backdrop-blur-sm">
         {content}
       </div>
     );

@@ -1,22 +1,22 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Sıkça Sorulan Sorular | LuxQr',
-  description: 'LuxQr QR kod oluşturucu hakkında merak edilen tüm soruların yanıtları. Ücretsiz QR kod oluşturma, kullanım ve güvenlik bilgileri.',
-  keywords: ['luxqr sss', 'sıkça sorulan sorular', 'qr kod nasıl oluşturulur', 'qr kod destek'],
+  title: 'Sıkça Sorulan Sorular | NedQr',
+  description: 'NedQr QR kod oluşturucu hakkında merak edilen tüm soruların yanıtları. Ücretsiz QR kod oluşturma, kullanım ve güvenlik bilgileri.',
+  keywords: ['nedqr sss', 'sıkça sorulan sorular', 'qr kod nasıl oluşturulur', 'qr kod destek'],
   openGraph: {
-    title: 'Sıkça Sorulan Sorular | LuxQr',
-    description: 'LuxQr QR kod oluşturucu hakkında merak edilen tüm soruların yanıtları.',
+    title: 'Sıkça Sorulan Sorular | NedQr',
+    description: 'NedQr QR kod oluşturucu hakkında merak edilen tüm soruların yanıtları.',
     url: 'https://luxqrpro.site/faq',
-    siteName: 'LuxQr',
+    siteName: 'NedQr',
     locale: 'tr_TR',
     type: 'website',
     images: '/favicon.svg',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Sıkça Sorulan Sorular | LuxQr',
-    description: 'LuxQr QR kod oluşturucu hakkında merak edilen tüm soruların yanıtları.',
+    title: 'Sıkça Sorulan Sorular | NedQr',
+    description: 'NedQr QR kod oluşturucu hakkında merak edilen tüm soruların yanıtları.',
     images: '/favicon.svg',
   },
 };

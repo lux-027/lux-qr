@@ -80,7 +80,7 @@ export default function MenuPage({ params }: { params: { id: string } }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
+      <div className="min-h-screen bg-[#262626] flex items-center justify-center">
         <div className="w-8 h-8 border-2 border-orange-500/30 border-t-orange-500 rounded-full animate-spin" />
       </div>
     );
@@ -88,8 +88,8 @@ export default function MenuPage({ params }: { params: { id: string } }) {
 
   if (error || !pl) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
-        <p className="text-gray-600">{error || 'Menü yüklenemedi.'}</p>
+      <div className="min-h-screen bg-[#262626] flex items-center justify-center">
+        <p className="text-gray-400">{error || 'Menü yüklenemedi.'}</p>
       </div>
     );
   }
@@ -158,7 +158,7 @@ export default function MenuPage({ params }: { params: { id: string } }) {
   };
 
   const shareMenuUrl = pl ? `${window.location.origin}/menu/${params.id}` : '';
-  const shareTitle = pl ? `${pl.brandName || 'LuxQr'} Menü` : 'LuxQr Menü';
+  const shareTitle = pl ? `${pl.brandName || 'NedQr'} Menü` : 'NedQr Menü';
   const shareText = pl ? `${pl.brandName || 'Menü'}'yu görüntülemek için tıklayın.` : 'Menüyü görüntülemek için tıklayın.';
 
   const copyShareUrl = async () => {
@@ -196,7 +196,7 @@ export default function MenuPage({ params }: { params: { id: string } }) {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 text-gray-900 pb-24">
+    <div className="min-h-screen bg-[#1b1b1b] text-white pb-24">
 
       {/* Sidebar Overlay */}
       <AnimatePresence>
@@ -214,10 +214,10 @@ export default function MenuPage({ params }: { params: { id: string } }) {
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ type: 'spring', damping: 28, stiffness: 260 }}
-              className="fixed left-0 top-0 h-full w-80 bg-white z-50 flex flex-col shadow-2xl"
+              className="fixed left-0 top-0 h-full w-80 bg-[#262626] z-50 flex flex-col shadow-lg"
             >
               {/* Sidebar Header */}
-              <div className="relative bg-slate-900 text-white px-6 pt-8 pb-6">
+              <div className="relative bg-[#262626] text-white px-6 pt-8 pb-6">
                 <button
                   onClick={() => setSidebarOpen(false)}
                   className="absolute top-3 right-3 z-20 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all"
@@ -229,12 +229,12 @@ export default function MenuPage({ params }: { params: { id: string } }) {
                     <img
                       src={pl.logoUrl}
                       alt={pl.brandName}
-                      className="w-16 h-16 rounded-2xl object-cover border-2 border-white/10 shadow-xl flex-shrink-0"
+                      className="w-16 h-16 rounded-lg object-cover border-2 border-white/10 shadow-xl flex-shrink-0"
                       onError={handleImgError}
                     />
                   ) : (
-                    <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center shadow-xl flex-shrink-0">
-                      <ShoppingBag className="w-8 h-8 text-gray-900" />
+                    <div className="w-16 h-16 rounded-lg bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center shadow-xl flex-shrink-0">
+                      <ShoppingBag className="w-8 h-8 text-white" />
                     </div>
                   )}
                   <div className="min-w-0">
@@ -245,14 +245,14 @@ export default function MenuPage({ params }: { params: { id: string } }) {
               </div>
 
               {/* Body */}
-              <div className="flex-1 overflow-y-auto bg-gray-50 p-4 space-y-3">
+              <div className="flex-1 overflow-y-auto bg-white/[0.04] p-4 space-y-3">
                 {/* Ana Sayfa */}
                 <button
                   onClick={goHome}
-                  className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-left transition-all ${
+                  className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-lg text-left transition-all ${
                     view === 'home'
                       ? 'bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-lg shadow-orange-500/30 hover:from-orange-600 hover:to-amber-600'
-                      : 'bg-white border border-gray-200 text-gray-800 shadow-md hover:border-orange-300 hover:text-orange-600 hover:shadow-lg'
+                      : 'bg-[#262626] border border-white/10 text-gray-100 shadow-md hover:border-orange-300 hover:text-orange-400 hover:shadow-lg'
                   }`}
                 >
                   <Home className={`w-5 h-5 flex-shrink-0 ${view === 'home' ? 'text-white' : 'text-orange-500'}`} />
@@ -262,7 +262,7 @@ export default function MenuPage({ params }: { params: { id: string } }) {
                 {/* Categories */}
                 <div>
                   <div className="px-1 pt-1 pb-3 mb-2 text-center">
-                    <p className="text-sm font-black text-gray-900 uppercase tracking-wider mb-2">Kategoriler</p>
+                    <p className="text-sm font-black text-white uppercase tracking-wider mb-2">Kategoriler</p>
                     <div className="flex justify-center">
                       <div className="w-20 h-0.5 rounded-full bg-gradient-to-r from-transparent via-orange-500 to-transparent" />
                     </div>
@@ -274,24 +274,24 @@ export default function MenuPage({ params }: { params: { id: string } }) {
                         <button
                           key={cat.id}
                           onClick={() => openCategory(cat)}
-                          className={`group w-full flex items-center gap-4 px-4 py-3.5 rounded-2xl text-left transition-all border ${
+                          className={`group w-full flex items-center gap-4 px-4 py-3.5 rounded-lg text-left transition-all border ${
                             active
                               ? 'bg-gradient-to-r from-orange-500 to-amber-500 border-transparent shadow-md shadow-orange-500/20'
-                              : 'bg-white border-gray-100 hover:border-orange-200 hover:shadow-sm hover:bg-orange-50/30'
+                              : 'bg-[#262626] border-white/[0.08] hover:border-orange-500/30 hover:shadow-sm hover:bg-orange-500/10'
                           }`}
                         >
                           {cat.imageUrl ? (
                             <img src={cat.imageUrl} alt={cat.name} className="w-12 h-12 rounded-xl object-cover flex-shrink-0 shadow-sm" onError={handleImgError} />
                           ) : (
-                            <div className={`w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 ${active ? 'bg-white/20' : 'bg-orange-50'}`}>
+                            <div className={`w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 ${active ? 'bg-white/20' : 'bg-orange-500/10'}`}>
                               <ShoppingBag className={`w-6 h-6 ${active ? 'text-white' : 'text-orange-500'}`} />
                             </div>
                           )}
                           <div className="flex-1 min-w-0">
-                            <p className={`font-bold text-sm truncate ${active ? 'text-white' : 'text-gray-900'}`}>
+                            <p className={`font-bold text-sm truncate ${active ? 'text-white' : 'text-white'}`}>
                               {cat.name}
                             </p>
-                            <p className={`text-xs ${active ? 'text-white/80' : 'text-gray-500'}`}>
+                            <p className={`text-xs ${active ? 'text-white/80' : 'text-gray-400'}`}>
                               {cat.items.length} ürün
                             </p>
                           </div>
@@ -304,31 +304,31 @@ export default function MenuPage({ params }: { params: { id: string } }) {
 
                 {/* Contact snippet */}
                 {(pl.phone || pl.address) && (
-                  <div className="bg-gradient-to-br from-gray-50 to-white rounded-2xl p-4 border border-gray-100 shadow-sm">
+                  <div className="bg-gradient-to-br from-gray-50 to-[#2b2b2b] rounded-lg p-4 border border-white/[0.08] shadow-sm">
                     <div className="flex items-center gap-2 mb-3">
                       <div className="p-1.5 rounded-lg bg-gradient-to-br from-blue-500 to-purple-500">
                         <Info className="w-3.5 h-3.5 text-white" />
                       </div>
-                      <p className="text-xs font-bold text-gray-900 uppercase tracking-wider">Hakkımızda</p>
+                      <p className="text-xs font-bold text-white uppercase tracking-wider">Hakkımızda</p>
                     </div>
                     <div className="space-y-3">
                       {pl.phone && (
                         <a
                           href={`tel:${pl.phone}`}
-                          className="flex items-center gap-3 p-2.5 -mx-2 rounded-xl bg-white border border-gray-100 text-sm font-semibold text-gray-800 hover:border-orange-300 hover:text-orange-600 transition-all shadow-sm"
+                          className="flex items-center gap-3 p-2.5 -mx-2 rounded-xl bg-[#262626] border border-white/[0.08] text-sm font-semibold text-gray-100 hover:border-orange-300 hover:text-orange-400 transition-all shadow-sm"
                         >
-                          <div className="w-8 h-8 rounded-lg bg-orange-50 flex items-center justify-center flex-shrink-0">
+                          <div className="w-8 h-8 rounded-lg bg-orange-500/10 flex items-center justify-center flex-shrink-0">
                             <Phone className="w-4 h-4 text-orange-500" />
                           </div>
                           {pl.phone}
                         </a>
                       )}
                       {pl.address && (
-                        <div className="flex items-start gap-3 p-2.5 -mx-2 rounded-xl bg-white border border-gray-100 shadow-sm">
-                          <div className="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center flex-shrink-0 flex-shrink-0">
+                        <div className="flex items-start gap-3 p-2.5 -mx-2 rounded-xl bg-[#262626] border border-white/[0.08] shadow-sm">
+                          <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center flex-shrink-0 flex-shrink-0">
                             <MapPin className="w-4 h-4 text-emerald-500" />
                           </div>
-                          <p className="text-sm font-medium text-gray-700 leading-snug line-clamp-2">
+                          <p className="text-sm font-medium text-gray-300 leading-snug line-clamp-2">
                             {pl.address}{pl.city ? `, ${pl.city}` : ''}
                           </p>
                         </div>
@@ -343,27 +343,27 @@ export default function MenuPage({ params }: { params: { id: string } }) {
       </AnimatePresence>
 
       {/* Top Bar */}
-      <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-gray-200 shadow-sm">
+      <header className="sticky top-0 z-40 bg-[#262626]/90 backdrop-blur-xl border-b border-white/10 shadow-sm">
         <div className="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
             {view === 'category' ? (
               <button
                 onClick={goHome}
-                className="flex items-center gap-1.5 text-gray-600 hover:text-gray-900 transition-all"
+                className="flex items-center gap-1.5 text-gray-400 hover:text-white transition-all"
               >
                 <ArrowLeft className="w-5 h-5" />
               </button>
             ) : null}
             <button onClick={() => setSidebarOpen(true)} onMouseDown={(e) => e.preventDefault()}>
               {pl.logoUrl ? (
-                <img src={pl.logoUrl} alt={pl.brandName} className="w-8 h-8 rounded-lg object-cover border border-gray-100" onError={handleImgError} />
+                <img src={pl.logoUrl} alt={pl.brandName} className="w-8 h-8 rounded-lg object-cover border border-white/[0.08]" onError={handleImgError} />
               ) : (
                 <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center">
-                  <ShoppingBag className="w-4 h-4 text-gray-900" />
+                  <ShoppingBag className="w-4 h-4 text-white" />
                 </div>
               )}
             </button>
-            <span className="text-gray-900 font-bold text-sm truncate max-w-[160px]">
+            <span className="text-white font-bold text-sm truncate max-w-[160px]">
               {view === 'category' && selectedCat ? selectedCat.name : pl.brandName}
             </span>
           </div>
@@ -371,7 +371,7 @@ export default function MenuPage({ params }: { params: { id: string } }) {
           <div className="flex items-center gap-2">
             <button
               onClick={() => setShareModalOpen(true)}
-              className="p-2.5 bg-white border border-gray-200 text-gray-600 rounded-xl shadow-sm hover:text-orange-600 hover:border-orange-300 transition-all"
+              className="p-2.5 bg-[#262626] border border-white/10 text-gray-400 rounded-xl shadow-sm hover:text-orange-400 hover:border-orange-300 transition-all"
               title="Menüyü Paylaş"
             >
               <Share2 className="w-5 h-5" />
@@ -412,12 +412,12 @@ export default function MenuPage({ params }: { params: { id: string } }) {
                 <img
                   src={pl.logoUrl}
                   alt={pl.brandName}
-                  className="w-24 h-24 rounded-3xl object-cover border-4 border-white/10 shadow-2xl"
+                  className="w-24 h-24 rounded-xl object-cover border-4 border-white/10 shadow-lg"
                   onError={handleImgError}
                 />
               ) : (
-                <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center shadow-2xl">
-                  <ShoppingBag className="w-12 h-12 text-gray-900" />
+                <div className="w-24 h-24 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center shadow-lg">
+                  <ShoppingBag className="w-12 h-12 text-white" />
                 </div>
               )}
             </div>
@@ -447,13 +447,13 @@ export default function MenuPage({ params }: { params: { id: string } }) {
 
       {/* Sticky Category Chips */}
       {view === 'home' && pl.categories.length > 0 && (
-        <div className="sticky top-[60px] z-30 bg-white border-b border-gray-200 shadow-sm">
+        <div className="sticky top-[60px] z-30 bg-[#262626] border-b border-white/10 shadow-sm">
           <div className="max-w-2xl mx-auto px-4 py-3 flex gap-2 overflow-x-auto scrollbar-hide scroll-smooth snap-x snap-mandatory">
             {pl.categories.map((cat) => (
               <button
                 key={cat.id}
                 onClick={() => openCategory(cat)}
-                className="flex-shrink-0 snap-start inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-50 hover:bg-orange-50 border border-gray-200 hover:border-orange-200 text-gray-700 hover:text-orange-600 text-xs font-semibold transition-all"
+                className="flex-shrink-0 snap-start inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] hover:bg-orange-500/10 border border-white/10 hover:border-orange-500/30 text-gray-300 hover:text-orange-400 text-xs font-semibold transition-all"
               >
                 {cat.imageUrl && <img src={cat.imageUrl} alt={cat.name} className="w-5 h-5 rounded-full object-cover" onError={handleImgError} />}
                 {cat.name}
@@ -480,13 +480,13 @@ export default function MenuPage({ params }: { params: { id: string } }) {
             {/* Featured Section */}
             {featured.length > 0 && (
               <section id="menu">
-                <div className="bg-white rounded-3xl p-5 shadow-xl border border-gray-200/80">
+                <div className="bg-[#262626] rounded-xl p-5 shadow-xl border border-white/10">
                   <div className="flex items-center gap-2 mb-4">
                     <div className="p-1.5 rounded-lg bg-gradient-to-br from-orange-500 to-amber-500 shadow-md shadow-orange-500/20">
                       <Sparkles className="w-4 h-4 text-white" />
                     </div>
-                    <h2 className="text-sm font-bold text-gray-900 uppercase tracking-wider">Öne Çıkanlar</h2>
-                    <span className="ml-auto text-[10px] font-semibold text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full">
+                    <h2 className="text-sm font-bold text-white uppercase tracking-wider">Öne Çıkanlar</h2>
+                    <span className="ml-auto text-[10px] font-semibold text-gray-400 bg-white/10 px-2 py-0.5 rounded-full">
                       {featured.length} ürün
                     </span>
                   </div>
@@ -500,7 +500,7 @@ export default function MenuPage({ params }: { params: { id: string } }) {
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: i * 0.06 }}
                           onClick={() => setSelectedItem(item)}
-                          className="flex-shrink-0 w-[calc(50%-6px)] snap-start text-left bg-white hover:bg-gray-50 border border-gray-200 hover:border-orange-300 rounded-2xl overflow-hidden transition-all duration-300 shadow-lg hover:shadow-2xl hover:-translate-y-1"
+                          className="flex-shrink-0 w-[calc(50%-6px)] snap-start text-left bg-[#262626] hover:bg-white/[0.04] border border-white/10 hover:border-orange-300 rounded-lg overflow-hidden transition-all duration-300 shadow-lg hover:shadow-lg hover:-translate-y-1"
                         >
                           {item.imageUrl && (
                             <img src={item.imageUrl} alt={item.name} className="w-full h-36 object-cover" onError={handleImgError} />
@@ -509,21 +509,21 @@ export default function MenuPage({ params }: { params: { id: string } }) {
                             <p className="text-[10px] font-bold uppercase tracking-wider text-orange-500/90 mb-1.5">
                               {item.categoryName}
                             </p>
-                            <p className="text-gray-900 font-bold text-sm mb-1 leading-tight">{item.name}</p>
+                            <p className="text-white font-bold text-sm mb-1 leading-tight">{item.name}</p>
                             {item.description && (
-                              <p className="text-gray-600 text-xs mb-2 line-clamp-2 leading-relaxed">{item.description}</p>
+                              <p className="text-gray-400 text-xs mb-2 line-clamp-2 leading-relaxed">{item.description}</p>
                             )}
                             <div className="flex items-center gap-2 flex-wrap">
                               {discountedPrice ? (
                                 <>
                                   <span className="text-gray-400 text-xs line-through">{formatPrice(item.price)}</span>
-                                  <span className="inline-block bg-orange-50 text-orange-600 text-xs font-bold px-2 py-1 rounded-full">
+                                  <span className="inline-block bg-orange-500/10 text-orange-400 text-xs font-bold px-2 py-1 rounded-full">
                                     {formatPrice(discountedPrice)}
                                   </span>
                                   <span className="text-[10px] font-bold text-red-500">%{item.discount}</span>
                                 </>
                               ) : (
-                                <span className="inline-block bg-orange-50 text-orange-600 text-xs font-bold px-2 py-1 rounded-full">
+                                <span className="inline-block bg-orange-500/10 text-orange-400 text-xs font-bold px-2 py-1 rounded-full">
                                   {formatPrice(item.price)}
                                 </span>
                               )}
@@ -539,13 +539,13 @@ export default function MenuPage({ params }: { params: { id: string } }) {
 
             {/* Category Cards */}
             <section>
-              <div className="bg-white rounded-3xl p-5 shadow-xl border border-gray-200/80">
+              <div className="bg-[#262626] rounded-xl p-5 shadow-xl border border-white/10">
                 <div className="flex items-center gap-2 mb-4">
                   <div className="p-1.5 rounded-lg bg-gradient-to-br from-blue-500 to-purple-500 shadow-md shadow-blue-500/20">
                     <LayoutGrid className="w-4 h-4 text-white" />
                   </div>
-                  <h2 className="text-sm font-bold text-gray-900 uppercase tracking-wider">Kategoriler</h2>
-                  <span className="ml-auto text-[10px] font-semibold text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full">
+                  <h2 className="text-sm font-bold text-white uppercase tracking-wider">Kategoriler</h2>
+                  <span className="ml-auto text-[10px] font-semibold text-gray-400 bg-white/10 px-2 py-0.5 rounded-full">
                     {pl.categories.length} kategori
                   </span>
                 </div>
@@ -557,7 +557,7 @@ export default function MenuPage({ params }: { params: { id: string } }) {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.1 + i * 0.05 }}
                       onClick={() => openCategory(cat)}
-                      className="group relative overflow-hidden rounded-2xl aspect-[4/3] bg-gray-100 text-left shadow-md hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 ring-1 ring-black/5 hover:ring-orange-300/60"
+                      className="group relative overflow-hidden rounded-lg aspect-[4/3] bg-white/10 text-left shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-300 ring-1 ring-black/5 hover:ring-orange-300/60"
                     >
                       {cat.imageUrl ? (
                         <img
@@ -567,7 +567,7 @@ export default function MenuPage({ params }: { params: { id: string } }) {
                           onError={handleImgError}
                         />
                       ) : (
-                        <div className="absolute inset-0 bg-gradient-to-br from-orange-100 to-amber-50" />
+                        <div className="absolute inset-0 bg-gradient-to-br from-orange-500/20 to-amber-500/15" />
                       )}
                       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                       <div className="absolute bottom-0 left-0 right-0 p-3">
@@ -585,7 +585,7 @@ export default function MenuPage({ params }: { params: { id: string } }) {
                 {pl.categories.length > 4 && (
                   <button
                     onClick={() => setShowAllCategories((s) => !s)}
-                    className="w-full mt-3 py-2.5 rounded-2xl bg-gray-50 text-sm font-semibold text-gray-600 hover:bg-gray-100 transition-colors border border-gray-100"
+                    className="w-full mt-3 py-2.5 rounded-lg bg-white/[0.04] text-sm font-semibold text-gray-400 hover:bg-white/10 transition-colors border border-white/[0.08]"
                   >
                     {showAllCategories ? 'Daha Az Göster' : `+${pl.categories.length - 4} Kategori Daha`}
                   </button>
@@ -596,15 +596,15 @@ export default function MenuPage({ params }: { params: { id: string } }) {
             {/* Location */}
             {pl.address && (
               <section id="location">
-                <div className="bg-white rounded-3xl p-5 shadow-xl border border-gray-200/80 overflow-hidden">
+                <div className="bg-[#262626] rounded-xl p-5 shadow-xl border border-white/10 overflow-hidden">
                   <div className="flex items-center gap-2 mb-4">
                     <div className="p-1.5 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-500 shadow-md shadow-emerald-500/20">
                       <MapPin className="w-4 h-4 text-white" />
                     </div>
-                    <h2 className="text-sm font-bold text-gray-900 uppercase tracking-wider">Konum</h2>
+                    <h2 className="text-sm font-bold text-white uppercase tracking-wider">Konum</h2>
                   </div>
 
-                  <div className="relative w-full aspect-video rounded-2xl overflow-hidden border border-gray-200 shadow-inner bg-gray-100 mb-4">
+                  <div className="relative w-full aspect-video rounded-lg overflow-hidden border border-white/10 shadow-inner bg-white/10 mb-4">
                     <iframe
                       title="Konum Haritası"
                       src={`https://maps.google.com/maps?q=${encodeURIComponent(
@@ -618,7 +618,7 @@ export default function MenuPage({ params }: { params: { id: string } }) {
 
                   <div className="flex items-start gap-3 mb-4">
                     <MapPin className="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0" />
-                    <p className="text-gray-700 text-sm leading-relaxed">
+                    <p className="text-gray-300 text-sm leading-relaxed">
                       {pl.address}{pl.city ? `, ${pl.city}` : ''}
                     </p>
                   </div>
@@ -632,7 +632,7 @@ export default function MenuPage({ params }: { params: { id: string } }) {
                     }
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-semibold py-3.5 rounded-2xl transition-all hover:scale-[1.02] shadow-lg shadow-emerald-500/25"
+                    className="flex items-center justify-center gap-2 w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-semibold py-3.5 rounded-lg transition-all hover:scale-[1.02] shadow-lg shadow-emerald-500/25"
                   >
                     <Navigation className="w-5 h-5" />
                     Haritada Aç
@@ -643,7 +643,7 @@ export default function MenuPage({ params }: { params: { id: string } }) {
 
             {/* QR Menu Benefits */}
             <section>
-              <div className="relative overflow-hidden bg-gradient-to-br from-indigo-600 via-purple-600 to-fuchsia-500 rounded-3xl p-4 sm:p-5 text-white shadow-xl">
+              <div className="relative overflow-hidden bg-gradient-to-br from-indigo-600 via-purple-600 to-fuchsia-500 rounded-xl p-4 sm:p-5 text-white shadow-xl">
                 <div className="absolute -top-12 -right-12 w-40 h-40 bg-white/10 rounded-full blur-3xl" />
                 <div className="absolute -bottom-12 -left-12 w-40 h-40 bg-indigo-400/20 rounded-full blur-3xl" />
 
@@ -676,7 +676,7 @@ export default function MenuPage({ params }: { params: { id: string } }) {
                   <div className="w-20 h-20 sm:w-32 sm:h-32 flex-shrink-0 flex items-center justify-center">
                     <div className="relative w-full h-full">
                       <div className="absolute inset-0 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full blur-2xl opacity-30" />
-                      <svg viewBox="0 0 200 200" className="relative w-full h-full drop-shadow-2xl">
+                      <svg viewBox="0 0 200 200" className="relative w-full h-full drop-shadow-lg">
                         <defs>
                           <linearGradient id="qrGrad" x1="0" y1="0" x2="1" y2="1">
                             <stop offset="0%" stopColor="#6366f1" />
@@ -703,10 +703,10 @@ export default function MenuPage({ params }: { params: { id: string } }) {
 
             {/* Target sectors */}
             <section>
-              <div className="bg-white rounded-3xl p-5 shadow-xl border border-gray-200/80 overflow-hidden">
+              <div className="bg-[#262626] rounded-xl p-5 shadow-xl border border-white/10 overflow-hidden">
                 <div className="flex items-center gap-2 mb-4">
-                  <Users className="w-4 h-4 text-gray-700" />
-                  <h2 className="text-sm font-bold text-gray-900 uppercase tracking-wider">Kimler Bizimle Çalışıyor?</h2>
+                  <Users className="w-4 h-4 text-gray-300" />
+                  <h2 className="text-sm font-bold text-white uppercase tracking-wider">Kimler Bizimle Çalışıyor?</h2>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   {[
@@ -719,12 +719,12 @@ export default function MenuPage({ params }: { params: { id: string } }) {
                   ].map(({ label, icon: Icon, color, shadow }) => (
                     <div
                       key={label}
-                      className="group flex items-center gap-3 rounded-2xl bg-white border border-gray-100 p-3 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all"
+                      className="group flex items-center gap-3 rounded-lg bg-[#262626] border border-white/[0.08] p-3 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all"
                     >
                       <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${color} text-white shadow-lg ${shadow} flex items-center justify-center transform -rotate-3 group-hover:rotate-0 transition-transform`}>
                         <Icon className="w-4 h-4" />
                       </div>
-                      <span className="text-sm font-semibold text-gray-800">{label}</span>
+                      <span className="text-sm font-semibold text-gray-100">{label}</span>
                     </div>
                   ))}
                 </div>
@@ -734,40 +734,40 @@ export default function MenuPage({ params }: { params: { id: string } }) {
             {/* About / Contact */}
             {(pl.brandDescription || pl.phone || pl.instagram || pl.website) && (
               <section id="about">
-                <div className="bg-white rounded-3xl p-5 shadow-xl border border-gray-200/80 overflow-hidden">
+                <div className="bg-[#262626] rounded-xl p-5 shadow-xl border border-white/10 overflow-hidden">
                   <div className="flex items-center gap-2 mb-4">
-                    <Info className="w-4 h-4 text-gray-700" />
-                    <h2 className="text-sm font-bold text-gray-900 uppercase tracking-wider">Hakkımızda</h2>
+                    <Info className="w-4 h-4 text-gray-300" />
+                    <h2 className="text-sm font-bold text-white uppercase tracking-wider">Hakkımızda</h2>
                   </div>
 
                   {/* User brand card (gray glass) */}
-                  <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-gray-50/90 to-white/80 backdrop-blur border border-gray-100 shadow-sm p-4 mb-4">
+                  <div className="relative overflow-hidden rounded-lg bg-gradient-to-br from-gray-50/90 to-white/80 backdrop-blur border border-white/[0.08] shadow-sm p-4 mb-4">
                     <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-400 to-amber-500" />
                     <div className="flex items-center gap-3 mb-3">
                       {pl.logoUrl ? (
                         <img
                           src={pl.logoUrl}
                           alt={pl.brandName}
-                          className="w-12 h-12 rounded-xl object-cover border border-gray-100 shadow-sm"
+                          className="w-12 h-12 rounded-xl object-cover border border-white/[0.08] shadow-sm"
                           onError={handleImgError}
                         />
                       ) : (
                         <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center shadow-sm">
-                          <ShoppingBag className="w-6 h-6 text-gray-900" />
+                          <ShoppingBag className="w-6 h-6 text-white" />
                         </div>
                       )}
                       <div>
-                        <p className="font-bold text-gray-900">{pl.brandName}</p>
+                        <p className="font-bold text-white">{pl.brandName}</p>
                         <p className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider">İşletme</p>
                       </div>
                     </div>
 
                     {pl.brandDescription && (
-                      <p className="text-sm text-gray-600 leading-relaxed mb-3">{pl.brandDescription}</p>
+                      <p className="text-sm text-gray-400 leading-relaxed mb-3">{pl.brandDescription}</p>
                     )}
                     <div className="space-y-2">
                       {pl.phone && (
-                        <a href={`tel:${pl.phone}`} className="flex items-center gap-2.5 text-sm font-medium text-gray-600 hover:text-orange-600 transition-colors bg-white/60 rounded-xl px-3 py-2">
+                        <a href={`tel:${pl.phone}`} className="flex items-center gap-2.5 text-sm font-medium text-gray-400 hover:text-orange-400 transition-colors bg-[#262626]/60 rounded-xl px-3 py-2">
                           <Phone className="w-4 h-4 text-orange-500" /> {pl.phone}
                         </a>
                       )}
@@ -780,7 +780,7 @@ export default function MenuPage({ params }: { params: { id: string } }) {
                           }
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-2.5 text-sm font-medium text-gray-600 hover:text-orange-600 transition-colors bg-white/60 rounded-xl px-3 py-2"
+                          className="flex items-center gap-2.5 text-sm font-medium text-gray-400 hover:text-orange-400 transition-colors bg-[#262626]/60 rounded-xl px-3 py-2"
                         >
                           <ExternalLink className="w-4 h-4 text-orange-500" /> Instagram
                         </a>
@@ -790,7 +790,7 @@ export default function MenuPage({ params }: { params: { id: string } }) {
                           href={pl.website.startsWith('http') ? pl.website : `https://${pl.website}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-2.5 text-sm font-medium text-gray-600 hover:text-orange-600 transition-colors bg-white/60 rounded-xl px-3 py-2"
+                          className="flex items-center gap-2.5 text-sm font-medium text-gray-400 hover:text-orange-400 transition-colors bg-[#262626]/60 rounded-xl px-3 py-2"
                         >
                           <Globe className="w-4 h-4 text-orange-500" /> Web Sitesi
                         </a>
@@ -800,28 +800,28 @@ export default function MenuPage({ params }: { params: { id: string } }) {
 
                   {/* Collaboration banner */}
                   <div className="flex items-center justify-center mb-4">
-                    <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gray-50 border border-gray-100 shadow-sm">
+                    <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] shadow-sm">
                       <Handshake className="w-4 h-4 text-orange-500" />
-                      <span className="text-xs font-bold uppercase tracking-wider text-gray-600">Birlikte Çalışıyoruz</span>
+                      <span className="text-xs font-bold uppercase tracking-wider text-gray-400">Birlikte Çalışıyoruz</span>
                     </div>
                   </div>
 
-                  {/* LuxQr card (gray glass) */}
-                  <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-gray-50/90 to-white/80 backdrop-blur border border-gray-100 shadow-sm p-4">
+                  {/* NedQr card (gray glass) */}
+                  <div className="relative overflow-hidden rounded-lg bg-gradient-to-br from-gray-50/90 to-white/80 backdrop-blur border border-white/[0.08] shadow-sm p-4">
                     <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-purple-500" />
                     <div className="flex items-center gap-3 mb-3">
                       <img
-                        src="/lux-inc-logo.png"
-                        alt="LuxQr"
-                        className="w-12 h-12 rounded-xl object-contain bg-white p-1 border border-gray-100 shadow-sm"
+                        src="/nedqr-logo.svg"
+                        alt="NedQr"
+                        className="w-12 h-12 rounded-xl object-contain bg-[#262626] p-1 border border-white/[0.08] shadow-sm"
                         style={{ imageRendering: '-webkit-optimize-contrast' }}
                       />
                       <div>
-                        <p className="font-bold text-gray-900">LuxQr</p>
+                        <p className="font-bold text-white">NedQr</p>
                         <p className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider">Teknoloji Ortağı</p>
                       </div>
                     </div>
-                    <p className="text-sm text-gray-600 leading-relaxed">
+                    <p className="text-sm text-gray-400 leading-relaxed">
                       Kolayca güncellenebilir, profesyonel görünümlü dijital menüler ve fiyat listeleri oluşturun. QR kodunuzu tarayan müşteriler anında ürünlerinize ulaşsın.
                     </p>
                     <div className="flex flex-wrap items-center gap-2 mt-3">
@@ -829,7 +829,7 @@ export default function MenuPage({ params }: { params: { id: string } }) {
                         href="https://luxqrpro.site"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-sm font-bold text-blue-600 hover:text-blue-500 transition-colors bg-blue-50 rounded-xl px-3 py-2"
+                        className="inline-flex items-center gap-1.5 text-sm font-bold text-blue-400 hover:text-blue-500 transition-colors bg-blue-500/10 rounded-xl px-3 py-2"
                       >
                         luxqrpro.site <ExternalLink className="w-3.5 h-3.5" />
                       </a>
@@ -837,7 +837,7 @@ export default function MenuPage({ params }: { params: { id: string } }) {
                         href="https://www.instagram.com/lux.studio.inc/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-sm font-bold text-pink-600 hover:text-pink-500 transition-colors bg-pink-50 rounded-xl px-3 py-2"
+                        className="inline-flex items-center gap-1.5 text-sm font-bold text-pink-400 hover:text-pink-500 transition-colors bg-pink-500/10 rounded-xl px-3 py-2"
                       >
                         Instagram <ExternalLink className="w-3.5 h-3.5" />
                       </a>
@@ -864,8 +864,8 @@ export default function MenuPage({ params }: { params: { id: string } }) {
                 <img src={selectedCat.imageUrl} alt={selectedCat.name} className="w-12 h-12 rounded-xl object-cover" onError={handleImgError} />
               )}
               <div>
-                <h2 className="text-xl font-bold text-gray-900">{selectedCat.name}</h2>
-                <p className="text-gray-500 text-xs">{selectedCat.items.length} ürün</p>
+                <h2 className="text-xl font-bold text-white">{selectedCat.name}</h2>
+                <p className="text-gray-400 text-xs">{selectedCat.items.length} ürün</p>
               </div>
             </div>
 
@@ -879,27 +879,27 @@ export default function MenuPage({ params }: { params: { id: string } }) {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: i * 0.05 }}
                     onClick={() => setSelectedItem({ ...item, categoryName: selectedCat.name })}
-                    className="text-left bg-white border border-gray-200 hover:border-orange-300 rounded-2xl overflow-hidden transition-all duration-300 shadow-lg hover:shadow-2xl hover:-translate-y-1"
+                    className="text-left bg-[#262626] border border-white/10 hover:border-orange-300 rounded-lg overflow-hidden transition-all duration-300 shadow-lg hover:shadow-lg hover:-translate-y-1"
                   >
                     {item.imageUrl && (
                       <img src={item.imageUrl} alt={item.name} className="w-full h-36 object-cover" onError={handleImgError} />
                     )}
                     <div className="p-4">
-                      <p className="text-gray-900 font-bold text-sm mb-1 leading-tight">{item.name}</p>
+                      <p className="text-white font-bold text-sm mb-1 leading-tight">{item.name}</p>
                       {item.description && (
-                        <p className="text-gray-600 text-xs mb-2 line-clamp-2 leading-relaxed">{item.description}</p>
+                        <p className="text-gray-400 text-xs mb-2 line-clamp-2 leading-relaxed">{item.description}</p>
                       )}
                       <div className="flex items-center gap-2 flex-wrap">
                         {discountedPrice ? (
                           <>
                             <span className="text-gray-400 text-xs line-through">{formatPrice(item.price)}</span>
-                            <span className="inline-block bg-orange-50 text-orange-600 text-xs font-bold px-2 py-1 rounded-full">
+                            <span className="inline-block bg-orange-500/10 text-orange-400 text-xs font-bold px-2 py-1 rounded-full">
                               {formatPrice(discountedPrice)}
                             </span>
                             <span className="text-[10px] font-bold text-red-500">%{item.discount}</span>
                           </>
                         ) : (
-                          <span className="inline-block bg-orange-50 text-orange-600 text-xs font-bold px-2 py-1 rounded-full">
+                          <span className="inline-block bg-orange-500/10 text-orange-400 text-xs font-bold px-2 py-1 rounded-full">
                             {formatPrice(item.price)}
                           </span>
                         )}
@@ -911,10 +911,10 @@ export default function MenuPage({ params }: { params: { id: string } }) {
             </div>
 
             {/* Other Categories */}
-            <div className="mt-8 bg-white rounded-3xl p-5 shadow-xl border border-gray-200/80">
+            <div className="mt-8 bg-[#262626] rounded-xl p-5 shadow-xl border border-white/10">
               <div className="flex items-center gap-2 mb-4">
                 <LayoutGrid className="w-4 h-4 text-orange-500" />
-                <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wider">Diğer Kategoriler</h3>
+                <h3 className="text-sm font-bold text-white uppercase tracking-wider">Diğer Kategoriler</h3>
               </div>
               <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide snap-x snap-mandatory">
                 {pl.categories
@@ -925,11 +925,11 @@ export default function MenuPage({ params }: { params: { id: string } }) {
                       onClick={() => openCategory(cat)}
                       className="flex-shrink-0 w-32 snap-start text-left group"
                     >
-                      <div className="relative overflow-hidden rounded-2xl aspect-square mb-2 bg-gray-100">
+                      <div className="relative overflow-hidden rounded-lg aspect-square mb-2 bg-white/10">
                         {cat.imageUrl ? (
                           <img src={cat.imageUrl} alt={cat.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" onError={handleImgError} />
                         ) : (
-                          <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-orange-100 to-amber-100">
+                          <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-orange-500/20 to-amber-500/20">
                             <ShoppingBag className="w-8 h-8 text-orange-400" />
                           </div>
                         )}
@@ -972,13 +972,13 @@ export default function MenuPage({ params }: { params: { id: string } }) {
                 exit={{ opacity: 0, scale: 0.95, y: 20 }}
                 transition={{ type: 'spring', damping: 25, stiffness: 300 }}
                 onClick={(e) => e.stopPropagation()}
-                className="relative w-full max-w-lg max-h-[75vh] bg-white rounded-3xl shadow-2xl overflow-y-auto"
+                className="relative w-full max-w-lg max-h-[75vh] bg-[#262626] rounded-xl shadow-lg overflow-y-auto"
               >
                 <button
                   onClick={() => setSelectedItem(null)}
-                  className="absolute top-3 right-3 z-10 p-2.5 bg-white/90 backdrop-blur rounded-full shadow-lg hover:bg-gray-100 transition-all"
+                  className="absolute top-3 right-3 z-10 p-2.5 bg-[#262626]/90 backdrop-blur rounded-full shadow-lg hover:bg-white/10 transition-all"
                 >
-                  <X className="w-5 h-5 text-gray-700" />
+                  <X className="w-5 h-5 text-gray-300" />
                 </button>
 
                 {selectedItem.imageUrl && (
@@ -994,30 +994,30 @@ export default function MenuPage({ params }: { params: { id: string } }) {
                 )}
 
                 <div className="px-6 pb-8 pt-4">
-                  <div className="w-12 h-1.5 bg-gray-200 rounded-full mx-auto mb-5" />
+                  <div className="w-12 h-1.5 bg-white/15 rounded-full mx-auto mb-5" />
                   <p className="text-[11px] font-bold uppercase tracking-widest text-orange-500 mb-2">
                     {selectedItem.categoryName}
                   </p>
-                  <h3 className="text-3xl font-black text-gray-900 leading-tight mb-4">{selectedItem.name}</h3>
+                  <h3 className="text-3xl font-black text-white leading-tight mb-4">{selectedItem.name}</h3>
                   {selectedItem.description && (
-                    <p className="text-gray-600 text-base leading-relaxed mb-6">{selectedItem.description}</p>
+                    <p className="text-gray-400 text-base leading-relaxed mb-6">{selectedItem.description}</p>
                   )}
 
-                  <div className="flex items-center gap-4 bg-orange-50 rounded-2xl p-5">
+                  <div className="flex items-center gap-4 bg-orange-500/10 rounded-lg p-5">
                     {(() => {
                       const dp = getDiscountedPrice(selectedItem);
                       return dp ? (
                         <>
                           <div>
                             <p className="text-gray-400 text-sm line-through">{formatPrice(selectedItem.price)}</p>
-                            <p className="text-3xl font-black text-orange-600">{formatPrice(dp)}</p>
+                            <p className="text-3xl font-black text-orange-400">{formatPrice(dp)}</p>
                           </div>
-                          <span className="ml-auto text-sm font-bold text-red-500 bg-white px-3 py-1 rounded-full shadow-sm">
+                          <span className="ml-auto text-sm font-bold text-red-500 bg-[#262626] px-3 py-1 rounded-full shadow-sm">
                             %{selectedItem.discount} İndirim
                           </span>
                         </>
                       ) : (
-                        <p className="text-3xl font-black text-orange-600">{formatPrice(selectedItem.price)}</p>
+                        <p className="text-3xl font-black text-orange-400">{formatPrice(selectedItem.price)}</p>
                       );
                     })()}
                   </div>
@@ -1029,7 +1029,7 @@ export default function MenuPage({ params }: { params: { id: string } }) {
       </AnimatePresence>
 
       {/* Bottom Tab Bar */}
-      <nav className="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-gray-200 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+      <nav className="fixed bottom-0 left-0 right-0 z-40 bg-[#262626] border-t border-white/10 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
         <div className="max-w-2xl mx-auto px-2 py-2 flex justify-around">
           {[
             { id: 'home', label: 'Ana Sayfa', icon: Home },
@@ -1044,7 +1044,7 @@ export default function MenuPage({ params }: { params: { id: string } }) {
                 key={tab.id}
                 onClick={() => scrollToSection(tab.id as any)}
                 className={`flex flex-col items-center gap-0.5 px-3 py-2 rounded-xl transition-all ${
-                  active ? 'text-orange-600 bg-orange-50' : 'text-gray-500 hover:text-gray-900 hover:bg-gray-50'
+                  active ? 'text-orange-400 bg-orange-500/10' : 'text-gray-400 hover:text-white hover:bg-white/[0.04]'
                 }`}
               >
                 <Icon className={`w-5 h-5 ${active ? 'stroke-[2.5px]' : ''}`} />
@@ -1071,7 +1071,7 @@ export default function MenuPage({ params }: { params: { id: string } }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 100, scale: 0.96 }}
               transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-              className="w-full max-w-sm bg-white rounded-3xl shadow-2xl overflow-hidden"
+              className="w-full max-w-sm bg-[#262626] rounded-xl shadow-lg overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="relative bg-gradient-to-r from-orange-500 to-amber-500 p-6 text-white">
@@ -1086,11 +1086,11 @@ export default function MenuPage({ params }: { params: { id: string } }) {
                     <img
                       src={pl.logoUrl}
                       alt={pl.brandName}
-                      className="w-16 h-16 rounded-2xl object-cover border-4 border-white/30 shadow-lg mb-3"
+                      className="w-16 h-16 rounded-lg object-cover border-4 border-white/30 shadow-lg mb-3"
                     />
                   ) : (
-                    <div className="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center border-4 border-white/30 shadow-lg mb-3">
-                      <ShoppingBag className="w-7 h-7 text-gray-900" />
+                    <div className="w-16 h-16 rounded-lg bg-white/20 flex items-center justify-center border-4 border-white/30 shadow-lg mb-3">
+                      <ShoppingBag className="w-7 h-7 text-white" />
                     </div>
                   )}
                   <h3 className="text-lg font-bold">{pl?.brandName || 'Menü'}</h3>
@@ -1099,11 +1099,11 @@ export default function MenuPage({ params }: { params: { id: string } }) {
               </div>
 
               <div className="p-5 space-y-4">
-                <div className="flex items-center gap-2 bg-gray-100 border border-gray-200 rounded-xl px-3 py-2">
+                <div className="flex items-center gap-2 bg-white/10 border border-white/10 rounded-xl px-3 py-2">
                   <input
                     readOnly
                     value={shareMenuUrl}
-                    className="flex-1 bg-transparent text-xs text-gray-600 focus:outline-none truncate"
+                    className="flex-1 bg-transparent text-xs text-gray-400 focus:outline-none truncate"
                   />
                   <button
                     onClick={copyShareUrl}
@@ -1118,7 +1118,7 @@ export default function MenuPage({ params }: { params: { id: string } }) {
                     href={`https://wa.me/?text=${encodeURIComponent(shareText + ' ' + shareMenuUrl)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex flex-col items-center gap-2 p-3 rounded-2xl bg-green-50 hover:bg-green-100 text-green-600 transition-all"
+                    className="flex flex-col items-center gap-2 p-3 rounded-lg bg-green-500/10 hover:bg-green-500/15 text-green-400 transition-all"
                   >
                     <svg viewBox="0 0 24 24" className="w-7 h-7" fill="currentColor">
                       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.422 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892a11.782 11.782 0 001.58 5.975L0 24l6.305-1.654a11.88 11.88 0 005.697 1.457h.006c6.552 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
@@ -1130,7 +1130,7 @@ export default function MenuPage({ params }: { params: { id: string } }) {
                     href={`https://t.me/share/url?url=${encodeURIComponent(shareMenuUrl)}&text=${encodeURIComponent(shareText)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex flex-col items-center gap-2 p-3 rounded-2xl bg-sky-50 hover:bg-sky-100 text-sky-600 transition-all"
+                    className="flex flex-col items-center gap-2 p-3 rounded-lg bg-sky-500/10 hover:bg-sky-500/15 text-sky-400 transition-all"
                   >
                     <svg viewBox="0 0 24 24" className="w-7 h-7" fill="currentColor">
                       <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.29l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.9-.74 1.12-1.5.7l-4.15-3.06-2.05 1.9c-.23.22-.43.31-.6.31-.1 0-.21-.03-.31-.1z"/>
@@ -1140,7 +1140,7 @@ export default function MenuPage({ params }: { params: { id: string } }) {
 
                   <button
                     onClick={shareNative}
-                    className="flex flex-col items-center gap-2 p-3 rounded-2xl bg-orange-50 hover:bg-orange-100 text-orange-600 transition-all"
+                    className="flex flex-col items-center gap-2 p-3 rounded-lg bg-orange-500/10 hover:bg-orange-500/15 text-orange-400 transition-all"
                   >
                     <Share2 className="w-7 h-7" />
                     <span className="text-[10px] font-semibold">Diğer</span>

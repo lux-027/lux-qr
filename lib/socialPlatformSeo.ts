@@ -21,7 +21,7 @@ export const SOCIAL_PLATFORM_SEO: PlatformSeo[] = [
   {
     id: 'instagram',
     label: 'Instagram',
-    title: 'Instagram QR Kodu Oluşturucu - Ücretsiz Instagram QR Kodu | LuxQr',
+    title: 'Instagram QR Kodu Oluşturucu - Ücretsiz Instagram QR Kodu | NedQr',
     metaDescription:
       'Instagram profil, reels ve storyleriniz için ücretsiz QR kod oluşturun. Takipçileriniz tek tıkla hesabınıza ulaşsın.',
     keywords: [
@@ -37,7 +37,7 @@ export const SOCIAL_PLATFORM_SEO: PlatformSeo[] = [
   {
     id: 'tiktok',
     label: 'TikTok',
-    title: 'TikTok QR Kodu Oluşturucu - Ücretsiz TikTok QR Kodu | LuxQr',
+    title: 'TikTok QR Kodu Oluşturucu - Ücretsiz TikTok QR Kodu | NedQr',
     metaDescription:
       'TikTok profil ve videolarınız için ücretsiz QR kod oluşturun. İzleyicileriniz anında hesabınıza ulaşsın.',
     keywords: [
@@ -53,7 +53,7 @@ export const SOCIAL_PLATFORM_SEO: PlatformSeo[] = [
   {
     id: 'facebook',
     label: 'Facebook',
-    title: 'Facebook QR Kodu Oluşturucu - Ücretsiz Facebook QR Kodu | LuxQr',
+    title: 'Facebook QR Kodu Oluşturucu - Ücretsiz Facebook QR Kodu | NedQr',
     metaDescription:
       'Facebook sayfa ve profilleriniz için ücretsiz QR kod oluşturun. Müşterileriniz tek tıkla sayfanıza ulaşsın.',
     keywords: [
@@ -69,7 +69,7 @@ export const SOCIAL_PLATFORM_SEO: PlatformSeo[] = [
   {
     id: 'youtube',
     label: 'YouTube',
-    title: 'YouTube QR Kodu Oluşturucu - Ücretsiz YouTube QR Kodu | LuxQr',
+    title: 'YouTube QR Kodu Oluşturucu - Ücretsiz YouTube QR Kodu | NedQr',
     metaDescription:
       'YouTube kanal ve videolarınız için ücretsiz QR kod oluşturun. Aboneleriniz anında kanalınıza ulaşsın.',
     keywords: [
@@ -85,7 +85,7 @@ export const SOCIAL_PLATFORM_SEO: PlatformSeo[] = [
   {
     id: 'twitter',
     label: 'X / Twitter',
-    title: 'X / Twitter QR Kodu Oluşturucu - Ücretsiz Twitter QR Kodu | LuxQr',
+    title: 'X / Twitter QR Kodu Oluşturucu - Ücretsiz Twitter QR Kodu | NedQr',
     metaDescription:
       'X (Twitter) profil ve gönderileriniz için ücretsiz QR kod oluşturun. Takipçileriniz tek tıkla profilinize ulaşsın.',
     keywords: [
@@ -101,7 +101,7 @@ export const SOCIAL_PLATFORM_SEO: PlatformSeo[] = [
   {
     id: 'linkedin',
     label: 'LinkedIn',
-    title: 'LinkedIn QR Kodu Oluşturucu - Ücretsiz LinkedIn QR Kodu | LuxQr',
+    title: 'LinkedIn QR Kodu Oluşturucu - Ücretsiz LinkedIn QR Kodu | NedQr',
     metaDescription:
       'LinkedIn profil ve şirket sayfalarınız için ücretsiz QR kod oluşturun. İş ağınıza anında bağlantı sağlayın.',
     keywords: [
@@ -117,7 +117,7 @@ export const SOCIAL_PLATFORM_SEO: PlatformSeo[] = [
   {
     id: 'whatsapp',
     label: 'WhatsApp',
-    title: 'WhatsApp QR Kodu Oluşturucu - Ücretsiz WhatsApp QR Kodu | LuxQr',
+    title: 'WhatsApp QR Kodu Oluşturucu - Ücretsiz WhatsApp QR Kodu | NedQr',
     metaDescription:
       'WhatsApp iletişim ve wa.me linkleriniz için ücretsiz QR kod oluşturun. Müşterileriniz doğrudan mesaj atsın.',
     keywords: [
@@ -133,7 +133,7 @@ export const SOCIAL_PLATFORM_SEO: PlatformSeo[] = [
   {
     id: 'pinterest',
     label: 'Pinterest',
-    title: 'Pinterest QR Kodu Oluşturucu - Ücretsiz Pinterest QR Kodu | LuxQr',
+    title: 'Pinterest QR Kodu Oluşturucu - Ücretsiz Pinterest QR Kodu | NedQr',
     metaDescription:
       'Pinterest profil ve panolarınız için ücretsiz QR kod oluşturun. Fikirlerinizi tek tıkla paylaşın.',
     keywords: [

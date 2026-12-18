@@ -8,21 +8,21 @@ import BlogPageContent from '@/components/BlogPageContent';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'LuxQr Blog - QR Kod Rehberi ve Güncel Haberler',
-  description: 'QR kod oluşturma ipuçları, kullanım rehberleri ve en son teknoloji haberleri. LuxQr blogunda QR kod dünyasını keşfedin.',
-  keywords: ['qr kod blog', 'qr kod rehberi', 'qr kod ipuçları', 'luxqr blog'],
+  title: 'NedQr Blog - QR Kod Rehberi ve Güncel Haberler',
+  description: 'QR kod oluşturma ipuçları, kullanım rehberleri ve en son teknoloji haberleri. NedQr blogunda QR kod dünyasını keşfedin.',
+  keywords: ['qr kod blog', 'qr kod rehberi', 'qr kod ipuçları', 'nedqr blog'],
   openGraph: {
-    title: 'LuxQr Blog - QR Kod Rehberi ve Güncel Haberler',
+    title: 'NedQr Blog - QR Kod Rehberi ve Güncel Haberler',
     description: 'QR kod oluşturma ipuçları, kullanım rehberleri ve en son teknoloji haberleri.',
     url: 'https://luxqrpro.site/blog',
-    siteName: 'LuxQr',
+    siteName: 'NedQr',
     type: 'website',
     locale: 'tr_TR',
     images: '/favicon.svg',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'LuxQr Blog - QR Kod Rehberi ve Güncel Haberler',
+    title: 'NedQr Blog - QR Kod Rehberi ve Güncel Haberler',
     description: 'QR kod oluşturma ipuçları, kullanım rehberleri ve en son teknoloji haberleri.',
     creator: '@luxqrpro',
     images: '/favicon.svg',

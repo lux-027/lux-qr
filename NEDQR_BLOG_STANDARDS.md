@@ -1,6 +1,6 @@
-# LuxQr Yayıncılık Standartları
+# NedQr Yayıncılık Standartları
 
-Bu doküman, LuxQr blogunda yayınlanacak tüm yazıların uyması gereken tasarım ve içerik standartlarını belirler.
+Bu doküman, NedQr blogunda yayınlanacak tüm yazıların uyması gereken tasarım ve içerik standartlarını belirler.
 
 ## 📝 Tipografi ve Boşluk (Okunabilirlik)
 
@@ -178,7 +178,7 @@ Yazı yayınlamadan önce bu kontrol listesini kullanın:
 
 <p>Kapanış paragrafı...</p>
 
-<p><strong>CTA:</strong> Hemen başlamak için <a href="/">LuxQr</a> ile tanışın!</p>
+<p><strong>CTA:</strong> Hemen başlamak için <a href="/">NedQr</a> ile tanışın!</p>
 ```
 
 ---

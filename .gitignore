@@ -39,3 +39,5 @@ next-env.d.ts
 # media assets
 /public/*.mp4
 /public/*.mov
+
+/public/uploads/

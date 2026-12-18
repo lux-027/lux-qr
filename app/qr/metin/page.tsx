@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import MetinContent from '@/components/MetinContent';
 
 export const metadata: Metadata = {
-  title: "Metin QR Kod Oluşturucu | LuxQr",
+  title: "Metin QR Kod Oluşturucu | NedQr",
   description: "Metin içeriğiniz için ücretsiz QR kod oluşturun. Notlar, açıklamalar ve kısa metinleri saniyeler içinde QR koda dönüştürün.",
   keywords: ["metin qr kod", "not qr kod", "açıklama qr kod", "metin qr oluşturucu"],
   openGraph: {
-    title: "Metin QR Kod Oluşturucu | LuxQr",
+    title: "Metin QR Kod Oluşturucu | NedQr",
     description: "Metin içeriğiniz için ücretsiz QR kod oluşturun.",
     url: "https://luxqrpro.site/qr/metin",
     type: "website",

@@ -1,4 +1,4 @@
-// LuxQr AdSense Configuration
+// NedQr AdSense Configuration
 // Bu dosya tüm reklam alanlarının merkezi kontrol noktasıdır
 // AdSense onayı alındığında ADS_ENABLED değerini true yapın
 

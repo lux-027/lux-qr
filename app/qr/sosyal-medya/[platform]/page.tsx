@@ -32,7 +32,7 @@ export async function generateMetadata({
       title: seo.title,
       description: seo.metaDescription,
       url,
-      siteName: 'LuxQr',
+      siteName: 'NedQr',
       locale: 'tr_TR',
       type: 'website',
       images: '/favicon.svg',

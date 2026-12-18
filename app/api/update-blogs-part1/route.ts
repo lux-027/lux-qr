@@ -10,14 +10,14 @@ export async function POST() {
       id: 'post-1',
       title: 'Ücretsiz QR Kod Nasıl Oluşturulur? Adım Adım Rehber',
       slug: 'ucretsiz-qr-kod-nasil-olusturulur-adim-adim-rehber',
-      description: 'LuxQr ile adım adım ücretsiz, yüksek çözünürlüklü ve güvenli QR kod oluşturun. Her QR türü için detaylı rehber.',
+      description: 'NedQr ile adım adım ücretsiz, yüksek çözünürlüklü ve güvenli QR kod oluşturun. Her QR türü için detaylı rehber.',
       category: 'Rehber',
       mainImage: 'https://images.unsplash.com/photo-1595079676339-1534801ad6cf?w=800&q=80&fm=webp',
       content: `QR kodlar artık hayatımızın ayrılmaz bir parçası. Menülerden kartvizitlere, WiFi şifrelerinden dosya paylaşımına kadar her yerde karşımıza çıkıyorlar.
 
 ## 🎯 Doğru Platform Seçimi
 
-Piyasada onlarca QR araç bulunuyor ancak büyük çoğunluğu belirli süre sonra kodu durduruyor, reklam ekliyor veya yüksek çözünürlük için ücret alıyor. LuxQr bu sorunların hiçbirini taşımaz: tamamen şeffaf, reklamsız ve ömür boyu kalıcı.
+Piyasada onlarca QR araç bulunuyor ancak büyük çoğunluğu belirli süre sonra kodu durduruyor, reklam ekliyor veya yüksek çözünürlük için ücret alıyor. NedQr bu sorunların hiçbirini taşımaz: tamamen şeffaf, reklamsız ve ömür boyu kalıcı.
 
 ---
 
@@ -62,7 +62,7 @@ Tüm sosyal medya ve web bağlantılarınızı tek sayfada toplar.
 
 ## 🔒 Güvenlik Standartları
 
-- **HTTPS:** LuxQr tamamen şifreli bağlantı üzerinden çalışır
+- **HTTPS:** NedQr tamamen şifreli bağlantı üzerinden çalışır
 - **Veri minimizasyonu:** Yalnızca QR için gereken bilgiler işlenir
 - **Üçüncü taraf yok:** Bilgileriniz asla paylaşılmaz
 - **Şeffaf yönlendirme:** QR'ın nereye gittiğini her zaman bilebilirsiniz
@@ -78,7 +78,7 @@ Tüm sosyal medya ve web bağlantılarınızı tek sayfada toplar.
 | Afiş | 8 × 8 cm |
 | Billboard | 15 × 15 cm |
 
-LuxQr ile saniyeler içinde güvenli QR kodunuzu oluşturun!`,
+NedQr ile saniyeler içinde güvenli QR kodunuzu oluşturun!`,
       createdAt: new Date(now - 15 * day).toISOString(),
       published: true,
     },
@@ -142,7 +142,7 @@ Türkçe, İngilizce, Almanca, Rusça, Arapça.
 
 Menünüze Instagram, TripAdvisor veya Google Maps yönlendirmesi ekleyin. Her olumlu yorum yeni müşteri demektir.
 
-LuxQr Fiyat Listesi özelliği ile dakikalar içinde QR menünüzü oluşturun!`,
+NedQr Fiyat Listesi özelliği ile dakikalar içinde QR menünüzü oluşturun!`,
       createdAt: new Date(now - 12 * day).toISOString(),
       published: true,
     },
@@ -200,7 +200,7 @@ Her katılımcıya benzersiz QR içeren dijital bilet gönderilir. Girişte tara
 - **Spor:** Koltuk bazlı erişim
 - **Kurumsal:** Çalışan ve misafir ayrımı
 
-LuxQr ile etkinlik QR kodlarınızı oluşturun!`,
+NedQr ile etkinlik QR kodlarınızı oluşturun!`,
       createdAt: new Date(now - 10 * day).toISOString(),
       published: true,
     },
@@ -254,7 +254,7 @@ Masahiro Hara liderliğindeki ekip, geleneksel barkodun sınırlamalarını aşm
 
 **Statik:** Oluşturulduktan sonra değişmez. Ucuz ama esnek değil.
 
-**Dinamik:** Hedef URL değiştirilebilir, tarama sayısı takip edilir. LuxQr'ın tüm kodları dinamiktir.
+**Dinamik:** Hedef URL değiştirilebilir, tarama sayısı takip edilir. NedQr'ın tüm kodları dinamiktir.
 
 ---
 
@@ -270,7 +270,7 @@ Masahiro Hara liderliğindeki ekip, geleneksel barkodun sınırlamalarını aşm
 
 **Finans** → Havale, ödeme, bağış
 
-LuxQr ile QR kod oluşturmaya hemen başlayın!`,
+NedQr ile QR kod oluşturmaya hemen başlayın!`,
       createdAt: new Date(now - 9 * day).toISOString(),
       published: true,
     },
@@ -316,7 +316,7 @@ Format: \`WIFI:S:AgAdi;T:WPA;P:Sifre;H:false;;\`
 
 ## 🎨 Tasarım İpuçları
 
-- LuxQr gradient temasıyla markayla uyumlu renk
+- NedQr gradient temasıyla markayla uyumlu renk
 - "WiFi'ye Bağlan" başlığı ekleyin
 - Masaüstü stand: minimum 5×5 cm
 - Duvar afişi: minimum 10×10 cm
@@ -336,7 +336,7 @@ Format: \`WIFI:S:AgAdi;T:WPA;P:Sifre;H:false;;\`
 
 Android 10+ ve iOS 11+ kamera ile direkt okur. Ek uygulama gerekmez.
 
-LuxQr ile WiFi QR kodunuzu 60 saniyede oluşturun!`,
+NedQr ile WiFi QR kodunuzu 60 saniyede oluşturun!`,
       createdAt: new Date(now - 8 * day).toISOString(),
       published: true,
     },
@@ -397,7 +397,7 @@ Tarayan kişi "Kişiyi Kaydet" ile tüm bilgilerinizi rehberine ekler:
 
 Canva veya Illustrator'da kartın arka yüzüne ekleyin. Hem geleneksel hem dijital dünyaya hitap edin.
 
-LuxQr ile Kartvizit QR oluşturmak sadece birkaç dakika!`,
+NedQr ile Kartvizit QR oluşturmak sadece birkaç dakika!`,
       createdAt: new Date(now - 7 * day).toISOString(),
       published: true,
     },

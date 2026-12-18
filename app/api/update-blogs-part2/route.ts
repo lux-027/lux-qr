@@ -63,7 +63,7 @@ QR tarama tek adımda doğrudan takip sayfasına götürür.
 - Kampanya öncesi/sonrası karşılaştırma
 - A/B testi: Farklı mesajlı 2 QR kodu karşılaştırın
 
-LuxQr ile sosyal medya QR kodlarınızı oluşturun!`,
+NedQr ile sosyal medya QR kodlarınızı oluşturun!`,
       createdAt: new Date(now - 6 * day).toISOString(),
       published: true,
     },
@@ -77,7 +77,7 @@ LuxQr ile sosyal medya QR kodlarınızı oluşturun!`,
       content: `QR kodlar yalnızca "web sitesi linki" için değildir. İşte her sektörde uygulayabileceğiniz 10 yaratıcı fikir.
 
 ## 1️⃣ Dijital Menü ve Fiyat Listesi
-Fiyatları anında güncelleyin, alerjen bilgisi ekleyin, video tarifi sunun. LuxQr Fiyat Listesi özelliği ile saniyeler içinde hazır.
+Fiyatları anında güncelleyin, alerjen bilgisi ekleyin, video tarifi sunun. NedQr Fiyat Listesi özelliği ile saniyeler içinde hazır.
 
 ## 2️⃣ Müşteri Geri Bildirim Sistemi
 Masa QR → Google Yorumları. Fiş arkası QR → Anket formu. Katılım oranı geleneksel yöntemlerin 5 katı.
@@ -101,7 +101,7 @@ Kullanım kılavuzlarına video QR. Yeni çalışan prosedür erişimi. Kâğıt
 QR rozetli kartvizit. Oturum geçişi kontrolü. Program ve anket entegrasyonu.
 
 ## 9️⃣ Ödeme ve Bağış
-IBAN QR ile anında havale. Bağış kampanyaları için poster QR. LuxQr IBAN özelliği ile dakikalar içinde hazır.
+IBAN QR ile anında havale. Bağış kampanyaları için poster QR. NedQr IBAN özelliği ile dakikalar içinde hazır.
 
 ## 🔟 Sosyal Sorumluluk
 Ambalaj QR → Geri dönüşüm talimatları. Karbon hesaplama. Sosyal sorumluluk projeleri tanıtımı.
@@ -110,7 +110,7 @@ Ambalaj QR → Geri dönüşüm talimatları. Karbon hesaplama. Sosyal sorumlulu
 
 ## 🚀 Hemen Başlayın
 
-Tek ihtiyacınız LuxQr. Ücretsiz oluşturun, indirin, kullanın!`,
+Tek ihtiyacınız NedQr. Ücretsiz oluşturun, indirin, kullanın!`,
       createdAt: new Date(now - 5 * day).toISOString(),
       published: true,
     },
@@ -170,7 +170,7 @@ Tek ihtiyacınız LuxQr. Ücretsiz oluşturun, indirin, kullanın!`,
 - **Dil:** Telaffuz sesi, kelime oyunları
 - **Beden:** Hareket tekniği videoları, antrenman planları
 
-LuxQr ile eğitim QR kodları ücretsiz!`,
+NedQr ile eğitim QR kodları ücretsiz!`,
       createdAt: new Date(now - 4 * day).toISOString(),
       published: true,
     },
@@ -218,7 +218,7 @@ IBAN zaten kamuya açık bilgidir — paylaşmak güvenlidir. Dikkat edilmesi ge
 
 ---
 
-## 📋 LuxQr ile Oluşturma
+## 📋 NedQr ile Oluşturma
 
 1. IBAN QR seçin
 2. 26 haneli IBAN girin
@@ -277,7 +277,7 @@ Bio link bu sorunların hepsini çözer.
 
 ---
 
-## ✨ LuxQr Bio Link Özellikleri
+## ✨ NedQr Bio Link Özellikleri
 
 - 30+ gradient arka plan teması
 - Sınırsız link ekleme
@@ -306,7 +306,7 @@ Bio link bu sorunların hepsini çözer.
 
 **Güncellik:** Eski kampanya linklerini kaldırın, sayfanızı taze tutun.
 
-LuxQr'da Bio Link ücretsiz ve anında hazır!`,
+NedQr'da Bio Link ücretsiz ve anında hazır!`,
       createdAt: new Date(now - 2 * day).toISOString(),
       published: true,
     },
@@ -339,7 +339,7 @@ Taranamayan bir QR kod ne kadar güzel görünürse görünsün işe yaramaz. He
 
 ## 🖼️ Logo Kullanım Kuralları
 
-- **H seviyesi** hata düzeltme kullanın (LuxQr otomatik yapar)
+- **H seviyesi** hata düzeltme kullanın (NedQr otomatik yapar)
 - Logo QR alanının maksimum **%30'unu** kaplasın
 - Logo etrafında **beyaz boşluk** bırakın
 - Eklendikten sonra mutlaka **test taraması** yapın
@@ -381,7 +381,7 @@ Başlık tarama oranını %40 artırır:
 4. Yazdırılmış halini de test et
 5. Hem Android hem iOS ile dene
 
-LuxQr gradient + logo destekli yüksek çözünürlüklü QR için idealdir!`,
+NedQr gradient + logo destekli yüksek çözünürlüklü QR için idealdir!`,
       createdAt: new Date(now - 1 * day).toISOString(),
       published: true,
     },
@@ -417,7 +417,7 @@ Modern QR okuyucular taramadan önce URL'yi gösterir. Tanımadığınız veya �
 Yönlendirilen site HTTPS kullanıyor mu? HTTP olan sitelerde kişisel bilgi girmeyin.
 
 **4. Güvenli Platform Kullanımı**
-LuxQr gibi şeffaf platformlarda oluşturulan kodlar reklam veya zararlı içerik barındırmaz.
+NedQr gibi şeffaf platformlarda oluşturulan kodlar reklam veya zararlı içerik barındırmaz.
 
 ---
 
@@ -445,14 +445,14 @@ Kendi QR kodlarınızı korumak için:
 
 ---
 
-## 🔒 LuxQr Güvenlik Standartları
+## 🔒 NedQr Güvenlik Standartları
 
 - Şeffaf ve reklamsız kod oluşturma
 - HTTPS yönlendirmeleri
 - Kullanıcı verilerinin korunması
 - Üçüncü taraflarla veri paylaşımı yok
 
-Güvenli QR için LuxQr'ı tercih edin!`,
+Güvenli QR için NedQr'ı tercih edin!`,
       createdAt: new Date(now).toISOString(),
       published: true,
     },

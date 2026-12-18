@@ -20,18 +20,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
     if (!post) {
       return {
-        title: 'Yazı Bulunamadı | LuxQr',
+        title: 'Yazı Bulunamadı | NedQr',
       };
     }
 
     return {
-      title: `${post.title} | LuxQr`,
+      title: `${post.title} | NedQr`,
       description: post.description,
       openGraph: {
         title: post.title,
         description: post.description,
         url: `https://luxqrpro.site/blog/${post.slug}`,
-        siteName: 'LuxQr',
+        siteName: 'NedQr',
         type: 'article',
         locale: 'tr_TR',
         images: '/favicon.svg',
@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   } catch (error) {
     console.error('Error generating metadata:', error);
     return {
-      title: 'LuxQr Blog',
+      title: 'NedQr Blog',
     };
   }
 }
@@ -64,7 +64,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     return (
       <main className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-2xl text-gray-900 mb-4">Yazı Bulunamadı</h1>
+          <h1 className="text-2xl text-white mb-4">Yazı Bulunamadı</h1>
           <Link href="/blog" className="text-blue-400 hover:text-blue-300">
             Blog'a Dön
           </Link>
@@ -82,11 +82,11 @@ export default async function BlogPostPage({ params }: PageProps) {
     datePublished: post.createdAt,
     author: {
       '@type': 'Organization',
-      name: 'LuxQr',
+      name: 'NedQr',
     },
     publisher: {
       '@type': 'Organization',
-      name: 'LuxQr',
+      name: 'NedQr',
       logo: {
         '@type': 'ImageObject',
         url: 'https://luxqrpro.site/icon.png',
@@ -105,7 +105,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         <div className="max-w-4xl mx-auto mb-4 md:mb-6">
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-blue-600 transition-colors"
+            className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-blue-400 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             Blog&apos;a Dön
@@ -117,16 +117,16 @@ export default async function BlogPostPage({ params }: PageProps) {
           {/* Header */}
           <div className="mb-8">
             {/* Info Bar */}
-            <div className="flex flex-wrap items-center gap-4 mb-6 p-4 bg-gray-50 backdrop-blur-sm rounded-xl border border-gray-200">
+            <div className="flex flex-wrap items-center gap-4 mb-6 p-4 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10">
               <span className="inline-flex items-center gap-2 px-3 py-1 text-xs font-semibold text-blue-400 bg-blue-500/10 rounded-full border border-blue-500/20">
                 <QrCode className="w-4 h-4" />
                 {post.category}
               </span>
-              <div className="flex items-center gap-2 text-gray-500 text-sm">
+              <div className="flex items-center gap-2 text-gray-400 text-sm">
                 <Clock className="w-4 h-4 text-blue-400" />
                 <span>{Math.ceil((post.content?.split(' ')?.length || 0) / 200)} dk okuma</span>
               </div>
-              <div className="flex items-center gap-2 text-gray-500 text-sm">
+              <div className="flex items-center gap-2 text-gray-400 text-sm">
                 <Calendar className="w-4 h-4 text-blue-400" />
                 {new Date(post.createdAt).toLocaleDateString('tr-TR', {
                   day: 'numeric',
@@ -140,7 +140,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               {post.title}
             </h1>
 
-            <p className="text-xl text-gray-600">
+            <p className="text-xl text-gray-400">
               {post.description}
             </p>
           </div>
@@ -167,10 +167,10 @@ export default async function BlogPostPage({ params }: PageProps) {
           </div>
 
           {/* Share Section */}
-          <div className="mt-8 flex items-center justify-between p-6 bg-gray-50 border border-gray-200 rounded-2xl">
+          <div className="mt-8 flex items-center justify-between p-6 bg-white/5 border border-white/10 rounded-2xl">
             <div className="flex items-center gap-3">
               <QrCode className="w-5 h-5 text-blue-500" />
-              <span className="text-gray-600">Bu yazıyı paylaş</span>
+              <span className="text-gray-400">Bu yazıyı paylaş</span>
             </div>
             <ShareButton
               title={post.title}

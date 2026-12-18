@@ -9,7 +9,7 @@ import { useState, useEffect } from 'react';
 
 const NewsletterForm = dynamic(() => import('@/components/NewsletterForm'), {
   ssr: false,
-  loading: () => <div className="h-32 bg-gray-50 rounded-2xl animate-pulse" />
+  loading: () => <div className="h-32 bg-white/5 rounded-2xl animate-pulse" />
 });
 
 interface BlogPageContentProps {
@@ -51,10 +51,10 @@ export default function BlogPageContent({ posts }: BlogPageContentProps) {
             style={{
               transformStyle: 'preserve-3d',
               perspective: '800px',
-              background: 'linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(219,234,254,0.8) 100%)',
+              background: 'linear-gradient(135deg, rgba(45,45,45,0.9) 0%, rgba(219,234,254,0.8) 100%)',
               backdropFilter: 'blur(20px)',
               border: '1px solid rgba(59,130,246,0.25)',
-              boxShadow: '0 8px 32px rgba(59,130,246,0.15), 0 2px 8px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.9)',
+              boxShadow: '0 8px 32px rgba(59,130,246,0.15), 0 2px 8px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.08)',
             }}
             className="relative rounded-3xl overflow-hidden p-5 md:p-8 max-w-2xl mx-auto"
           >
@@ -76,10 +76,10 @@ export default function BlogPageContent({ posts }: BlogPageContentProps) {
                 </div>
               </div>
               <div className="text-center md:text-left">
-                <h1 className="text-xl md:text-4xl font-bold text-gray-900 mb-1">
-                  LuxQr <span className="bg-gradient-to-r from-blue-500 to-violet-600 bg-clip-text text-transparent">Blog</span>
+                <h1 className="text-xl md:text-4xl font-bold text-white mb-1">
+                  NedQr <span className="bg-gradient-to-r from-blue-500 to-violet-600 bg-clip-text text-transparent">Blog</span>
                 </h1>
-                <p className="text-gray-600 text-xs md:text-base">QR Kod Rehberi ve Güncel Haberler</p>
+                <p className="text-gray-400 text-xs md:text-base">QR Kod Rehberi ve Güncel Haberler</p>
               </div>
             </div>
           </motion.div>
@@ -130,7 +130,7 @@ export default function BlogPageContent({ posts }: BlogPageContentProps) {
                       </div>
                       
                       {/* Title */}
-                      <h2 className="text-sm md:text-xl font-bold text-gray-900 mb-1 md:mb-3 line-clamp-2">
+                      <h2 className="text-sm md:text-xl font-bold text-white mb-1 md:mb-3 line-clamp-2">
                         {post.title}
                       </h2>
                       
@@ -140,8 +140,8 @@ export default function BlogPageContent({ posts }: BlogPageContentProps) {
                       </p>
                       
                       {/* Date & Read More */}
-                      <div className="flex items-center justify-between pt-2 md:pt-4 border-t border-gray-200">
-                        <div className="flex items-center gap-1 md:gap-2 text-gray-500 text-xs md:text-sm">
+                      <div className="flex items-center justify-between pt-2 md:pt-4 border-t border-white/10">
+                        <div className="flex items-center gap-1 md:gap-2 text-gray-400 text-xs md:text-sm">
                           <Calendar className="w-3 h-3 md:w-4 md:h-4" />
                           {new Date(post.createdAt).toLocaleDateString('tr-TR', {
                             day: 'numeric',
@@ -169,7 +169,7 @@ export default function BlogPageContent({ posts }: BlogPageContentProps) {
           transition={{ delay: 0.2, duration: 0.3 }}
           className="mb-16"
         >
-          <h2 className="text-xl md:text-3xl font-bold text-gray-900 mb-3 md:mb-8 text-center text-gradient">
+          <h2 className="text-xl md:text-3xl font-bold text-white mb-3 md:mb-8 text-center text-gradient">
             Önerilen QR
           </h2>
 
@@ -194,8 +194,8 @@ export default function BlogPageContent({ posts }: BlogPageContentProps) {
                       <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
                     </div>
                     <div className="p-3 md:p-5 flex-1 flex flex-col">
-                      <h3 className="text-sm md:text-base font-bold text-gray-900 mb-0.5 md:mb-2">{item.title}</h3>
-                      <p className="text-gray-500 text-[10px] md:text-sm mb-2 md:mb-4 flex-1">{item.desc}</p>
+                      <h3 className="text-sm md:text-base font-bold text-white mb-0.5 md:mb-2">{item.title}</h3>
+                      <p className="text-gray-400 text-[10px] md:text-sm mb-2 md:mb-4 flex-1">{item.desc}</p>
                       <div className="flex items-center text-blue-400 font-semibold text-xs md:text-sm group-hover:translate-x-2 transition-transform">
                         <span>Oluştur</span>
                         <ArrowRight className="w-3 h-3 md:w-4 md:h-4 ml-1" />
@@ -227,11 +227,11 @@ export default function BlogPageContent({ posts }: BlogPageContentProps) {
         >
           <div className="absolute inset-0 bg-gradient-to-r from-blue-600/10 to-purple-600/10"></div>
           <div className="relative z-10 text-center">
-            <h2 className="text-lg md:text-3xl md:text-4xl font-bold text-gray-900 mb-2 md:mb-4 text-gradient">
+            <h2 className="text-lg md:text-3xl md:text-4xl font-bold text-white mb-2 md:mb-4 text-gradient">
               Hemen QR Kod Oluşturun
             </h2>
-            <p className="text-gray-600 text-xs md:text-lg mb-4 md:mb-8 max-w-2xl mx-auto">
-              LuxQr ile saniyeler içinde profesyonel QR kodlar oluşturun. Ücretsiz, hızlı ve güvenli.
+            <p className="text-gray-400 text-xs md:text-lg mb-4 md:mb-8 max-w-2xl mx-auto">
+              NedQr ile saniyeler içinde profesyonel QR kodlar oluşturun. Ücretsiz, hızlı ve güvenli.
             </p>
             <Link
               href="/"
@@ -263,9 +263,9 @@ export default function BlogPageContent({ posts }: BlogPageContentProps) {
             >
               <div className="card-premium p-2.5 md:p-6 text-center">
                 <div className="inline-flex p-2 md:p-3 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-500 mb-2 md:mb-4 shadow-lg">
-                  <stat.icon className="w-5 h-5 md:w-6 md:h-6 text-gray-900" />
+                  <stat.icon className="w-5 h-5 md:w-6 md:h-6 text-white" />
                 </div>
-                <p className="text-xl md:text-3xl font-bold text-gray-900 mb-1 md:mb-2">{stat.value}</p>
+                <p className="text-xl md:text-3xl font-bold text-white mb-1 md:mb-2">{stat.value}</p>
                 <p className="text-gray-400 text-[10px] md:text-sm">{stat.label}</p>
               </div>
             </motion.div>
@@ -288,14 +288,14 @@ export default function BlogPageContent({ posts }: BlogPageContentProps) {
           transition={{ delay: 0.5, duration: 0.3 }}
           className="mt-8 md:mt-16 mb-8 md:mb-16"
         >
-          <h2 className="text-xl md:text-3xl font-bold text-gray-900 mb-3 md:mb-8 text-center text-gradient">
+          <h2 className="text-xl md:text-3xl font-bold text-white mb-3 md:mb-8 text-center text-gradient">
             Sıkça Sorulan Sorular
           </h2>
           <div className="max-w-3xl mx-auto space-y-3 md:space-y-4">
             {[
-              { q: 'QR kod ücretsiz mi?', a: 'Evet, LuxQr ile tamamen ücretsiz QR kod oluşturabilirsiniz.' },
+              { q: 'QR kod ücretsiz mi?', a: 'Evet, NedQr ile tamamen ücretsiz QR kod oluşturabilirsiniz.' },
               { q: 'QR kod nasıl çalışır?', a: 'QR kod, kamera ile tarandığında içeriğe yönlendirir.' },
-              { q: 'QR kod güvenli mi?', a: 'Evet, LuxQr güvenli ve şeffaf bir platformdur.' },
+              { q: 'QR kod güvenli mi?', a: 'Evet, NedQr güvenli ve şeffaf bir platformdur.' },
             ].map((faq, index) => (
               <motion.div
                 key={index}
@@ -306,10 +306,10 @@ export default function BlogPageContent({ posts }: BlogPageContentProps) {
                 <div className="card-premium p-2.5 md:p-6">
                   <div className="flex items-start gap-2 md:gap-3">
                     <div className="flex-shrink-0 p-1.5 md:p-2 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 shadow-lg">
-                      <CheckCircle className="w-4 h-4 md:w-5 md:h-5 text-gray-900" />
+                      <CheckCircle className="w-4 h-4 md:w-5 md:h-5 text-white" />
                     </div>
                     <div>
-                      <h3 className="text-gray-900 font-semibold mb-1 md:mb-2 text-sm md:text-base">{faq.q}</h3>
+                      <h3 className="text-white font-semibold mb-1 md:mb-2 text-sm md:text-base">{faq.q}</h3>
                       <p className="text-gray-400 text-[10px] md:text-sm">{faq.a}</p>
                     </div>
                   </div>

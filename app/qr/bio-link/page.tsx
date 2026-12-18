@@ -2,11 +2,11 @@ import type { Metadata } from 'next';
 import BioLinkContent from '@/components/BioLinkContent';
 
 export const metadata: Metadata = {
-  title: "Bio Link / Link Ağacı QR Kod Oluşturucu | LuxQr",
+  title: "Bio Link / Link Ağacı QR Kod Oluşturucu | NedQr",
   description: "Tüm sosyal medya ve web linklerinizi tek bir sayfada toplayın. Bio link QR kodu oluşturun.",
   keywords: ["bio link qr kod", "link ağacı qr kod", "linktree qr kod", "sosyal medya link qr kod"],
   openGraph: {
-    title: "Bio Link / Link Ağacı QR Kod Oluşturucu | LuxQr",
+    title: "Bio Link / Link Ağacı QR Kod Oluşturucu | NedQr",
     description: "Tüm sosyal medya ve web linklerinizi tek bir sayfada toplayın.",
     url: "https://luxqrpro.site/qr/bio-link",
     type: "website",
