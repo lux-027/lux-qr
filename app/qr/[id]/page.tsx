@@ -22,7 +22,7 @@ export default function QRResultPage({ params }: { params: { id: string } }) {
   const [qrColor, setQrColor] = useState<'black' | 'neon' | 'sunset' | 'arctic' | 'berry'>('black');
 
   const getNedCenterLogo = (textColor: string) =>
-    `data:image/svg+xml;base64,${typeof window !== 'undefined' ? btoa(`<svg xmlns="http://www.w3.org/2000/svg" width="220" height="100"><rect width="220" height="100" rx="28" fill="#ffffff"/><g fill="none" stroke="${textColor}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M60 68 V32 L84 68 V32"/><path d="M98 32 H120 M98 50 H115 M98 68 H120 M98 32 V68"/><path d="M134 32 V68 M134 32 H142 A18 18 0 0 1 142 68 H134"/></g></svg>`) : ''}`;
+    `data:image/svg+xml;base64,${typeof window !== 'undefined' ? btoa(`<svg xmlns="http://www.w3.org/2000/svg" width="220" height="100"><rect width="220" height="100" rx="28" fill="#ffffff"/><g fill="none" stroke="${textColor}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M35 68 V32 L55 68 V32"/><path d="M66 32 H86 M66 50 H83 M66 68 H86 M66 32 V68"/><path d="M96 32 V68 M96 32 H104 A18 18 0 0 1 104 68 H96"/><rect x="128" y="32" width="24" height="36" rx="7"/><path d="M144 60 L154 72"/><path d="M164 32 V68 M164 32 H172 A10 10 0 0 1 172 52 H164 M172 52 L184 68"/></g></svg>`) : ''}`;
 
   const colorThemes: Record<typeof qrColor, { stops: { offset: number; color: string }[]; label: string }> = {
     black: { label: 'Siyah', stops: [{ offset: 0, color: '#000000' }, { offset: 0.5, color: '#374151' }, { offset: 1, color: '#000000' }] },
