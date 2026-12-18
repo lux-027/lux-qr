@@ -11,13 +11,11 @@ export const metadata: Metadata = {
     siteName: 'NedQR',
     locale: 'tr_TR',
     type: 'website',
-    images: '/favicon.svg',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'PDF, Belge, Resim ve Metin QR Kod Dönüştürücü - NedQR',
     description: 'PDF, Word, resim, video ve metin dosyalarınızı saniyeler içinde QR koda dönüştürün, dijital dökümantasyon hızını maksimuma çıkarın.',
-    images: '/favicon.svg',
   },
 };
 

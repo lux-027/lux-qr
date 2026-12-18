@@ -9,13 +9,11 @@ export const metadata: Metadata = {
     siteName: 'NedQr',
     locale: 'tr_TR',
     type: 'website',
-    images: '/favicon.svg',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Dijital Menü | NedQr',
     description: 'NedQr ile oluşturulmuş dijital menü. Restoran, kafe ve hizmet listelerini kolayca görüntüleyin.',
-    images: '/favicon.svg',
   },
 };
 

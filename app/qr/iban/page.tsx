@@ -10,12 +10,10 @@ export const metadata: Metadata = {
     description: "IBAN ve banka hesap bilgileriniz için ödeme QR kodu oluşturun. Havale ve para transferlerinde hızlı ödeme alın.",
     url: "https://luxqrpro.site/qr/iban",
     type: "website",
-    images: '/favicon.svg',
   },
   twitter: {
     title: "IBAN QR Kodu Oluşturucu | Havale ve Ödeme QR Kodu",
     description: "IBAN ve banka hesap bilgileriniz için ödeme QR kodu oluşturun.",
-    images: '/favicon.svg',
   },
 };
 

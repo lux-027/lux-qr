@@ -14,6 +14,94 @@ interface ShareButtonProps {
   className?: string;
 }
 
+// Branded share card (canvas) — dark minimal card: logo + NEDQR,
+// tagline, QR-pixel motif and the site URL at the bottom.
+async function createSiteShareImage(): Promise<Blob> {
+  const W = 1080, H = 1080;
+  const canvas = document.createElement('canvas');
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d')!;
+
+  const loadImage = (src: string) => new Promise<HTMLImageElement>((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = src;
+  });
+
+  const roundRect = (x: number, y: number, w: number, h: number, r: number) => {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  };
+
+  ctx.fillStyle = '#141414';
+  ctx.fillRect(0, 0, W, H);
+  const glow = ctx.createRadialGradient(W / 2, 120, 60, W / 2, 120, 700);
+  glow.addColorStop(0, 'rgba(139,92,246,0.5)');
+  glow.addColorStop(1, 'rgba(139,92,246,0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, W, H);
+
+  try { await document.fonts.load('800 96px Orbitron'); } catch {}
+
+  // Logo tile
+  try {
+    const logo = await loadImage('/favicon.svg');
+    ctx.drawImage(logo, (W - 150) / 2, 210, 150, 150);
+  } catch { /* ignore */ }
+
+  // Wordmark
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '800 92px Orbitron, "Arial Black", sans-serif';
+  ctx.fillText('NEDQR', W / 2, 440);
+
+  // Tagline
+  ctx.fillStyle = '#9ca3af';
+  ctx.font = '400 36px "Segoe UI", sans-serif';
+  ctx.fillText('Dijital içeriklerinizi saniyeler içinde', W / 2, 540);
+  ctx.fillText('QR kodlara dönüştürün — ücretsiz', W / 2, 595);
+
+  // QR-pixel motif (decorative scan-frame)
+  ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+  ctx.lineWidth = 9;
+  ctx.lineCap = 'round';
+  const fx = W / 2 - 140, fy = 680, fs = 280;
+  ctx.beginPath();
+  ctx.moveTo(fx, fy + 52); ctx.lineTo(fx, fy + 20); ctx.quadraticCurveTo(fx, fy, fx + 20, fy); ctx.lineTo(fx + 52, fy);
+  ctx.moveTo(fx + fs - 52, fy + fs); ctx.lineTo(fx + fs - 20, fy + fs); ctx.quadraticCurveTo(fx + fs, fy + fs, fx + fs, fy + fs - 20); ctx.lineTo(fx + fs, fy + fs - 52);
+  ctx.stroke();
+  ctx.fillStyle = '#c084fc';
+  const px = 34, gap = 14;
+  [[0, 0], [1, 0], [0, 1], [2, 0]].forEach(([cx, cy]) => {
+    roundRect(fx + 60 + cx * (px + gap), fy + fs - 70 - cy * (px + gap), px, px, 8);
+    ctx.fill();
+  });
+  ctx.strokeStyle = '#c084fc';
+  ctx.lineWidth = 12;
+  ctx.beginPath();
+  ctx.moveTo(fx + 175, fy + 175); ctx.lineTo(fx + 235, fy + 115);
+  ctx.moveTo(fx + 205, fy + 105); ctx.lineTo(fx + 245, fy + 105); ctx.lineTo(fx + 245, fy + 145);
+  ctx.stroke();
+
+  // URL bar
+  ctx.fillStyle = 'rgba(255,255,255,0.07)';
+  roundRect(W / 2 - 280, H - 160, 560, 72, 36);
+  ctx.fill();
+  ctx.fillStyle = '#e5e7eb';
+  ctx.font = '600 36px "Segoe UI", sans-serif';
+  ctx.fillText(SITE_URL.replace(/^https?:\/\//, ''), W / 2, H - 122);
+
+  return new Promise((resolve) => canvas.toBlob((b) => resolve(b!), 'image/png'));
+}
+
 export default function ShareButton({ variant = 'outline', className = '' }: ShareButtonProps) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -150,9 +238,22 @@ export default function ShareButton({ variant = 'outline', className = '' }: Sha
                 ) : (
                   <button key={label}
                     onClick={async () => {
-                      if (navigator.share) {
-                        try { await navigator.share({ title: 'NedQr', text: SITE_DESC, url: SITE_URL }); } catch {}
-                      }
+                      if (!navigator.share) return;
+                      try {
+                        const blob = await createSiteShareImage();
+                        // @ts-ignore - File constructor type issue
+                        const file = new File([blob], 'nedqr.png', { type: 'image/png' });
+                        const data = { title: 'NedQr', text: SITE_DESC, url: SITE_URL, files: [file] };
+                        if (navigator.canShare && navigator.canShare(data)) {
+                          await navigator.share(data);
+                          return;
+                        }
+                        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                          await navigator.share({ title: 'NedQr', files: [file] });
+                          return;
+                        }
+                      } catch { /* fall through to url-only share */ }
+                      try { await navigator.share({ title: 'NedQr', text: SITE_DESC, url: SITE_URL }); } catch {}
                     }}
                     className="flex flex-col items-center gap-2 group">
                     <div className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-2xl flex items-center justify-center shadow-md transition-transform duration-150 group-hover:scale-105"

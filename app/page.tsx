@@ -15,13 +15,11 @@ export const metadata: Metadata = {
     siteName: "NedQR",
     locale: "tr_TR",
     type: "website",
-    images: '/favicon.svg',
   },
   twitter: {
     card: "summary_large_image",
     title: "NedQr Ücretsiz QR Kod Oluşturucu",
     description: "Türkiye'nin en hızlı ve ücretsiz QR kod oluşturucusu. Metin, WiFi, kartvizit, sosyal medya ve ses dosyaları için saniyeler içinde QR kod oluşturun.",
-    images: '/favicon.svg',
   },
 };
 

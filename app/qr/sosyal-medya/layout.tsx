@@ -11,13 +11,11 @@ export const metadata: Metadata = {
     siteName: 'NedQR',
     locale: 'tr_TR',
     type: 'website',
-    images: '/favicon.svg',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Sosyal Medya Link-in-Bio QR Kodu Oluşturma - NedQR',
     description: 'Instagram, TikTok, Facebook ve YouTube hesaplarınızı tek bir şık ekranda toplayan Link-in-Bio QR kodları ile etkileşiminizi artırın.',
-    images: '/favicon.svg',
   },
 };
 

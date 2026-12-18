@@ -18,14 +18,12 @@ export const metadata: Metadata = {
     siteName: 'NedQr',
     type: 'website',
     locale: 'tr_TR',
-    images: '/favicon.svg',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'NedQr Blog - QR Kod Rehberi ve Güncel Haberler',
     description: 'QR kod oluşturma ipuçları, kullanım rehberleri ve en son teknoloji haberleri.',
     creator: '@luxqrpro',
-    images: '/favicon.svg',
   },
 };
 

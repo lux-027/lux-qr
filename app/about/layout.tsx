@@ -11,13 +11,11 @@ export const metadata: Metadata = {
     siteName: 'NedQr',
     locale: 'tr_TR',
     type: 'website',
-    images: '/favicon.svg',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Hakkımızda | NedQr',
     description: 'NedQr, Türkiye merkezli modern QR kod oluşturma platformudur.',
-    images: '/favicon.svg',
   },
 };
 

@@ -34,14 +34,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         siteName: 'NedQr',
         type: 'article',
         locale: 'tr_TR',
-        images: '/favicon.svg',
       },
       twitter: {
         card: 'summary_large_image',
         title: post.title,
         description: post.description,
         creator: '@luxqrpro',
-        images: '/favicon.svg',
       },
     };
   } catch (error) {

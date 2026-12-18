@@ -11,13 +11,11 @@ export const metadata: Metadata = {
     siteName: 'NedQr',
     locale: 'tr_TR',
     type: 'website',
-    images: '/favicon.svg',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Sıkça Sorulan Sorular | NedQr',
     description: 'NedQr QR kod oluşturucu hakkında merak edilen tüm soruların yanıtları.',
-    images: '/favicon.svg',
   },
 };
 

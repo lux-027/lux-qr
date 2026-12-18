@@ -11,13 +11,11 @@ export const metadata: Metadata = {
     siteName: 'NedQr',
     locale: 'tr_TR',
     type: 'website',
-    images: '/favicon.svg',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Gizlilik Politikası | NedQr',
     description: 'NedQr gizlilik politikası. Verilerinizin nasıl toplandığı, saklandığı ve korunduğu hakkında bilgi edinin.',
-    images: '/favicon.svg',
   },
 };
 

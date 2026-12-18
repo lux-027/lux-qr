@@ -11,13 +11,11 @@ export const metadata: Metadata = {
     siteName: 'NedQR',
     locale: 'tr_TR',
     type: 'website',
-    images: '/favicon.svg',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Ücretsiz Dijital vCard Kartvizit QR Kodu Oluştur - NedQR',
     description: 'Kağıt kartvizitleri bırakın. iOS ve Android uyumlu, tüm iletişim bilgilerinizi içeren modern dijital vCard QR kodunuzu hemen tasarlayın.',
-    images: '/favicon.svg',
   },
 };
 

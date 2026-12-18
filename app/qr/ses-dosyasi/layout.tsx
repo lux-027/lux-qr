@@ -11,13 +11,11 @@ export const metadata: Metadata = {
     siteName: 'NedQR',
     locale: 'tr_TR',
     type: 'website',
-    images: '/favicon.svg',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'MP3 ve Ses Dosyası QR Kod Dönüştürücü - NedQR',
     description: 'Podcast, sesli not ve müzik dosyalarınızı (MP3, WAV) buluta yükleyip menülere veya sergilere özel sesli QR kodlar üretin.',
-    images: '/favicon.svg',
   },
 };
 

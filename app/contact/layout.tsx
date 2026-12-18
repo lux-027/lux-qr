@@ -11,13 +11,11 @@ export const metadata: Metadata = {
     siteName: 'NedQr',
     locale: 'tr_TR',
     type: 'website',
-    images: '/favicon.svg',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'İletişim | NedQr',
     description: 'NedQr ekibiyle iletişime geçin. QR kod oluşturma, iş birliği ve teknik destek için bize ulaşın.',
-    images: '/favicon.svg',
   },
 };
 

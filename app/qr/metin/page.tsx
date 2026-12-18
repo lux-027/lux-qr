@@ -10,12 +10,10 @@ export const metadata: Metadata = {
     description: "Metin içeriğiniz için ücretsiz QR kod oluşturun.",
     url: "https://luxqrpro.site/qr/metin",
     type: "website",
-    images: '/favicon.svg',
   },
   twitter: {
     title: "Metin QR Kod Oluşturucu",
     description: "Metin içeriğiniz için ücretsiz QR kod oluşturun.",
-    images: '/favicon.svg',
   },
 };
 
