@@ -445,7 +445,7 @@ export default function MetinBelgeContent() {
                     </svg>
                   </button>
                 )}
-                <div className="flex gap-3">
+                <div className="flex flex-col md:flex-row gap-3">
                   <div
                     onClick={() => !loading && fileInputRef.current?.click()}
                     className={`flex-1 border-2 border-dashed rounded-2xl p-4 md:p-8 text-center transition-colors ${
