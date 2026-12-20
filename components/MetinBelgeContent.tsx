@@ -508,7 +508,7 @@ export default function MetinBelgeContent() {
                     </p>
                   </div>
                   {selectedType === 'image' && (
-                    <div className="flex flex-col items-center justify-center gap-2">
+                    <div className="flex flex-col items-end justify-center gap-2">
                       <button
                         onClick={() => multiFileInputRef.current?.click()}
                         disabled={uploading || loading}
