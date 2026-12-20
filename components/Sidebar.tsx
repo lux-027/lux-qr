@@ -17,12 +17,12 @@ interface SidebarProps {
 type NavItem = { href: string; label: string; icon: React.ElementType; color: string };
 
 // Fluent nav item — icon on top, label below (Clipchamp-style rail item)
-function NavLink({ item, pathname, onNavigate, compact = false, row = false, trailing }: {
+function NavLink({ item, pathname, onNavigate, compact = false, dense = false, trailing }: {
   item: NavItem;
   pathname: string;
   onNavigate: () => void;
   compact?: boolean;
-  row?: boolean;
+  dense?: boolean;
   trailing?: React.ReactNode;
 }) {
   const isActive = pathname === item.href;
@@ -31,10 +31,10 @@ function NavLink({ item, pathname, onNavigate, compact = false, row = false, tra
     <Link
       href={item.href}
       onClick={onNavigate}
-      className={`relative flex rounded-lg transition-colors duration-150 ${
-        row
-          ? 'flex-row items-center gap-2.5 px-2.5 py-1.5'
-          : `flex-col items-center justify-center gap-1 md:gap-1.5 ${compact ? 'px-2 py-1.5 md:py-2' : 'px-2 py-2 md:py-3'}`
+      className={`relative flex flex-col items-center justify-center rounded-lg transition-colors duration-150 ${
+        dense
+          ? 'gap-0.5 px-1 py-1'
+          : `gap-1 md:gap-1.5 ${compact ? 'px-2 py-1.5 md:py-2' : 'px-2 py-2 md:py-3'}`
       } ${
         isActive
           ? 'bg-white/[0.09] text-white'
@@ -42,10 +42,10 @@ function NavLink({ item, pathname, onNavigate, compact = false, row = false, tra
       }`}
     >
       {isActive && (
-        <span className={`absolute left-0 top-1/2 -translate-y-1/2 w-[3px] rounded-full bg-[#c084fc] ${row ? 'h-4' : 'h-6'}`} />
+        <span className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-5 rounded-full bg-[#c084fc]" />
       )}
-      <item.icon className={`${row ? 'w-4 h-4' : compact ? 'w-3.5 h-3.5 md:w-4 md:h-4' : 'w-4 h-4 md:w-5 md:h-5'} shrink-0 ${isActive ? 'text-[#c084fc]' : item.color}`} />
-      <span className={`${row ? 'text-[11px] text-left' : `${compact ? 'text-[8px] md:text-[9px]' : 'text-[10px] md:text-[11.5px]'} text-center`} font-medium leading-tight flex items-center gap-1`}>
+      <item.icon className={`${dense ? 'w-4 h-4' : compact ? 'w-3.5 h-3.5 md:w-4 md:h-4' : 'w-4 h-4 md:w-5 md:h-5'} shrink-0 ${isActive ? 'text-[#c084fc]' : item.color}`} />
+      <span className={`${dense ? 'text-[8.5px]' : compact ? 'text-[8px] md:text-[9px]' : 'text-[10px] md:text-[11.5px]'} font-medium text-center leading-tight flex items-center gap-1`}>
         {item.label}
         {trailing}
       </span>
@@ -171,28 +171,28 @@ export default function Sidebar({ isOpen, setIsOpen, isCollapsed = false, setIsC
                 item={mainItems[0]}
                 pathname={pathname}
                 onNavigate={() => setIsOpen(false)}
-                row
+                dense
               />
               <button
                 onClick={() => setView('main')}
-                className="w-full flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 mb-1 text-[11px] font-medium text-gray-400 hover:bg-white/[0.05] hover:text-white transition-colors duration-150 border border-dashed border-white/[0.12]"
+                className="w-full flex items-center justify-center gap-1.5 rounded-lg px-2 py-1 mb-1 text-[10px] font-medium text-gray-400 hover:bg-white/[0.05] hover:text-white transition-colors duration-150 border border-dashed border-white/[0.12]"
               >
-                <ArrowLeft className="w-4 h-4 text-[#4cc2ff]" />
+                <ArrowLeft className="w-3.5 h-3.5 text-[#4cc2ff]" />
                 Geri
               </button>
-              <p className="px-2.5 pb-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-gray-600 select-none">Temel</p>
+              <p className="px-2 pb-0.5 text-[8.5px] font-semibold uppercase tracking-[0.14em] text-gray-600 text-center select-none">Temel</p>
               {qrItemsBasic.map((item) => (
                 <NavLink
                   key={item.href}
                   item={item}
                   pathname={pathname}
                   onNavigate={() => setIsOpen(false)}
-                  row
+                  dense
                 />
               ))}
-              <div className="flex items-center gap-2 px-2.5 pt-2 pb-1 select-none">
+              <div className="flex items-center gap-2 px-2 pt-1.5 pb-0.5 select-none">
                 <span className="flex-1 h-px bg-white/[0.08]" />
-                <span className="text-[9px] font-semibold uppercase tracking-[0.14em] text-gray-600">Gelişmiş</span>
+                <span className="text-[8.5px] font-semibold uppercase tracking-[0.14em] text-gray-600">Gelişmiş</span>
                 <span className="flex-1 h-px bg-white/[0.08]" />
               </div>
               {qrItemsAdvanced.map((item) => (
@@ -201,7 +201,7 @@ export default function Sidebar({ isOpen, setIsOpen, isCollapsed = false, setIsC
                   item={item}
                   pathname={pathname}
                   onNavigate={() => setIsOpen(false)}
-                  row
+                  dense
                 />
               ))}
             </nav>
