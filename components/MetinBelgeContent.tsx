@@ -10,7 +10,7 @@ import { showNotification } from '@/components/Notification';
 import QRGenerateButton from '@/components/QRGenerateButton';
 import { supabase } from '@/lib/supabase';
 
-import { DurationPicker, Stepper } from '@/components/QrForm';
+import { DurationPicker } from '@/components/QrForm';
 export default function MetinBelgeContent() {
   const router = useRouter();
   const [selectedType, setSelectedType] = useState<'image' | 'video' | 'file'>('image');
@@ -440,15 +440,27 @@ export default function MetinBelgeContent() {
             </label>
               {selectedType === 'image' && (
                 <div className="mb-3">
-                  <Stepper
-                    value={imageMode}
-                    onChange={handleImageModeChange}
-                    disabled={loading || uploading}
-                    options={[
-                      { value: 'single', label: 'Tekli Resim', icon: ImageIcon },
-                      { value: 'multi', label: 'Çoklu Resim', icon: Images },
-                    ]}
-                  />
+                  <div className="grid grid-cols-2 gap-2">
+                    {([
+                      { value: 'single' as const, label: 'Tekli Resim', icon: ImageIcon },
+                      { value: 'multi' as const, label: 'Çoklu Resim', icon: Images },
+                    ]).map((opt) => (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        onClick={() => handleImageModeChange(opt.value)}
+                        disabled={loading || uploading}
+                        className={`flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-sm font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${
+                          imageMode === opt.value
+                            ? 'border-[#4cc2ff]/60 bg-[#4cc2ff]/10 text-white'
+                            : 'border-white/[0.09] bg-white/[0.03] text-gray-400 hover:text-white hover:bg-white/[0.06]'
+                        }`}
+                      >
+                        <opt.icon className={`w-4 h-4 ${imageMode === opt.value ? 'text-[#4cc2ff]' : ''}`} />
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
                   {imageMode === 'multi' && (
                     <p className="text-gray-500 text-[10px] font-medium tracking-wide uppercase mt-1.5 text-right">En fazla 5 resim</p>
                   )}
