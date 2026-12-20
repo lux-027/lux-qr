@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Type, ImageIcon, Video, FileText, Upload, QrCode, Clock, Shield, Zap, Image as ImageIcon2, X, FolderOpen, Presentation, Users, Building2 } from 'lucide-react';
+import { Type, ImageIcon, Images, Video, FileText, Upload, QrCode, Clock, Shield, Zap, X, FolderOpen, Presentation, Users, Building2 } from 'lucide-react';
 import { useState, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import QrTypeHero from '@/components/QrTypeHero';
@@ -10,12 +10,13 @@ import { showNotification } from '@/components/Notification';
 import QRGenerateButton from '@/components/QRGenerateButton';
 import { supabase } from '@/lib/supabase';
 
-import { DurationPicker } from '@/components/QrForm';
+import { DurationPicker, Stepper } from '@/components/QrForm';
 export default function MetinBelgeContent() {
   const router = useRouter();
   const [selectedType, setSelectedType] = useState<'image' | 'video' | 'file'>('image');
   const [file, setFile] = useState<File | null>(null);
   const [files, setFiles] = useState<File[]>([]);
+  const [imageMode, setImageMode] = useState<'single' | 'multi'>('single');
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [previewUrls, setPreviewUrls] = useState<string[]>([]);
   const [note, setNote] = useState('');
@@ -36,6 +37,15 @@ export default function MetinBelgeContent() {
     setUploadStatus('');
     setShowError(false);
     setUploading(false);
+  };
+
+  const handleImageModeChange = (mode: 'single' | 'multi') => {
+    setImageMode(mode);
+    setFile(null);
+    setFiles([]);
+    setPreviewUrl(null);
+    setPreviewUrls([]);
+    setShowError(false);
   };
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -428,6 +438,22 @@ export default function MetinBelgeContent() {
               <Upload className="w-4 h-4 md:w-5 md:h-5 text-blue-400" />
               Dosya Yükle
             </label>
+              {selectedType === 'image' && (
+                <div className="mb-3">
+                  <Stepper
+                    value={imageMode}
+                    onChange={handleImageModeChange}
+                    disabled={loading || uploading}
+                    options={[
+                      { value: 'single', label: 'Tekli Resim', icon: ImageIcon },
+                      { value: 'multi', label: 'Çoklu Resim', icon: Images },
+                    ]}
+                  />
+                  {imageMode === 'multi' && (
+                    <p className="text-gray-500 text-[10px] font-medium tracking-wide uppercase mt-1.5 text-right">En fazla 5 resim</p>
+                  )}
+                </div>
+              )}
               <div className="relative">
                 {file && (
                   <button
@@ -445,9 +471,9 @@ export default function MetinBelgeContent() {
                     </svg>
                   </button>
                 )}
-                <div className="flex flex-col md:flex-row gap-3">
+                <div className="flex flex-col gap-3">
                   <div
-                    onClick={() => !loading && fileInputRef.current?.click()}
+                    onClick={() => !loading && (selectedType === 'image' && imageMode === 'multi' ? multiFileInputRef : fileInputRef).current?.click()}
                     className={`flex-1 border-2 border-dashed rounded-2xl p-4 md:p-8 text-center transition-colors ${
                       loading ? 'pointer-events-none opacity-50 cursor-not-allowed' : 'cursor-pointer'
                     } ${
@@ -499,7 +525,7 @@ export default function MetinBelgeContent() {
                       <Upload className="w-8 h-8 md:w-12 md:h-12 text-blue-400 mx-auto mb-2 md:mb-4" />
                     )}
                     <p className="text-gray-400 mb-1 md:mb-2 text-sm md:text-base">
-                      {files.length > 0 ? `${files.length} resim seçildi` : file ? file.name : 'Dosya seçmek için tıklayın veya sürükleyin'}
+                      {files.length > 0 ? `${files.length} resim seçildi` : file ? file.name : selectedType === 'image' && imageMode === 'multi' ? 'Resimler seçmek için tıklayın veya sürükleyin' : 'Dosya seçmek için tıklayın veya sürükleyin'}
                     </p>
                     <p className="text-gray-400 text-xs md:text-sm">
                       {selectedType === 'image' && 'PNG, JPG, GIF (max 10MB)'}
@@ -507,30 +533,6 @@ export default function MetinBelgeContent() {
                       {selectedType === 'file' && 'PDF, DOCX, TXT (max 10MB)'}
                     </p>
                   </div>
-                  {selectedType === 'image' && (
-                    <div className="flex flex-col items-end justify-center gap-2">
-                      <button
-                        onClick={() => multiFileInputRef.current?.click()}
-                        disabled={uploading || loading}
-                        className="group relative overflow-hidden flex items-center gap-3 pl-3 pr-5 py-2.5 rounded-2xl font-semibold transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed hover:scale-[1.04] active:scale-[0.97]"
-                        style={{
-                          background: 'linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%)',
-                          boxShadow: '0 4px 16px rgba(99,102,241,0.35), inset 0 1px 0 rgba(255,255,255,0.08)',
-                        }}
-                      >
-                        {/* shimmer sweep */}
-                        <span className="absolute inset-0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none" />
-                        {/* icon stack badge */}
-                        <span className="relative flex-shrink-0 w-8 h-8 rounded-xl flex items-center justify-center"
-                          style={{ background: 'rgba(255,255,255,0.18)', backdropFilter: 'blur(4px)' }}>
-                          <ImageIcon2 className="w-4 h-4 text-white drop-shadow" />
-                          <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#262626] text-blue-400 text-[9px] font-black flex items-center justify-center shadow-sm">5</span>
-                        </span>
-                        <span className="text-white text-sm font-semibold drop-shadow-sm">Çoklu Resim</span>
-                      </button>
-                      <p className="text-gray-400 text-[10px] font-medium tracking-wide uppercase">En fazla 5 resim</p>
-                    </div>
-                  )}
                 </div>
               </div>
               {showError && (

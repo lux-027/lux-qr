@@ -46,6 +46,46 @@ const DURATION_OPTIONS: { value: Expiration; label: string; icon: LucideIcon }[]
   { value: '12months', label: '12 Ay', icon: CalendarRange },
 ];
 
+// Generic flat ‹ › stepper — same shell as DurationPicker
+export function Stepper<T extends string>({ value, options, onChange, disabled }: {
+  value: T;
+  options: { value: T; label: string; icon: LucideIcon }[];
+  onChange: (v: T) => void;
+  disabled?: boolean;
+}) {
+  const idx = Math.max(0, options.findIndex((o) => o.value === value));
+  const current = options[idx];
+  const CurrentIcon = current.icon;
+  const arrowCls = 'w-9 h-10 shrink-0 flex items-center justify-center rounded-md text-gray-400 hover:text-white hover:bg-white/[0.08] transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-gray-400';
+  return (
+    <div className="flex items-center gap-2 rounded-lg border border-white/[0.09] bg-white/[0.03] px-2 py-1.5">
+      <button
+        type="button"
+        onClick={() => onChange(options[(idx - 1 + options.length) % options.length].value)}
+        disabled={disabled}
+        className={arrowCls}
+        aria-label="Önceki seçenek"
+      >
+        <ChevronLeft className="w-4 h-4" />
+      </button>
+      <div className="flex-1 flex items-center justify-center gap-2 min-w-0">
+        <CurrentIcon className="w-4 h-4 text-[#4cc2ff] shrink-0" />
+        <span className="text-sm font-medium text-white truncate">{current.label}</span>
+        <span className="text-[10px] text-gray-500 shrink-0">{idx + 1}/{options.length}</span>
+      </div>
+      <button
+        type="button"
+        onClick={() => onChange(options[(idx + 1) % options.length].value)}
+        disabled={disabled}
+        className={arrowCls}
+        aria-label="Sonraki seçenek"
+      >
+        <ChevronRight className="w-4 h-4" />
+      </button>
+    </div>
+  );
+}
+
 // Unified flat duration picker — ‹ › stepper (Fluent, single accent)
 export function DurationPicker({ value, onChange, disabled }: {
   value: string;
