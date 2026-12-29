@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ShoppingBag, ShoppingCart, X, Menu, ChevronRight, Sparkles, ArrowLeft, MapPin, Phone, Home, LayoutGrid, Info, ExternalLink, Navigation, CheckCircle, Handshake, Globe, Users, Building, Coffee, UtensilsCrossed, Store, Smartphone, Scissors, Share2, Copy, Check, Plus, Minus, Trash2 } from 'lucide-react';
 import { showNotification } from '@/components/Notification';
@@ -46,6 +47,7 @@ const fallbackImg = `data:image/svg+xml,${encodeURIComponent(
 )}`;
 
 export default function MenuPage({ params }: { params: { id: string } }) {
+  const router = useRouter();
   const [pl, setPl] = useState<PriceListData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -78,7 +80,18 @@ export default function MenuPage({ params }: { params: { id: string } }) {
       }
     };
     fetchData();
+
+    try {
+      const raw = sessionStorage.getItem(`menu-cart:${params.id}`);
+      if (raw) setCart(JSON.parse(raw));
+    } catch {}
   }, [params.id]);
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(`menu-cart:${params.id}`, JSON.stringify(cart));
+    } catch {}
+  }, [cart, params.id]);
 
   if (loading) {
     return (
@@ -123,6 +136,10 @@ export default function MenuPage({ params }: { params: { id: string } }) {
     setActiveTab(id);
     if (id === 'home') {
       goHome();
+      return;
+    }
+    if (id === 'menu') {
+      router.push(`/menu/${params.id}/items`);
       return;
     }
 
