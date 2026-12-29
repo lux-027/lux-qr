@@ -524,19 +524,19 @@ export default function FiyatListesiContent() {
       {/* Brand Info Card */}
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
         <div className="card-premium p-4 md:p-8">
-          <div className="flex items-center justify-between mb-4 md:mb-6">
-            <div className="flex items-center gap-2 md:gap-3">
-              <div className="p-2 md:p-3 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 shadow-lg">
+          <div className="flex items-center justify-between gap-2 mb-4 md:mb-6">
+            <div className="flex items-center gap-2 md:gap-3 min-w-0">
+              <div className="p-2 md:p-3 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 shadow-lg flex-shrink-0">
                 <ShoppingBag className="w-4 h-4 md:w-6 md:h-6 text-white" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <h2 className="text-base md:text-xl font-bold text-white">Marka Bilgileri</h2>
                 <p className="text-gray-400 text-xs hidden md:block">Marka, kategori ve ürünlerinizi ekleyin</p>
               </div>
             </div>
             <button
               onClick={fillDemo}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-white text-xs font-bold transition-all hover:-translate-y-0.5 duration-200"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-white text-xs font-bold transition-all hover:-translate-y-0.5 duration-200 flex-shrink-0"
               style={{ background: 'linear-gradient(135deg,#f59e0b,#f97316,#ef4444)', boxShadow: '0 4px 14px rgba(249,115,22,0.40), inset 0 1px 0 rgba(255,255,255,0.08)' }}
             >
               <Wand2 className="w-3.5 h-3.5" />
@@ -781,7 +781,7 @@ export default function FiyatListesiContent() {
       {/* Categories Overview */}
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
         <div className="card-premium p-4 md:p-10">
-          <div className="flex items-center justify-between mb-6 md:mb-8">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6 md:mb-8">
             <div className="flex items-center gap-3">
               <div className="p-2.5 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 shadow-lg shadow-orange-500/30">
                 <Layers className="w-5 h-5 text-white" />
@@ -796,7 +796,7 @@ export default function FiyatListesiContent() {
                 setManagerOpen(true);
                 if (!managerSelectedCatId && priceList.categories.length > 0) setManagerSelectedCatId(priceList.categories[0].id);
               }}
-              className="group relative overflow-hidden flex items-center gap-2 pl-3 pr-4 py-2 rounded-2xl text-sm font-semibold transition-all duration-200 hover:scale-105 active:scale-95"
+              className="group relative overflow-hidden flex items-center justify-center gap-2 pl-3 pr-4 py-2.5 sm:py-2 rounded-2xl text-sm font-semibold transition-all duration-200 hover:scale-105 active:scale-95 self-stretch sm:self-auto flex-shrink-0"
               style={{
                 background: 'linear-gradient(135deg,#f97316,#f59e0b)',
                 boxShadow: '0 4px 14px rgba(249,115,22,0.4), inset 0 1px 0 rgba(255,255,255,0.08)',
@@ -1263,7 +1263,7 @@ function CategoryManagerModal({
 
         <div className="flex-1 flex flex-col md:flex-row min-h-0">
           {/* Left: categories */}
-          <div className="md:w-72 border-b md:border-b-0 md:border-r border-white/10 flex flex-col min-h-0">
+          <div className="md:w-72 max-h-[38%] md:max-h-none border-b md:border-b-0 md:border-r border-white/10 flex flex-col min-h-0 flex-shrink-0 md:flex-shrink">
             <div className="p-4 border-b border-white/10">
               <div className="flex items-center gap-2">
                 <input
