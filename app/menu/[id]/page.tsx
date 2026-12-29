@@ -834,7 +834,7 @@ export default function MenuPage({ params }: { params: { id: string } }) {
                         luxqrpro.site <ExternalLink className="w-3.5 h-3.5" />
                       </a>
                       <a
-                        href="https://www.instagram.com/lux.studio.inc/"
+                        href="https://www.instagram.com/ned.studio.inc/"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 text-sm font-bold text-pink-400 hover:text-pink-500 transition-colors bg-pink-500/10 rounded-xl px-3 py-2"
