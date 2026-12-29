@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation';
 import QrTypeHero from '@/components/QrTypeHero';
 import { QrUseCases, QrHowItWorks } from '@/components/QrExtras';
 import { showNotification } from '@/components/Notification';
+import { imageFileToDataUrl } from '@/lib/imageDataUrl';
 import QRGenerateButton from '@/components/QRGenerateButton';
 
 import { DurationPicker } from '@/components/QrForm';
@@ -91,12 +92,9 @@ export default function KartvizitContent() {
     const file = e.target.files?.[0];
     if (!file) return;
     setPhotoUploading(true);
-    const fd = new FormData();
-    fd.append('file', file);
     try {
-      const res = await fetch('/api/upload', { method: 'POST', body: fd });
-      const data = await res.json();
-      if (data.url) setPhotoUrl(data.url);
+      const dataUrl = await imageFileToDataUrl(file, 512);
+      setPhotoUrl(dataUrl);
     } catch {
       showNotification('Resim yüklenemedi', 'error');
     } finally {

@@ -11,6 +11,8 @@ import {
   MapPin, Phone, Globe, Instagram, Link2
 } from 'lucide-react';
 import QrTypeHero from '@/components/QrTypeHero';
+import { imageFileToDataUrl } from '@/lib/imageDataUrl';
+import { showNotification } from '@/components/Notification';
 
 import { DurationPicker } from '@/components/QrForm';
 interface MenuItem {
@@ -295,17 +297,15 @@ export default function FiyatListesiContent() {
     setLogoPreview(localUrl);
     setLogoUploading(true);
     try {
-      const fd = new FormData();
-      fd.append('file', file);
-      const res = await fetch('/api/upload', { method: 'POST', body: fd });
-      const data = await res.json();
-      if (data.url) {
-        setPriceList((p) => ({ ...p, logoUrl: data.url }));
-        setLogoPreview('');
-        URL.revokeObjectURL(localUrl);
-      }
+      const dataUrl = await imageFileToDataUrl(file, 384);
+      setPriceList((p) => ({ ...p, logoUrl: dataUrl }));
+      setLogoPreview('');
+      URL.revokeObjectURL(localUrl);
     } catch (err) {
       console.error('Logo upload error:', err);
+      showNotification('Logo yüklenemedi', 'error');
+      setLogoPreview('');
+      URL.revokeObjectURL(localUrl);
     } finally {
       setLogoUploading(false);
     }
@@ -340,19 +340,20 @@ export default function FiyatListesiContent() {
     }));
     setCatUploading(catId);
     try {
-      const fd = new FormData();
-      fd.append('file', file);
-      const res = await fetch('/api/upload', { method: 'POST', body: fd });
-      const data = await res.json();
-      if (data.url) {
-        setPriceList((prev) => ({
-          ...prev,
-          categories: prev.categories.map((c) => c.id === catId ? { ...c, imageUrl: data.url } : c),
-        }));
-        URL.revokeObjectURL(localUrl);
-      }
+      const dataUrl = await imageFileToDataUrl(file, 640);
+      setPriceList((prev) => ({
+        ...prev,
+        categories: prev.categories.map((c) => c.id === catId ? { ...c, imageUrl: dataUrl } : c),
+      }));
+      URL.revokeObjectURL(localUrl);
     } catch (err) {
       console.error('Category image upload error:', err);
+      showNotification('Resim yüklenemedi', 'error');
+      setPriceList((prev) => ({
+        ...prev,
+        categories: prev.categories.map((c) => c.id === catId ? { ...c, imageUrl: '' } : c),
+      }));
+      URL.revokeObjectURL(localUrl);
     } finally {
       setCatUploading(null);
     }
@@ -411,11 +412,14 @@ export default function FiyatListesiContent() {
     setItemModal((p) => p ? { ...p, item: { ...p.item, imageUrl: local } } : null);
     setItemModalUploading(true);
     try {
-      const fd = new FormData(); fd.append('file', file);
-      const res = await fetch('/api/upload', { method: 'POST', body: fd });
-      const data = await res.json();
-      if (data.url) { setItemModal((p) => p ? { ...p, item: { ...p.item, imageUrl: data.url } } : null); URL.revokeObjectURL(local); }
-    } catch { /* ignore */ } finally { setItemModalUploading(false); }
+      const dataUrl = await imageFileToDataUrl(file, 512);
+      setItemModal((p) => p ? { ...p, item: { ...p.item, imageUrl: dataUrl } } : null);
+      URL.revokeObjectURL(local);
+    } catch {
+      showNotification('Resim yüklenemedi', 'error');
+      setItemModal((p) => p ? { ...p, item: { ...p.item, imageUrl: '' } } : null);
+      URL.revokeObjectURL(local);
+    } finally { setItemModalUploading(false); }
   };
 
   const handleItemImageUpload = async (catId: string, itemId: string, e: React.ChangeEvent<HTMLInputElement>) => {
@@ -425,16 +429,14 @@ export default function FiyatListesiContent() {
     updateItem(catId, itemId, 'imageUrl', localUrl);
     setItemUploading(itemId);
     try {
-      const fd = new FormData();
-      fd.append('file', file);
-      const res = await fetch('/api/upload', { method: 'POST', body: fd });
-      const data = await res.json();
-      if (data.url) {
-        updateItem(catId, itemId, 'imageUrl', data.url);
-        URL.revokeObjectURL(localUrl);
-      }
+      const dataUrl = await imageFileToDataUrl(file, 512);
+      updateItem(catId, itemId, 'imageUrl', dataUrl);
+      URL.revokeObjectURL(localUrl);
     } catch (err) {
       console.error('Item image upload error:', err);
+      showNotification('Resim yüklenemedi', 'error');
+      updateItem(catId, itemId, 'imageUrl', '');
+      URL.revokeObjectURL(localUrl);
     } finally {
       setItemUploading(null);
     }

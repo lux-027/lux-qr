@@ -113,6 +113,8 @@ const addQr = async ({ id, content, contentType, fileName = null, filePath = nul
 };
 
 // ---------- demo files ----------
+const avatarPng = makePng(128, 128, grad([76, 194, 255], [168, 85, 247]));
+const avatarDataUri = `data:image/png;base64,${avatarPng.toString('base64')}`;
 const img1 = await uploadToKv('demo-resim-1.png', makePng(480, 240, grad([99, 102, 241], [168, 85, 247])), 'image/png');
 const img2 = await uploadToKv('demo-resim-2.png', makePng(480, 240, grad([16, 185, 129], [6, 182, 212])), 'image/png');
 const img3 = await uploadToKv('demo-resim-3.png', makePng(480, 240, grad([245, 158, 11], [239, 68, 68])), 'image/png');
@@ -151,7 +153,8 @@ const demos = [
   { key: 'kartvizit', title: 'Kartvizit', id: u(), contentType: 'text',
     content: ['BEGIN:VCARD', 'VERSION:3.0', 'FN:Demo Kullanıcı', 'N:Kullanıcı;Demo;;;',
       'TEL:+905551112233', 'EMAIL:demo@nedqr.site', 'ORG:NedQr Demo', 'TITLE:Demo Ünvan',
-      'URL:https://luxqrpro.site', 'ADR:;;Demo Adres;;;;', 'END:VCARD'].join('\n'),
+      'URL:https://luxqrpro.site', 'ADR:;;Demo Adres;;;;',
+      `PHOTO;VALUE=URI:${avatarDataUri}`, 'END:VCARD'].join('\n'),
     note: 'Demo kartvizit' },
   { key: 'sosyal', title: 'Sosyal Medya', id: u(), contentType: 'text',
     content: 'https://www.instagram.com/nedqr', note: 'Demo sosyal medya' },

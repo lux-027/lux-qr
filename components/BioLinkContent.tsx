@@ -6,6 +6,7 @@ import { User, Link as LinkIcon, Plus, Trash2, ArrowRight, Loader2, Image as Ima
 import QrTypeHero from '@/components/QrTypeHero';
 import { useRouter } from 'next/navigation';
 import { showNotification } from '@/components/Notification';
+import { imageFileToDataUrl } from '@/lib/imageDataUrl';
 import { getBioTheme, getLinkIcon } from '@/lib/bioTheme';
 
 import { DurationPicker } from '@/components/QrForm';
@@ -82,18 +83,11 @@ export default function BioLinkContent() {
     if (!file) return;
     setLogoUploading(true);
     try {
-      const formData = new FormData();
-      formData.append('file', file);
-      const res = await fetch('/api/upload', { method: 'POST', body: formData });
-      const result = await res.json();
-      if (result.success && result.url) {
-        setData((p) => ({ ...p, logoUrl: result.url }));
-        showNotification('Logo yüklendi', 'success');
-      } else {
-        showNotification('Logo yüklenemedi', 'error');
-      }
+      const dataUrl = await imageFileToDataUrl(file, 384);
+      setData((p) => ({ ...p, logoUrl: dataUrl }));
+      showNotification('Logo yüklendi', 'success');
     } catch (err) {
-      showNotification('Bir hata oluştu', 'error');
+      showNotification('Logo yüklenemedi', 'error');
     } finally {
       setLogoUploading(false);
     }
