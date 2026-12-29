@@ -740,8 +740,8 @@ export default function MenuPage({ params }: { params: { id: string } }) {
                     <h2 className="text-sm font-bold text-white uppercase tracking-wider">Hakkımızda</h2>
                   </div>
 
-                  {/* User brand card (gray glass) */}
-                  <div className="relative overflow-hidden rounded-lg bg-gradient-to-br from-gray-50/90 to-white/80 backdrop-blur border border-white/[0.08] shadow-sm p-4 mb-4">
+                  {/* User brand card */}
+                  <div className="relative overflow-hidden rounded-lg bg-[#2c2c2c] border border-white/[0.08] p-4 mb-4">
                     <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-400 to-amber-500" />
                     <div className="flex items-center gap-3 mb-3">
                       {pl.logoUrl ? (
@@ -767,7 +767,7 @@ export default function MenuPage({ params }: { params: { id: string } }) {
                     )}
                     <div className="space-y-2">
                       {pl.phone && (
-                        <a href={`tel:${pl.phone}`} className="flex items-center gap-2.5 text-sm font-medium text-gray-400 hover:text-orange-400 transition-colors bg-[#262626]/60 rounded-xl px-3 py-2">
+                        <a href={`tel:${pl.phone}`} className="flex items-center gap-2.5 text-sm font-medium text-gray-300 hover:text-orange-400 transition-colors bg-[#262626] border border-white/[0.06] rounded-xl px-3 py-2">
                           <Phone className="w-4 h-4 text-orange-500" /> {pl.phone}
                         </a>
                       )}
@@ -780,7 +780,7 @@ export default function MenuPage({ params }: { params: { id: string } }) {
                           }
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-2.5 text-sm font-medium text-gray-400 hover:text-orange-400 transition-colors bg-[#262626]/60 rounded-xl px-3 py-2"
+                          className="flex items-center gap-2.5 text-sm font-medium text-gray-300 hover:text-orange-400 transition-colors bg-[#262626] border border-white/[0.06] rounded-xl px-3 py-2"
                         >
                           <ExternalLink className="w-4 h-4 text-orange-500" /> Instagram
                         </a>
@@ -790,7 +790,7 @@ export default function MenuPage({ params }: { params: { id: string } }) {
                           href={pl.website.startsWith('http') ? pl.website : `https://${pl.website}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-2.5 text-sm font-medium text-gray-400 hover:text-orange-400 transition-colors bg-[#262626]/60 rounded-xl px-3 py-2"
+                          className="flex items-center gap-2.5 text-sm font-medium text-gray-300 hover:text-orange-400 transition-colors bg-[#262626] border border-white/[0.06] rounded-xl px-3 py-2"
                         >
                           <Globe className="w-4 h-4 text-orange-500" /> Web Sitesi
                         </a>
@@ -806,8 +806,8 @@ export default function MenuPage({ params }: { params: { id: string } }) {
                     </div>
                   </div>
 
-                  {/* NedQr card (gray glass) */}
-                  <div className="relative overflow-hidden rounded-lg bg-gradient-to-br from-gray-50/90 to-white/80 backdrop-blur border border-white/[0.08] shadow-sm p-4">
+                  {/* NedQr card */}
+                  <div className="relative overflow-hidden rounded-lg bg-[#2c2c2c] border border-white/[0.08] p-4">
                     <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-purple-500" />
                     <div className="flex items-center gap-3 mb-3">
                       <img
