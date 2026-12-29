@@ -2,11 +2,12 @@
 
 import { motion } from 'framer-motion';
 import { Share2, Instagram, Facebook, Youtube, Clock, Shield, Zap, Video, FileText, Music, QrCode, CalendarDays, X as XIcon, Linkedin, MessageCircle, MapPin, Star, Store, Megaphone } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import QrTypeHero from '@/components/QrTypeHero';
 import { QrUseCases, QrHowItWorks } from '@/components/QrExtras';
 import { showNotification } from '@/components/Notification';
+import { saveQrDraft, loadQrDraft } from '@/lib/qrDraft';
 import QRGenerateButton from '@/components/QRGenerateButton';
 import { SOCIAL_PLATFORM_SEO, type SocialPlatform } from '@/lib/socialPlatformSeo';
 
@@ -25,6 +26,16 @@ export default function SosyalMedyaContent({ initialPlatform }: SosyalMedyaConte
   const [expiration, setExpiration] = useState<'1day' | '1week' | '1month' | '3months' | '6months' | '12months'>('1day');
   const [loading, setLoading] = useState(false);
   const [validationError, setValidationError] = useState(false);
+
+  useEffect(() => {
+    const d = loadQrDraft<{ selectedPlatform: SocialPlatform; url: string; note: string; expiration: typeof expiration }>('sosyal-medya');
+    if (d) {
+      if (d.selectedPlatform) setSelectedPlatform(d.selectedPlatform);
+      setUrl(d.url || '');
+      setNote(d.note || '');
+      if (d.expiration) setExpiration(d.expiration);
+    }
+  }, []);
 
   const validateSocialMediaUrl = (platform: string, url: string): boolean => {
     const urlLower = url.toLowerCase();
@@ -99,6 +110,7 @@ export default function SosyalMedyaContent({ initialPlatform }: SosyalMedyaConte
 
       const data = await response.json();
       if (data.success) {
+        saveQrDraft('sosyal-medya', '/qr/sosyal-medya', { selectedPlatform, url, note, expiration }, data.id);
         router.push(`/qr/${data.id}`);
       }
     } catch (error) {

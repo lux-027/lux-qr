@@ -2,11 +2,12 @@
 
 import { motion } from 'framer-motion';
 import { Mic, Clock, Shield, Zap, Upload, FileText, Square, X, Play, QrCode, Music, AudioLines, Landmark, Gift } from 'lucide-react';
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import QrTypeHero from '@/components/QrTypeHero';
 import { QrUseCases, QrHowItWorks } from '@/components/QrExtras';
 import { showNotification } from '@/components/Notification';
+import { saveQrDraft, loadQrDraft } from '@/lib/qrDraft';
 import QRGenerateButton from '@/components/QRGenerateButton';
 
 import { DurationPicker } from '@/components/QrForm';
@@ -27,6 +28,14 @@ export default function SesDosyasiContent() {
   const audioChunksRef = useRef<Blob[]>([]);
   const recordingIntervalRef = useRef<NodeJS.Timeout | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const d = loadQrDraft<{ note: string; expiration: typeof expiration }>('ses-dosyasi');
+    if (d) {
+      setNote(d.note || '');
+      if (d.expiration) setExpiration(d.expiration);
+    }
+  }, []);
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
@@ -169,6 +178,7 @@ export default function SesDosyasiContent() {
 
       const data = await response.json();
       if (data.success) {
+        saveQrDraft('ses-dosyasi', '/qr/ses-dosyasi', { note, expiration }, data.id);
         router.push(`/qr/${data.id}`);
       }
     } catch (error) {

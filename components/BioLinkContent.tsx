@@ -1,11 +1,12 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { User, Link as LinkIcon, Plus, Trash2, ArrowRight, Loader2, Image as ImageIcon, QrCode, ExternalLink, Palette, RefreshCcw, Sparkles, Briefcase, Calendar, Store, Heart, Share2, Clock, Eye } from 'lucide-react';
 import QrTypeHero from '@/components/QrTypeHero';
 import { useRouter } from 'next/navigation';
 import { showNotification } from '@/components/Notification';
+import { saveQrDraft, loadQrDraft } from '@/lib/qrDraft';
 import { imageFileToDataUrl } from '@/lib/imageDataUrl';
 import { getBioTheme, getLinkIcon } from '@/lib/bioTheme';
 
@@ -78,6 +79,14 @@ export default function BioLinkContent() {
   const bioTheme = getBioTheme(data.background);
   const [expiration, setExpiration] = useState<'1day' | '1week' | '1month' | '3months' | '6months' | '12months'>('3months');
 
+  useEffect(() => {
+    const d = loadQrDraft<{ data: BioLinkData; expiration: typeof expiration }>('bio-link');
+    if (d) {
+      if (d.data) setData(d.data);
+      if (d.expiration) setExpiration(d.expiration);
+    }
+  }, []);
+
   const handleLogoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -132,6 +141,7 @@ export default function BioLinkContent() {
       });
       const result = await res.json();
       if (result.success && result.id) {
+        saveQrDraft('bio-link', '/qr/bio-link', { data, expiration }, result.id);
         router.push(`/qr/${result.id}`);
         showNotification('Bio link QR kodu oluşturuldu', 'success');
       } else {

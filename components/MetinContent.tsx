@@ -2,11 +2,12 @@
 
 import { motion } from 'framer-motion';
 import { Type, QrCode, Clock, Shield, Zap, FileText, CalendarDays, GraduationCap, Printer, Briefcase } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import QrTypeHero from '@/components/QrTypeHero';
 import { QrUseCases, QrHowItWorks } from '@/components/QrExtras';
 import { showNotification } from '@/components/Notification';
+import { saveQrDraft, loadQrDraft } from '@/lib/qrDraft';
 import QRGenerateButton from '@/components/QRGenerateButton';
 
 import { DurationPicker } from '@/components/QrForm';
@@ -17,6 +18,15 @@ export default function MetinContent() {
   const [expiration, setExpiration] = useState<'1day' | '1week' | '1month' | '3months' | '6months' | '12months'>('1day');
   const [loading, setLoading] = useState(false);
   const [showError, setShowError] = useState(false);
+
+  useEffect(() => {
+    const d = loadQrDraft<{ textContent: string; note: string; expiration: typeof expiration }>('metin');
+    if (d) {
+      setTextContent(d.textContent || '');
+      setNote(d.note || '');
+      if (d.expiration) setExpiration(d.expiration);
+    }
+  }, []);
 
   const handleGenerate = async () => {
     if (!textContent.trim()) {
@@ -51,6 +61,7 @@ export default function MetinContent() {
 
       const data = await response.json();
       if (data.success) {
+        saveQrDraft('metin', '/qr/metin', { textContent, note, expiration }, data.id);
         router.push(`/qr/${data.id}`);
       } else {
         showNotification(data.error || 'QR kod oluşturulamadı', 'error');

@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation';
 import QrTypeHero from '@/components/QrTypeHero';
 import { QrUseCases, QrHowItWorks } from '@/components/QrExtras';
 import { showNotification } from '@/components/Notification';
+import { saveQrDraft, loadQrDraft } from '@/lib/qrDraft';
 import { imageFileToDataUrl } from '@/lib/imageDataUrl';
 import QRGenerateButton from '@/components/QRGenerateButton';
 
@@ -31,6 +32,16 @@ export default function KartvizitContent() {
   const [showError, setShowError] = useState(false);
   const [photoUrl, setPhotoUrl] = useState('');
   const [photoUploading, setPhotoUploading] = useState(false);
+
+  useEffect(() => {
+    const d = loadQrDraft<{ formData: typeof formData; photoUrl: string; note: string; expiration: typeof expiration }>('kartvizit');
+    if (d) {
+      if (d.formData) setFormData(d.formData);
+      if (d.photoUrl) setPhotoUrl(d.photoUrl);
+      setNote(d.note || '');
+      if (d.expiration) setExpiration(d.expiration);
+    }
+  }, []);
   const photoInputRef = useRef<HTMLInputElement>(null);
   const titleDropdownRef = useRef<HTMLDivElement>(null);
 
@@ -154,6 +165,7 @@ END:VCARD`;
 
       const data = await response.json();
       if (data.success) {
+        saveQrDraft('kartvizit', '/qr/kartvizit', { formData, photoUrl, note, expiration }, data.id);
         router.push(`/qr/${data.id}`);
       }
     } catch (error) {

@@ -1,13 +1,14 @@
 'use client';
 
 import { motion, AnimatePresence } from 'framer-motion';
-import { Check, Download, Share2, Copy, Printer, QrCode, ArrowRight, Home, Wifi, FileText, Image as ImageIcon, Video, File as FileIcon, Link as LinkIcon, Building2, Phone, Mail, Globe, MapPin, Lock, Key, EyeOff, Instagram, Facebook, Youtube, User, ChevronLeft, ChevronRight, Landmark, Mic, Type, ShoppingBag, ExternalLink, Plus, MoreHorizontal, X } from 'lucide-react';
+import { Check, Download, Share2, Copy, Printer, QrCode, ArrowRight, Home, Wifi, FileText, Image as ImageIcon, Video, File as FileIcon, Link as LinkIcon, Building2, Phone, Mail, Globe, MapPin, Lock, Key, EyeOff, Instagram, Facebook, Youtube, User, ChevronLeft, ChevronRight, Landmark, Mic, Type, ShoppingBag, ExternalLink, Plus, MoreHorizontal, X, Pencil } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import QRCode from 'qrcode';
 import QRCodeStyling from 'qr-code-styling';
 import { getLinkIcon } from '@/lib/bioTheme';
+import { getDraftPathForQr } from '@/lib/qrDraft';
 
 export default function QRResultPage({ params }: { params: { id: string } }) {
   const router = useRouter();
@@ -20,6 +21,11 @@ export default function QRResultPage({ params }: { params: { id: string } }) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [showOtherActions, setShowOtherActions] = useState(false);
   const [qrColor, setQrColor] = useState<'black' | 'neon' | 'sunset' | 'arctic' | 'berry'>('black');
+  const [draftPath, setDraftPath] = useState<string | null>(null);
+
+  useEffect(() => {
+    setDraftPath(getDraftPathForQr(params.id));
+  }, [params.id]);
 
   const getNedCenterLogo = (textColor: string) =>
     `data:image/svg+xml;base64,${typeof window !== 'undefined' ? btoa(`<svg xmlns="http://www.w3.org/2000/svg" width="220" height="100"><rect width="220" height="100" rx="28" fill="#ffffff"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Impact, 'Arial Black', 'Franklin Gothic Bold', sans-serif" font-size="52" fill="${textColor}" letter-spacing="16">N E D</text></svg>`) : ''}`;
@@ -1145,6 +1151,16 @@ export default function QRResultPage({ params }: { params: { id: string } }) {
                   <QrCode className="w-4 h-4 md:w-5 md:h-5" />
                   <span>QR Paylaş</span>
                 </button>
+
+                {draftPath && (
+                  <button
+                    onClick={() => router.push(draftPath)}
+                    className="btn-secondary flex items-center gap-2 px-4 md:px-6 py-2 rounded-lg text-sm md:text-base"
+                  >
+                    <Pencil className="w-4 h-4 md:w-5 md:h-5" />
+                    <span className="font-medium">Düzenle</span>
+                  </button>
+                )}
 
                 <button
                   onClick={() => router.push('/qr/resim-video-belge')}

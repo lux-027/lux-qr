@@ -13,6 +13,7 @@ import {
 import QrTypeHero from '@/components/QrTypeHero';
 import { imageFileToDataUrl } from '@/lib/imageDataUrl';
 import { showNotification } from '@/components/Notification';
+import { saveQrDraft, loadQrDraft } from '@/lib/qrDraft';
 
 import { DurationPicker } from '@/components/QrForm';
 interface MenuItem {
@@ -92,6 +93,14 @@ export default function FiyatListesiContent() {
     instagram: '',
     website: '',
   });
+
+  useEffect(() => {
+    const d = loadQrDraft<{ priceList: PriceListData; expiration: string }>('fiyat-listesi');
+    if (d) {
+      if (d.priceList) setPriceList(d.priceList);
+      if (d.expiration) setExpiration(d.expiration);
+    }
+  }, []);
 
   const demoScenarios: Array<{ brandName: string; brandDescription: string; currency: string; categories: Array<{ name: string; imageUrl: string; items: Array<{ name: string; price: string; discount: string; description: string; imageUrl: string }> }> }> = [
     {
@@ -487,6 +496,7 @@ export default function FiyatListesiContent() {
       const data = await res.json();
       if (data.success) {
         setGeneratedUrl(data.viewUrl);
+        saveQrDraft('fiyat-listesi', '/qr/fiyat-listesi', { priceList, expiration }, data.id);
         router.push(`/qr/${data.id}`);
       }
     } catch (err) {

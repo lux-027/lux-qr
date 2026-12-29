@@ -2,11 +2,12 @@
 
 import { motion } from 'framer-motion';
 import { Type, ImageIcon, Images, Video, FileText, Upload, QrCode, Clock, Shield, Zap, X, FolderOpen, Presentation, Users, Building2 } from 'lucide-react';
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import QrTypeHero from '@/components/QrTypeHero';
 import { QrUseCases, QrHowItWorks } from '@/components/QrExtras';
 import { showNotification } from '@/components/Notification';
+import { saveQrDraft, loadQrDraft } from '@/lib/qrDraft';
 import QRGenerateButton from '@/components/QRGenerateButton';
 import { supabase } from '@/lib/supabase';
 
@@ -27,6 +28,16 @@ export default function MetinBelgeContent() {
   const [showError, setShowError] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const multiFileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const d = loadQrDraft<{ selectedType: typeof selectedType; imageMode: typeof imageMode; note: string; expiration: typeof expiration }>('resim-video-belge');
+    if (d) {
+      if (d.selectedType) setSelectedType(d.selectedType);
+      if (d.imageMode) setImageMode(d.imageMode);
+      setNote(d.note || '');
+      if (d.expiration) setExpiration(d.expiration);
+    }
+  }, []);
 
   const handleTypeChange = (type: 'image' | 'video' | 'file') => {
     setSelectedType(type);
@@ -311,6 +322,7 @@ export default function MetinBelgeContent() {
 
       const data = await response.json();
       if (data.success) {
+        saveQrDraft('resim-video-belge', '/qr/resim-video-belge', { selectedType, imageMode, note, expiration }, data.id);
         router.push(`/qr/${data.id}`);
       } else {
         showNotification(data.error || 'QR kod oluşturulamadı', 'error');

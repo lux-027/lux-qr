@@ -2,11 +2,12 @@
 
 import { motion } from 'framer-motion';
 import { Wifi, Clock, Shield, Zap, HelpCircle, FileText, Eye, EyeOff, Lock as LockIcon, QrCode, CalendarDays, Coffee, Hotel, Briefcase } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import QrTypeHero from '@/components/QrTypeHero';
 import { QrUseCases, QrHowItWorks } from '@/components/QrExtras';
 import { showNotification } from '@/components/Notification';
+import { saveQrDraft, loadQrDraft } from '@/lib/qrDraft';
 import QRGenerateButton from '@/components/QRGenerateButton';
 
 import { DurationPicker } from '@/components/QrForm';
@@ -24,6 +25,15 @@ export default function WifiContent() {
   const [showTooltip, setShowTooltip] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showError, setShowError] = useState(false);
+
+  useEffect(() => {
+    const d = loadQrDraft<{ formData: typeof formData; note: string; expiration: typeof expiration }>('wifi');
+    if (d) {
+      if (d.formData) setFormData(d.formData);
+      setNote(d.note || '');
+      if (d.expiration) setExpiration(d.expiration);
+    }
+  }, []);
 
   const fillDemo = () => {
     setFormData({
@@ -90,6 +100,7 @@ export default function WifiContent() {
 
       const data = await response.json();
       if (data.success) {
+        saveQrDraft('wifi', '/qr/wifi', { formData, note, expiration }, data.id);
         router.push(`/qr/${data.id}`);
       }
     } catch (error) {
