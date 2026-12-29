@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import {
@@ -325,6 +325,23 @@ export default function QrHeroCarousel() {
     setIndex(((next % SLIDES.length) + SLIDES.length) % SLIDES.length);
   }, []);
 
+  const touchStartX = useRef<number | null>(null);
+
+  const onTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+    setPaused(true);
+  };
+
+  const onTouchEnd = (e: React.TouchEvent) => {
+    setPaused(false);
+    if (touchStartX.current === null) return;
+    const dx = e.changedTouches[0].clientX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(dx) < 40) return;
+    if (dx < 0) go(index + 1, 1);
+    else go(index - 1, -1);
+  };
+
   useEffect(() => {
     if (paused) return;
     const t = setInterval(() => setIndex((i) => (i + 1) % SLIDES.length), 5500);
@@ -341,6 +358,8 @@ export default function QrHeroCarousel() {
         className="group relative"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
       >
         <div className="relative h-[280px] sm:h-[300px] md:h-[340px] lg:h-[360px] rounded-xl md:rounded-2xl overflow-hidden shadow-2xl border border-white/10">
           <AnimatePresence mode="wait" custom={dir} initial={false}>
@@ -398,14 +417,14 @@ export default function QrHeroCarousel() {
           <button
             onClick={() => go(index - 1, -1)}
             aria-label="Önceki"
-            className="absolute left-2 md:left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 md:w-10 md:h-10 rounded-full bg-black/25 hover:bg-black/45 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-all opacity-0 group-hover:opacity-100 md:opacity-100"
+            className="absolute left-2 md:left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 md:w-10 md:h-10 rounded-full bg-black/25 hover:bg-black/45 backdrop-blur-md border border-white/20 text-white items-center justify-center transition-all hidden md:flex"
           >
             <ChevronLeft className="w-4 h-4 md:w-5 md:h-5" />
           </button>
           <button
             onClick={() => go(index + 1, 1)}
             aria-label="Sonraki"
-            className="absolute right-2 md:right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 md:w-10 md:h-10 rounded-full bg-black/25 hover:bg-black/45 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-all opacity-0 group-hover:opacity-100 md:opacity-100"
+            className="absolute right-2 md:right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 md:w-10 md:h-10 rounded-full bg-black/25 hover:bg-black/45 backdrop-blur-md border border-white/20 text-white items-center justify-center transition-all hidden md:flex"
           >
             <ChevronRight className="w-4 h-4 md:w-5 md:h-5" />
           </button>
