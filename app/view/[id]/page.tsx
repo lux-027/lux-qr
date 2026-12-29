@@ -1235,53 +1235,6 @@ export default function ViewPage({ params }: { params: { id: string } }) {
             </motion.div>
           )}
 
-          {/* Location & Contact */}
-          {(pl.address || pl.phone || pl.instagram || pl.website) && (
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.22 }}
-              className="bg-[#262626] border border-white/[0.08] rounded-xl p-5"
-            >
-              <div className="flex items-center gap-2 mb-4">
-                <div className="p-1.5 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-500 shadow-md shadow-emerald-500/20">
-                  <MapPin className="w-4 h-4 text-white" />
-                </div>
-                <h2 className="text-sm font-bold text-white uppercase tracking-wider">Konum</h2>
-              </div>
-
-              {pl.address && (
-                <>
-                  <div className="relative w-full aspect-video rounded-lg overflow-hidden border border-white/[0.08] bg-white/[0.04] mb-4">
-                    <iframe
-                      title="Konum Haritası"
-                      src={`https://maps.google.com/maps?q=${encodeURIComponent(
-                        pl.address + (pl.city ? ', ' + pl.city : '')
-                      )}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
-                      className="absolute inset-0 w-full h-full border-0"
-                      allowFullScreen
-                      loading="lazy"
-                    />
-                  </div>
-                  <p className="text-gray-300 text-sm leading-relaxed mb-4">
-                    {pl.address}{pl.city ? `, ${pl.city}` : ''}
-                  </p>
-                  <a
-                    href={
-                      pl.mapsUrl ||
-                      `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pl.address + (pl.city ? ', ' + pl.city : ''))}`
-                    }
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2.5 rounded-lg transition-colors"
-                  >
-                    <MapPin className="w-4 h-4" /> Haritada Aç
-                  </a>
-                </>
-              )}
-            </motion.div>
-          )}
-
           {/* About */}
           {(pl?.brandDescription || pl?.phone || pl?.instagram || pl?.website) && (
             <motion.div
