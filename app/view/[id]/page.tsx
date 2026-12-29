@@ -717,7 +717,35 @@ export default function ViewPage({ params }: { params: { id: string } }) {
             <NoteBox note={data.note} />
           </div>
         );
-      case 'file':
+      case 'file': {
+        const audioExt = /\.(mp3|wav|ogg|m4a|flac|aac)$/i;
+        const isAudio = audioExt.test(data.fileName || '') || audioExt.test(data.filePath || '') || /^audio\//.test('');
+        if (isAudio) {
+          const src = data.filePath || data.content;
+          return (
+            <div className="p-6 md:p-10 rounded-xl bg-[#2c2c2c] border border-white/[0.08] text-center">
+              <div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-gradient-to-br from-orange-500 to-pink-600 flex items-center justify-center mx-auto mb-5">
+                <Music className="w-8 h-8 md:w-10 md:h-10 text-white" />
+              </div>
+              <p className="text-white font-medium mb-1 text-lg md:text-xl truncate">{data.fileName || 'Ses Dosyası'}</p>
+              <p className="text-gray-400 text-sm mb-5">Ses Dosyası</p>
+              <div className="bg-white/[0.04] border border-white/[0.08] rounded-lg p-4 mb-4">
+                <audio src={src} controls preload="metadata" className="w-full">
+                  Tarayıcınız ses oynatmayı desteklemiyor.
+                </audio>
+              </div>
+              <a
+                href={src}
+                download={data.fileName || 'ses'}
+                className="inline-flex items-center gap-2 text-blue-400 hover:text-blue-300 text-sm font-medium"
+              >
+                <Download className="w-4 h-4" />
+                İndir
+              </a>
+              <NoteBox note={data.note} />
+            </div>
+          );
+        }
         return (
           <div className="p-10 rounded-xl bg-[#2c2c2c] border border-white/[0.08] text-center">
             <FileText className="w-20 h-20 text-blue-500 mx-auto mb-6" />
@@ -741,6 +769,7 @@ export default function ViewPage({ params }: { params: { id: string } }) {
             <NoteBox note={data.note} />
           </div>
         );
+      }
       case 'iban':
         // Parse IBAN content
         let ibanNumber = '';
