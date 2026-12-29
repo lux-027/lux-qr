@@ -421,17 +421,24 @@ export default function MenuPage({ params }: { params: { id: string } }) {
       {/* Hero */}
       {view === 'home' && (
         <section
-          className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white"
+          className="relative overflow-hidden text-white"
+          style={{ background: 'linear-gradient(180deg, #3b2313 0%, #2b1a0e 45%, #262626 100%)' }}
         >
           {pl.coverImageUrl && (
             <>
               <img src={pl.coverImageUrl} alt="" className="absolute inset-0 w-full h-full object-cover opacity-30" onError={handleImgError} />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/70 to-slate-900/40" />
+              <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(59,35,19,0.55) 0%, rgba(38,38,38,0.85) 60%, #262626 100%)' }} />
             </>
           )}
-          <div className="absolute inset-0 opacity-20 pointer-events-none">
-            <div className="absolute -top-24 -right-24 w-80 h-80 bg-orange-500 rounded-full blur-3xl" />
-            <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-blue-500 rounded-full blur-3xl" />
+          {/* subtle dot texture */}
+          <div
+            className="absolute inset-0 pointer-events-none opacity-[0.15]"
+            style={{ backgroundImage: 'radial-gradient(rgba(251,146,60,0.5) 1px, transparent 1px)', backgroundSize: '22px 22px' }}
+          />
+          {/* warm glows */}
+          <div className="absolute inset-0 opacity-25 pointer-events-none">
+            <div className="absolute -top-28 left-1/2 -translate-x-1/2 w-[480px] h-64 bg-orange-500 rounded-full blur-3xl" />
+            <div className="absolute -bottom-24 -right-16 w-72 h-72 bg-amber-500 rounded-full blur-3xl" />
           </div>
 
           <div className="relative z-10 max-w-2xl md:max-w-4xl mx-auto px-4 pt-10 pb-12 text-center">
